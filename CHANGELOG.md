@@ -5,6 +5,8 @@ Versões no formato SemVer. Texto das regras: Codex Aqua v5 (Livro I), com as de
 
 ## [0.1.0] - em andamento
 
+- Idioma: `lang/pt-BR.json` também declarado como `en` no module.json. O Foundry em inglês não carregava o arquivo pt-BR e mostrava as chaves AQUA.* cruas (achado no teste real no Foundry 14.369). O texto continua só em pt-BR.
+
 ### Etapa A (base e dados)
 - `module.json` (Foundry v14, daggerheart ≥ 2.12.4, só pt-BR) com os compêndios Classes, Subclasses,
   Cartas de Domínio, Ancestralidades e Comunidades. Os compêndios ainda não são gerados.

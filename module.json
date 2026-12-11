@@ -16,7 +16,8 @@
     ]
   },
   "languages": [
-    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" },
+    { "lang": "en", "name": "English (texto em pt-BR)", "path": "lang/pt-BR.json" }
   ],
   "esmodules": ["scripts/main.js"],
   "packs": [

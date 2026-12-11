@@ -1,0 +1,65 @@
+{
+  "fonte": "Codex Aqua v5, p. 23–25",
+  "comunidades": [
+    {
+      "chave": "comunidade:alem-do-veu",
+      "nome": "Além do Véu",
+      "carta": "modules/aqua-rpg/assets/cartas/alemdoVeuCarta.jpg",
+      "descricao": [
+        "Fazer parte de uma comunidade Além do Véu significa ter sobrevivido à vida em outra dimensão ou plano de existência, muito diferente deste.",
+        "Quem cresceu Além do Véu passou anos num lugar onde o tempo corre de outro jeito. Um dia ali pode durar uma estação inteira em Aqua, e uma casa pode mudar de lugar enquanto os moradores dormem. Algumas pessoas atravessaram ainda crianças, levadas por um espírito ou perdidas numa névoa que surgiu no mar. Outras nasceram do outro lado, filhas de viajantes que nunca acharam o caminho de volta.",
+        "Sobreviver ali exige aprender as regras dos espíritos. Promessas valem mais que moedas, nomes verdadeiros são guardados com cuidado e todo presente pede outro em troca. Quem volta traz esses costumes e estranha coisas simples, como relógios, mapas que não mudam e gente que diz exatamente o que pensa.",
+        "Em Aqua, quem retornou do Véu desperta reações diferentes. Pescadores das ilhas pedem bênçãos a essas pessoas, estudiosos de Aether pagam bem por seus relatos e a Igreja do Sol Arcano prefere mantê-las sob vigilância. Muitos aprendem a não contar de onde vieram.",
+        "Personagens Além do Véu costumam ser distraídos, enigmáticos, gentis, inquietos, observadores e supersticiosos."
+      ],
+      "adjetivos": [
+        "distraídos",
+        "enigmáticos",
+        "gentis",
+        "inquietos",
+        "observadores",
+        "supersticiosos"
+      ],
+      "adjetivosMecanica": "CO3",
+      "habilidade": {
+        "chave": "comunidade:alem-do-veu:sobrenatural",
+        "nome": "Sobrenatural",
+        "texto": "Você aprendeu um truque durante seu tempo em outros planos, como lançar sua voz, criar uma esfera de luz ou um véu de fumaça, ou fazer uma flor surgir do nada. Uma vez por descanso, gaste 2 Esperanças e descreva como usa esse truque para confundir um adversário prestes a atacar você; some 1d6+1 à sua Evasão contra esse ataque.",
+        "mecanica": "CO1",
+        "categoria": "B + C",
+        "custo": {
+          "esperanca": 2
+        },
+        "decisoes": [
+          "Farol B4: a ação cobra 2 Esperança 1×/descanso; o +1d6+1 de Evasão fica no texto, porque change de efeito não rola dados (sistema-formatos 8)"
+        ]
+      }
+    },
+    {
+      "chave": "comunidade:cria-de-piratas",
+      "nome": "Cria de Piratas",
+      "carta": "modules/aqua-rpg/assets/cartas/criaPirataCarta.jpg",
+      "descricao": [
+        "Ser uma Cria de Piratas significa ter crescido entre pessoas que vivem à margem da autoridade de coroas, nobres e nações. Você pode ter sido criado a bordo de um navio, em um refúgio pirata, num porto clandestino ou entre contrabandistas e corsários. Você não precisa ter nascido no mar nem ter seguido a vida pirata. Talvez tenha partido em busca de outro caminho, ou talvez ainda mantenha laços com quem o criou.",
+        "Essas comunidades valorizam autonomia, lealdade conquistada, reputação, esperteza e liberdade.",
+        "Personagens Cria de Piratas costumam ser audaciosos, adaptáveis, expansivos, astutos, leais e irreverentes."
+      ],
+      "adjetivos": [
+        "audaciosos",
+        "adaptáveis",
+        "expansivos",
+        "astutos",
+        "leais",
+        "irreverentes"
+      ],
+      "adjetivosMecanica": "CO3",
+      "habilidade": {
+        "chave": "comunidade:cria-de-piratas:sem-deuses-sem-mestres",
+        "nome": "Sem Deuses, Sem Mestres",
+        "texto": "Você tem vantagem em rolagens para reconhecer códigos, costumes e símbolos de comunidades piratas ou clandestinas, encontrar seu caminho entre contrabandistas e outros grupos fora da lei, ou recorrer à reputação e aos contatos que construiu nesses meios.",
+        "mecanica": "CO2",
+        "categoria": "E"
+      }
+    }
+  ]
+}

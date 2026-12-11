@@ -1,0 +1,38 @@
+{
+  "id": "aqua-rpg",
+  "title": "Aqua RPG",
+  "description": "Cenário Aqua (Codex Aqua, Livro I) para Daggerheart: classes, subclasses, domínios, ancestralidades e comunidades.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.369"
+  },
+  "authors": [
+    { "name": "Smite" }
+  ],
+  "relationships": {
+    "systems": [
+      { "id": "daggerheart", "type": "system", "compatibility": { "minimum": "2.12.4", "verified": "2.12.4" } }
+    ]
+  },
+  "languages": [
+    { "lang": "pt-BR", "name": "Português (Brasil)", "path": "lang/pt-BR.json" }
+  ],
+  "esmodules": ["scripts/main.js"],
+  "packs": [
+    { "name": "aqua-classes", "label": "Aqua: Classes", "path": "packs/aqua-classes", "type": "Item", "system": "daggerheart", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "aqua-subclasses", "label": "Aqua: Subclasses", "path": "packs/aqua-subclasses", "type": "Item", "system": "daggerheart", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "aqua-dominios", "label": "Aqua: Cartas de Domínio", "path": "packs/aqua-dominios", "type": "Item", "system": "daggerheart", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "aqua-ancestralidades", "label": "Aqua: Ancestralidades", "path": "packs/aqua-ancestralidades", "type": "Item", "system": "daggerheart", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "aqua-comunidades", "label": "Aqua: Comunidades", "path": "packs/aqua-comunidades", "type": "Item", "system": "daggerheart", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } }
+  ],
+  "packFolders": [
+    {
+      "name": "Aqua RPG",
+      "sorting": "m",
+      "color": "#0b4f6c",
+      "packs": ["aqua-classes", "aqua-subclasses", "aqua-dominios", "aqua-ancestralidades", "aqua-comunidades"]
+    }
+  ],
+  "flags": {}
+}

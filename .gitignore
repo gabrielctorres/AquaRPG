@@ -1,0 +1,10 @@
+# Fontes: nunca commitar nem pôr no zip
+*.pdf
+.fonte/
+
+node_modules/
+*.zip
+dist/
+
+# Estado local do Maestri (canvas, papéis)
+.maestri/

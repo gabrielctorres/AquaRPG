@@ -1,0 +1,207 @@
+{
+  "chave": "classe:pistoleiro",
+  "nome": "Pistoleiro",
+  "fonte": "Codex Aqua v5, p. 14–15",
+  "arte": "modules/aqua-rpg/assets/Classes/Pistoleiro.png",
+  "descricao": "Os Pistoleiros são estrategistas disciplinados e mestres do controle balístico. Dominam técnicas avançadas de armas de fogo, como disparos precisos, recarga rápida, fogo supressor e tiros de longa distância. Em academias militares de elite ou em companhias mercenárias da fronteira, aprendem a manter a posição sob pressão e a recuar quando a vantagem tática acaba.",
+  "dominios": [
+    {
+      "nome": "Falange",
+      "dominio": "bone",
+      "decisao": "Q3: Falange = Bone"
+    },
+    {
+      "nome": "Flagelo",
+      "dominio": "flagelo",
+      "nota": "Domínio novo do módulo (Homebrew); id final do domínio definido na etapa B"
+    }
+  ],
+  "evasao": 13,
+  "pontosDeVida": 4,
+  "decisoes": [
+    "Q7: PV 4, Evasão 13 confirmados"
+  ],
+  "conjuracao": {
+    "atributo": null,
+    "nota": "O PDF não dá atributo de conjuração ao Pistoleiro; conferir na etapa B o que as subclasses oficiais sem magia usam"
+  },
+  "itensDeClasse": {
+    "texto": "Monóculo com mira de ferro ou ferramentas de Pensador",
+    "mecanica": "PI1",
+    "categoria": "A",
+    "opcoes": [
+      {
+        "chave": "classe:pistoleiro:item:monoculo-com-mira-de-ferro",
+        "nome": "Monóculo com mira de ferro"
+      },
+      {
+        "chave": "classe:pistoleiro:item:ferramentas-de-pensador",
+        "nome": "Ferramentas de Pensador"
+      }
+    ]
+  },
+  "esperanca": {
+    "chave": "classe:pistoleiro:esperanca",
+    "nome": "Superioridade Tática",
+    "texto": "Você dispara uma saraivada estrondosa de tiros de advertência e supressão. Todos os adversários que possa ver a alcance Próximo marcam imediatamente 1 Ponto de Fadiga e ficam Vulneráveis. Enquanto Vulneráveis desta forma, não podem se aproximar de você. O efeito dura até gastarem uma ação para buscar cobertura ou até você estar em foco de novo.",
+    "custo": {
+      "esperanca": 3
+    },
+    "mecanica": "PI2",
+    "categoria": "B + E",
+    "decisoes": [
+      "Q34: custa 3 Esperança (o texto do PDF não escreve o custo)"
+    ]
+  },
+  "recursos": [
+    {
+      "chave": "classe:pistoleiro:recurso:brio-e-gloria",
+      "nome": "Brio e Glória",
+      "texto": "Sempre que obtiver um Sucesso Crítico em um ataque, pode recuperar 1 Ponto de Fadiga adicional. Além disso, quando reduzir um Adversário a 0 PV, pode recuperar 1 Ponto de Fadiga.",
+      "mecanica": "PI3",
+      "categoria": "C"
+    },
+    {
+      "chave": "classe:pistoleiro:recurso:carga-personalizada",
+      "nome": "Carga Personalizada",
+      "texto": "No início de cada sessão, coloque 3 fichas no Fundamento da classe. Ao atacar, gaste 1 ficha para aplicar um efeito ao disparo:\n• Alto Calibre: +1d8 de dano físico.\n• Cano Longo: aumente o alcance da arma em um incremento (por exemplo, de Próximo para Distante).\n• Força Concussiva: se acertar, empurre o alvo para o próximo incremento de alcance para longe de você.\nRecupere todas as fichas gastas durante um Descanso Longo ou durante um Descanso Curto ao gastar uma ação de intervalo.",
+      "mecanica": "PI4",
+      "categoria": "B + C",
+      "fichas": {
+        "quantidade": 3,
+        "recargas": [
+          "session",
+          "longRest",
+          "shortRest"
+        ],
+        "notaRecarga": "No descanso curto só ao gastar uma ação de intervalo"
+      },
+      "decisoes": [
+        "Q10: as duas recargas valem (início da sessão e descanso)",
+        "Farol B1: categoria B + C (fichas e gasto nativos; efeitos no disparo e recarga do início da sessão manuais)"
+      ],
+      "opcoes": [
+        {
+          "chave": "classe:pistoleiro:recurso:carga-personalizada:acao:alto-calibre",
+          "nome": "Alto Calibre",
+          "texto": "+1d8 de dano físico."
+        },
+        {
+          "chave": "classe:pistoleiro:recurso:carga-personalizada:acao:cano-longo",
+          "nome": "Cano Longo",
+          "texto": "aumente o alcance da arma em um incremento (por exemplo, de Próximo para Distante)."
+        },
+        {
+          "chave": "classe:pistoleiro:recurso:carga-personalizada:acao:forca-concussiva",
+          "nome": "Força Concussiva",
+          "texto": "se acertar, empurre o alvo para o próximo incremento de alcance para longe de você."
+        }
+      ]
+    }
+  ],
+  "subclassesIntro": "Escolha como sua técnica transforma cada disparo em vantagem.",
+  "subclasses": [
+    {
+      "chave": "subclasse:duelista",
+      "nome": "Duelista",
+      "arte": "modules/aqua-rpg/assets/cartas/duelistaCarta.jpg",
+      "descricao": "Dance pelo confronto e puna erros com contra-ataques letais e velocidade fulminante.",
+      "conjuracao": {
+        "atributo": null
+      },
+      "fundacao": [
+        {
+          "chave": "subclasse:duelista:fundacao:descarregar-o-tambor",
+          "nome": "Descarregar o Tambor",
+          "texto": "Ao acertar um ataque, marque 1 Ponto de Fadiga para fazer imediatamente um segundo ataque contra o mesmo alvo ou outro dentro do alcance da arma. Esse ataque tem Desvantagem. Se falhar, você continua em foco.",
+          "mecanica": "DU1",
+          "categoria": "B",
+          "custo": {
+            "fadiga": 1
+          }
+        }
+      ],
+      "especializacao": [
+        {
+          "chave": "subclasse:duelista:especializacao:reflexos-a-queima-roupa",
+          "nome": "Reflexos à Queima-Roupa",
+          "texto": "A alcance Corpo a Corpo de um adversário e empunhando uma arma de distância, você tem Vantagem em ataques contra ele. Além disso, quando um adversário falhar um ataque corpo a corpo contra você, marque 1 Ponto de Fadiga para fazer imediatamente um Ataque de Reação com sua arma secundária, com Desvantagem. Depois, mova-se para qualquer ponto a alcance Próximo daquele adversário sem provocar outras reações.",
+          "mecanica": "DU2",
+          "categoria": "B + E",
+          "custo": {
+            "fadiga": 1
+          }
+        }
+      ],
+      "maestria": [
+        {
+          "chave": "subclasse:duelista:maestria:valsa-de-balas",
+          "nome": "Valsa de Balas",
+          "texto": "Sempre que fizer um teste de Agilidade para se mover a outro local enquanto estiver em foco (por exemplo, de Próximo para Distante), seu próximo ataque causa +2d8 de dano físico.",
+          "mecanica": "DU3",
+          "categoria": "C"
+        }
+      ]
+    },
+    {
+      "chave": "subclasse:atirador-de-elite",
+      "nome": "Atirador de Elite",
+      "arte": "modules/aqua-rpg/assets/cartas/atiradoreliteCarta.jpg",
+      "descricao": "Controle o campo à distância: use ótica superior e imobilidade calculada para abater alvos com um único tiro.",
+      "conjuracao": {
+        "atributo": null
+      },
+      "fundacao": [
+        {
+          "chave": "subclasse:atirador-de-elite:fundacao:mira-paciente",
+          "nome": "Mira Paciente",
+          "texto": "Se você não se moveu da última vez que esteve em foco, obtém Sucesso Crítico quando o dado de Esperança mostra exatamente um valor a menos que o dado de Medo. O benefício dura enquanto você não se mover enquanto continuar em foco.",
+          "mecanica": "AE1",
+          "categoria": "C",
+          "decisoes": [
+            "Q15: Esperança = Medo − 1 é intencional"
+          ]
+        }
+      ],
+      "especializacao": [
+        {
+          "chave": "subclasse:atirador-de-elite:especializacao:carga-ampliada",
+          "nome": "Carga Ampliada",
+          "texto": "Receba três fichas adicionais de Carga Personalizada e duas munições experimentais: Tiro Serrilhado faz o alvo Sangrar; ele marca 1 Ponto de Fadiga no início do turno até usar uma ação completa para cuidar do ferimento e remover a condição. Munição Traçante reduz em 1 a Dificuldade do alvo até a próxima vez que ele estiver em foco.",
+          "mecanica": "AE2",
+          "categoria": "B + C",
+          "fichasAdicionais": 3,
+          "decisoes": [
+            "Farol M3: as 3 fichas adicionais ficam num recurso próprio desta habilidade (max 3, descanso longo), porque resource.max oficial não lê subclasse (sistema-formatos 8). Somadas às 3 da Carga Personalizada, o Atirador tem 6. Sangrar não é condição do sistema: só texto"
+          ]
+        }
+      ],
+      "maestria": [
+        {
+          "chave": "subclasse:atirador-de-elite:maestria:tiro-perfeito",
+          "nome": "Tiro Perfeito",
+          "texto": "Seu foco é absoluto e o equipamento, calibrado. Suas fichas de Carga Personalizada agora causam +1d8 de dano físico, qualquer que seja o tipo. Sempre que reduzir a 0 PV um adversário do tipo Líder, Solo ou Brutamontes, recupere 1d4 fichas de Carga Personalizada gastas.",
+          "mecanica": "AE3",
+          "categoria": "C"
+        }
+      ],
+      "nota": "As fichas representam munição experimental: escolha o efeito que resolve a situação, que nem sempre é o que causa mais dano."
+    }
+  ],
+  "perguntasDeOrigem": {
+    "instrucao": "Responda a qualquer das perguntas a seguir. Você também pode criar suas próprias perguntas.",
+    "perguntas": [
+      "Quem lhe ensinou a atirar, e o que essa pessoa cobrou pelas lições?",
+      "Que disparo você gostaria de nunca ter feito?",
+      "Que arma você carrega e nunca usa, e de quem ela era?"
+    ]
+  },
+  "vinculos": {
+    "instrucao": "Faça uma das perguntas a seguir, ou invente as suas, para os personagens dos outros jogadores responderem.",
+    "perguntas": [
+      "Por que eu sempre guardo a última bala para proteger você?",
+      "Quando você entrou na minha linha de tiro sem avisar, o que eu disse depois?",
+      "O que você faz em combate que me deixa nervoso?"
+    ]
+  }
+}

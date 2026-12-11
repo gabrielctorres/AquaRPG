@@ -1,0 +1,160 @@
+{
+  "fonte": "Codex Aqua v5, p. 16–22",
+  "ancestralidades": [
+    {
+      "chave": "ancestralidade:mer",
+      "nome": "Mer",
+      "arte": "modules/aqua-rpg/assets/Ancestralidade/Mer.png",
+      "carta": "modules/aqua-rpg/assets/cartas/merCarta.jpg",
+      "descricao": [
+        "Os Mer são filhos do oceano e descendentes da antiga República Abissal, uma civilização submersa que quase desapareceu durante a última grande guerra. Hoje vivem em comunidades espalhadas pelos mares de Aqua. Alguns preservam tradições transmitidas desde a queda de suas cidades, enquanto outros buscam nas ruínas uma maneira de reconstruir o que foi perdido. A maioria dos Mer mede entre 1,6 m e 2,1 m da cabeça à ponta da cauda e vive cerca de 150 anos.",
+        "Muitos Mer possuem torso de aparência humana e cauda de peixe, podendo assumir uma forma bípede para caminhar em terra. Há, porém, grande variedade entre eles. Podem apresentar brânquias, mãos e pés palmados, nadadeiras e pele lisa ou escamosa de inúmeras cores. Alguns têm dentes semelhantes aos de tubarões, garras ou carapaças de crustáceos, tentáculos, cabelos que lembram algas ou formações de coral pelo corpo.",
+        "Os Mer respiram debaixo d’água e se movem com facilidade entre as correntes. Também podem viajar pela superfície, embora muitos sintam falta do mar quando permanecem longe dele. Regiões secas são especialmente desconfortáveis, por isso costumam encontrar maneiras de manter a pele úmida durante viagens por terra. Sua cultura preserva danças, rituais e histórias que ajudam a manter viva a memória de seu povo."
+      ],
+      "habilidades": [
+        {
+          "chave": "ancestralidade:mer:habitante-do-oceano",
+          "nome": "Habitante do Oceano",
+          "texto": "Você pode respirar e se mover naturalmente debaixo d’água. Sua visão não é afetada pela escuridão do mar.",
+          "mecanica": "AN1",
+          "categoria": "A"
+        },
+        {
+          "chave": "ancestralidade:mer:linguagem-das-ondas",
+          "nome": "Linguagem das Ondas",
+          "texto": "Você pode se comunicar de maneira limitada com formas de vida aquática, incluindo animais e plantas, por meio de sons e gestos. O que elas conseguem compreender depende de sua inteligência.",
+          "mecanica": "AN2",
+          "categoria": "E"
+        }
+      ]
+    },
+    {
+      "chave": "ancestralidade:nous",
+      "nome": "Nous",
+      "arte": "modules/aqua-rpg/assets/Ancestralidade/Nous.png",
+      "carta": "modules/aqua-rpg/assets/cartas/nousCarta.jpg",
+      "descricao": [
+        "Os Nous descendem de espíritos que, no passado, vieram ao mundo material. Muitos assumem a aparência de pequenos mamíferos bípedes e possuem magia inata. Essa característica despertou a cobiça de famílias poderosas, que os perseguiram e os mantiveram como servos por gerações. Nous adultos medem entre 0,6 m e 1,1 m. Ninguém sabe ao certo quanto vivem, mas os mais velhos do refúgio dizem lembrar a chegada dos primeiros navios de Aurion.",
+        "A maioria conquistou a liberdade e encontrou refúgio em uma ilha escondida dentro de uma dimensão de bolso. Esse lugar lhes oferece proteção, mas não apaga o que aconteceu com aqueles que ficaram para trás. Alguns Nous ainda vivem nas cidades de Aqua, por escolha própria ou porque não conseguiram escapar do cativeiro.",
+        "Um Nous aventureiro pode ter deixado o refúgio por curiosidade, para procurar alguém desaparecido ou para ajudar outros de seu povo. Também pode ser alguém que nunca conheceu a ilha e deseja descobrir se ela realmente existe. A perseguição marcou o povo, mas a história de um Nous pode começar no dia em que ele escolhe o próprio caminho."
+      ],
+      "habilidades": [
+        {
+          "chave": "ancestralidade:nous:glamour",
+          "nome": "Glamour",
+          "texto": "Quando fizer uma rolagem de Acuidade para passar despercebido, você pode marcar 1 Ponto de Fadiga para rolar com vantagem. Seu Glamour faz com que outras pessoas deem pouca atenção à sua presença. Ele não torna você invisível e não impede que alguém com quem esteja interagindo diretamente o reconheça.",
+          "mecanica": "AN3",
+          "categoria": "B"
+        },
+        {
+          "chave": "ancestralidade:nous:eco-do-veu",
+          "nome": "Eco do Véu",
+          "texto": "Uma vez por descanso, ao observar um lugar, você pode perguntar ao mestre se há um espírito presente ou vestígios de sua passagem. Se houver, o mestre descreve uma sensação ou sinal que você percebe. Essa característica não revela automaticamente a identidade do espírito nem suas intenções.",
+          "mecanica": "AN4",
+          "categoria": "E"
+        }
+      ]
+    },
+    {
+      "chave": "ancestralidade:brinquedos",
+      "nome": "Brinquedos",
+      "arte": "modules/aqua-rpg/assets/Ancestralidade/Poppet.png",
+      "carta": "modules/aqua-rpg/assets/cartas/brinquedosCartas.jpg",
+      "descricao": [
+        "Brinquedos são seres feitos de retalhos, vime, madeira e outros materiais simples. Alguns foram feitos para ajudar nas tarefas de uma casa, e outros eram brinquedos muito queridos. Seus olhos de botão e sorrisos costurados lembram essas origens, mesmo depois que passam a andar, falar e decidir por si mesmos. Um Brinquedo tem o tamanho do objeto que foi, de 30 cm a pouco mais de 1 m. Ele não envelhece como os outros povos, mas o material se gasta, e um Brinquedo sem remendos pode durar menos que uma pessoa.",
+        "Um Brinquedo despertar é coisa raríssima, e ninguém sabe ao certo por que acontece. Há quem atribua a centelha de vida ao carinho de uma criança, à dor de ter sido esquecido ou a alguma magia acumulada ao longo dos anos. Seja qual for a causa, depois de despertar ele já é mais do que o objeto que alguém construiu.",
+        "Muitos partem para descobrir o mundo além da casa onde nasceram. Alguns querem reencontrar a pessoa que os amou, e outros preferem uma vida que não dependa da função para a qual foram feitos. Para um Brinquedo, descobrir o que sente e escolher o que fazer com essa nova vida pode ser uma aventura tão grande quanto atravessar os mares de Aqua."
+      ],
+      "habilidades": [
+        {
+          "chave": "ancestralidade:brinquedos:costuras-vivas",
+          "nome": "Costuras Vivas",
+          "texto": "Uma vez por descanso, quando sofrer dano físico, você pode marcar 1 Ponto de Fadiga para marcar 1 Ponto de Vida a menos por esse dano, até um mínimo de zero. Descreva como uma costura, peça de madeira ou parte do seu corpo absorve o impacto e precisa ser remendada depois.",
+          "mecanica": "AN5",
+          "categoria": "B + C",
+          "decisoes": [
+            "Farol M2: ação nativa com custo 1 PF e 1×/descanso; a redução de 1 PV é aplicada à mão, porque o molde Scales é por gravidade e não filtra dano físico"
+          ]
+        },
+        {
+          "chave": "ancestralidade:brinquedos:feito-com-carinho",
+          "nome": "Feito com Carinho",
+          "texto": "Uma vez por sessão, você pode Ajudar um Aliado sem gastar Esperança. Descreva um pequeno gesto de cuidado, uma lembrança compartilhada ou algo que você aprendeu sobre ele e usa para ajudá-lo naquele momento.",
+          "mecanica": "AN6",
+          "categoria": "C"
+        }
+      ]
+    },
+    {
+      "chave": "ancestralidade:rati",
+      "nome": "Rati",
+      "arte": "modules/aqua-rpg/assets/Ancestralidade/ratfolk.png",
+      "carta": "modules/aqua-rpg/assets/cartas/RatiCartas.jpg",
+      "descricao": [
+        "Rati têm focinhos com bigodes, orelhas grandes e caudas sem pelos. Em geral, possuem olhos vermelhos e pelagem curta, marrom ou preta. Um Rati costuma medir cerca de 1,20 metro e pesar aproximadamente 36 quilos, mas variam bastante, e até parentes próximos podem ter pelo, olhos e tamanhos bem diferentes. Costumam viver por volta de 60 anos.",
+        "O instinto os leva a manter a limpeza, hábito reforçado por fortes estruturas sociais. A aparência deles costuma causar estranhamento, e tem gente que os confunde com licantropos. Por isso muitos escondem seus traços sob várias camadas de roupa quando passam por territórios dominados por outras ancestralidades."
+      ],
+      "habilidades": [
+        {
+          "chave": "ancestralidade:rati:espremido",
+          "nome": "Espremido",
+          "texto": "Você pode marcar 1 Ponto de Fadiga para passar com facilidade por espaços estreitos.",
+          "mecanica": "AN7",
+          "categoria": "B + E"
+        },
+        {
+          "chave": "ancestralidade:rati:sentidos-agucados",
+          "nome": "Sentidos Aguçados",
+          "texto": "Você tem vantagem em rolagens de conhecimento relacionadas a investigar, analisar e procurar quando usa todos os seus sentidos.",
+          "mecanica": "AN8",
+          "categoria": "E"
+        }
+      ]
+    },
+    {
+      "chave": "ancestralidade:trog",
+      "nome": "Trog",
+      "arte": "modules/aqua-rpg/assets/Ancestralidade/Trog.png",
+      "carta": "modules/aqua-rpg/assets/cartas/trogCarta.webp",
+      "descricao": [
+        "Os Trogs lembram crocodilos e lagartos com forma humana, de escamas duras, dentes afiados, garras e mandíbulas mortais. Medem entre 1,2 m e 2,1 m, e o corpo vai do esguio e ágil ao grande e robusto. A aparência varia muito, porque um Trog pode lembrar vários tipos de lagarto: crocodilo, varano, lagarto-de-gola, iguana, lagartixa ou lagarto-de-chifres. A pele pode ser macia e escorregadia ou coberta de escamas grossas que funcionam como armadura natural. Costumam viver por volta de 70 anos.",
+        "Criaturas primitivas e subterrâneas, os homens-lagarto veem todas as outras raças como inimigas. Suas tribos vivem em cavernas secretas e têm pouca interação com o mundo da superfície. No entanto, alguns membros discordam da violência de seus semelhantes e decidem abandonar suas tribos, seja por escolha própria ou por terem sido exilados. Esses poucos indivíduos tentam encontrar um novo lar em meio às sociedades que antes desprezavam."
+      ],
+      "habilidades": [
+        {
+          "chave": "ancestralidade:trog:escamas",
+          "nome": "Escamas",
+          "texto": "Suas escamas servem como proteção natural. Quando sofrer dano grave, você pode marcar 1 Ponto de Fadiga para marcar 1 Ponto de Vida a menos.",
+          "mecanica": "AN9",
+          "categoria": "B"
+        },
+        {
+          "chave": "ancestralidade:trog:mandibulas",
+          "nome": "Mandíbulas",
+          "texto": "Você tem mandíbulas poderosas. Você pode marcar 1 Ponto de Fadiga para usar suas mandíbulas como uma arma corpo a corpo de Instinto que causa d12 de dano físico com sua Proficiência. Em um sucesso com Esperança em um teste de ataque com as mandíbulas, você pode cravar os dentes no alvo e deixá-lo temporariamente Imobilizado.",
+          "mecanica": "AN10",
+          "categoria": "B"
+        }
+      ],
+      "decisoes": [
+        "Q5: o Trog entra"
+      ]
+    }
+  ],
+  "ancestralidadesMistas": {
+    "nota": "Q18: só texto (diário); não vira item. Mecânica AN11.",
+    "mecanica": "AN11",
+    "texto": [
+      "Personagens de ancestralidade mista também têm lugar em Aqua. As regras de Daggerheart permitem combinar características de duas ancestralidades, enquanto a história do personagem define o que essa mistura significa para ele. Sua aparência, seu nome e seus costumes não precisam ser uma divisão exata entre duas origens.",
+      "Muitas pessoas de ancestralidade mista crescem em uma comunidade ligada a um dos lados de sua família. Outras foram criadas longe de ambos ou aprenderam a pertencer a mais de um lugar. Escolha a origem que melhor ajuda a contar a história do personagem e converse com o mestre sobre os vínculos que ele ainda mantém com esses povos.",
+      "PASSO 1: NOMEIE A COMBINAÇÃO",
+      "Anote como o personagem se apresenta: \"Mer-Rati\", \"Nous de sangue humano\" ou um apelido que a família inventou.",
+      "PASSO 2: ESCOLHA AS HABILIDADES",
+      "Com o mestre, escolha duas habilidades entre as ancestralidades do personagem: a primeira habilidade de uma e a segunda da outra. Um Mer-Rati pode ficar com Habitante do Oceano e Sentidos Aguçados, ou com Espremido e Linguagem das Ondas, mas não com as duas habilidades do mesmo povo.",
+      "Se o personagem descende de mais de dois povos, as habilidades vêm de apenas dois. Os outros aparecem na aparência e na história.",
+      "• Mer-Nous, \"filho da maré e do Véu\": Habitante do Oceano e Eco do Véu.",
+      "• Nous-Brinquedo, \"costura-de-sonho\": Glamour e Feito com Carinho.",
+      "• Brinquedo-Rati, \"rato de pano\": Costuras Vivas e Sentidos Aguçados."
+    ]
+  }
+}

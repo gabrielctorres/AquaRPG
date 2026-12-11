@@ -1,0 +1,710 @@
+{
+  "nota": "Dados só do Foundry: pastas, sugestões e automação categoria B por chave. O texto do livro fica nos outros arquivos de data/. Formatos: docs/referencias/sistema-formatos.md.",
+  "atribuicao": {
+    "source": "Codex Aqua v5",
+    "artist": ""
+  },
+  "paginas": {
+    "classe:pistoleiro": 14,
+    "subclasse:duelista": 14,
+    "subclasse:atirador-de-elite": 15,
+    "ancestralidade:mer": 17,
+    "ancestralidade:nous": 18,
+    "ancestralidade:brinquedos": 19,
+    "ancestralidade:rati": 20,
+    "ancestralidade:trog": 21,
+    "comunidade:alem-do-veu": 24,
+    "comunidade:cria-de-piratas": 25,
+    "carta:flagelo:impacto-destruidor": 31,
+    "carta:flagelo:postura-de-mira-infalivel": 31,
+    "carta:flagelo:troca-tatica": 31,
+    "carta:flagelo:estratagema-do-grao-mestre": 31,
+    "carta:flagelo:ancora-tatica": 31,
+    "carta:flagelo:*": 30
+  },
+  "dominios": {
+    "flagelo": {
+      "id": "aqua-flagelo",
+      "src": "modules/aqua-rpg/assets/dominios/flageloIcon.png",
+      "color": "#2b2b2b",
+      "invertText": false,
+      "corPasta": "#2b2b2b"
+    }
+  },
+  "pastas": {
+    "classes": {
+      "recursos": "Recursos de Classe",
+      "itens": "Itens de Classe"
+    },
+    "subclasses": {
+      "recursos": "Recursos de Subclasse",
+      "fundacao": "Recursos de Fundação",
+      "especializacao": "Recursos de Especialização",
+      "maestria": "Recursos de Maestria"
+    },
+    "dominios": {
+      "nivel": "Nível {n}"
+    },
+    "ancestralidades": {
+      "recursos": "Recursos de Ancestralidade"
+    },
+    "comunidades": {
+      "recursos": "Recursos de Comunidade"
+    }
+  },
+  "classes": {
+    "classe:pistoleiro": {
+      "sugestoes": {
+        "nota": "Sugestões de criação (atributos, armas e armadura): sugestão do módulo, não do livro.",
+        "atributos": {
+          "agility": 1,
+          "strength": -1,
+          "finesse": 2,
+          "instinct": 1,
+          "presence": 0,
+          "knowledge": 0
+        },
+        "armaPrimaria": "Compendium.daggerheart.weapons.Item.cw7HG1Z7hp7OOLD0",
+        "armaSecundaria": "Compendium.daggerheart.weapons.Item.zxKt6qXe7uZB6ljm",
+        "armadura": "Compendium.daggerheart.armors.Item.nibfdNtp2PtxvbVz"
+      },
+      "inventario": {
+        "take": [
+          "Compendium.daggerheart.classes.Item.hMST9iizQP1yz0MG",
+          "Compendium.daggerheart.classes.Item.uoG5iq09mxJPXfmk",
+          "Compendium.daggerheart.classes.Item.zqeXrJTd1geX73Pw"
+        ],
+        "choiceA": [
+          "Compendium.daggerheart.consumables.Item.tPfKtKRRjv8qdSqy",
+          "Compendium.daggerheart.consumables.Item.b6vGSPFWOlzZZDLO"
+        ]
+      }
+    }
+  },
+  "automacao": {
+    "classe:pistoleiro:esperanca": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "damage",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 3
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": null
+          },
+          "alcance": "close",
+          "area": "close",
+          "dano": {
+            "recursos": {
+              "stress": "1"
+            }
+          },
+          "efeitos": [
+            "vulneravel"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "vulneravel",
+          "nome": "Superioridade Tática",
+          "transfer": false,
+          "status": [
+            "vulnerable"
+          ]
+        }
+      ]
+    },
+    "classe:pistoleiro:recurso:carga-personalizada": {
+      "recurso": {
+        "max": "3",
+        "recovery": "longRest",
+        "icon": "fa-solid fa-bullseye"
+      },
+      "notaRecurso": "O sistema aceita uma recarga por recurso: descanso longo. Início da sessão e descanso curto com ação de intervalo ficam manuais (mecanica PI4).",
+      "acoes": [
+        {
+          "slug": "alto-calibre",
+          "nome": "Alto Calibre",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ]
+        },
+        {
+          "slug": "cano-longo",
+          "nome": "Cano Longo",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ]
+        },
+        {
+          "slug": "forca-concussiva",
+          "nome": "Força Concussiva",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "subclasse:duelista:fundacao:descarregar-o-tambor": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "subclasse:duelista:especializacao:reflexos-a-queima-roupa": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ancestralidade:nous:glamour": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ancestralidade:rati:espremido": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "ancestralidade:trog:escamas": {
+      "efeitos": [
+        {
+          "slug": "escamas",
+          "nome": "Escamas",
+          "transfer": true,
+          "mudancas": [
+            {
+              "key": "system.rules.damageReduction.stressDamageReduction.severe.cost",
+              "type": "override",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "comunidade:alem-do-veu:sobrenatural": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 2
+            }
+          ],
+          "usos": {
+            "max": "1",
+            "recovery": "shortRest"
+          },
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        }
+      ]
+    },
+    "carta:flagelo:golpe-imobilizante": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "efeitos": [
+            "imobilizado"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "imobilizado",
+          "nome": "Golpe Imobilizante",
+          "transfer": false,
+          "status": [
+            "restrained"
+          ]
+        }
+      ]
+    },
+    "carta:flagelo:tiro-de-advertencia": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "carta:flagelo:retirada-calculada": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "carta:flagelo:reflexo-preditivo": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          }
+        }
+      ]
+    },
+    "carta:flagelo:tecnica-do-ricochete": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "carta:flagelo:vigiar-a-linha": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "carta:flagelo:toque-do-flagelo": {
+      "domainTouched": 4,
+      "nota": "+2 em testes de reação fica no texto: não há item oficial e o condicional reaction não foi testado em jogo (sistema-formatos 7.4)."
+    },
+    "carta:flagelo:impacto-destruidor": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 2
+            }
+          ],
+          "usos": {
+            "max": "1",
+            "recovery": "session"
+          },
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "efeitos": [
+            "dificuldade"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "dificuldade",
+          "nome": "Impacto Destruidor",
+          "transfer": false,
+          "duracao": "temporary",
+          "mudancas": [
+            {
+              "key": "system.difficulty",
+              "type": "add",
+              "value": -2
+            }
+          ]
+        }
+      ]
+    },
+    "carta:flagelo:estratagema-do-grao-mestre": {
+      "recurso": {
+        "max": "3",
+        "recovery": "session",
+        "icon": "fa-solid fa-bullseye"
+      },
+      "acoes": [
+        {
+          "slug": "refazer-ataque",
+          "nome": "Refazer Ataque",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close"
+        },
+        {
+          "slug": "reacao-do-aliado",
+          "nome": "Reação do Aliado",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "friendly",
+            "quantidade": 1
+          },
+          "alcance": "veryClose"
+        }
+      ]
+    },
+    "ancestralidade:trog:mandibulas": {
+      "acoes": [
+        {
+          "slug": "ataque",
+          "nome": "Ataque",
+          "tipo": "attack",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "melee",
+          "rolagem": {
+            "tipo": "attack",
+            "atributo": "instinct"
+          },
+          "dano": {
+            "principal": {
+              "dados": "d12",
+              "bonus": null,
+              "tipo": [
+                "physical"
+              ]
+            }
+          }
+        },
+        {
+          "slug": "imobilizar",
+          "nome": "Imobilizar",
+          "tipo": "effect",
+          "momento": "action",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "melee",
+          "efeitos": [
+            "imobilizado"
+          ],
+          "nota": "Só com sucesso com Esperança: decidido pela mesa (sem forma oficial; molde Forceful Push)"
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "imobilizado",
+          "nome": "Mandíbulas",
+          "transfer": false,
+          "status": [
+            "restrained"
+          ],
+          "duracao": "temporary"
+        }
+      ]
+    },
+    "carta:flagelo:ancora-tatica": {
+      "efeitos": [
+        {
+          "slug": "evasao",
+          "nome": "Âncora Tática",
+          "transfer": true,
+          "desativado": true,
+          "mudancas": [
+            {
+              "key": "system.evasion",
+              "type": "add",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    "carta:flagelo:fluxo-da-batalha": {
+      "acoes": [
+        {
+          "slug": "recuperar-fadiga",
+          "nome": "Recuperar Fadiga",
+          "tipo": "healing",
+          "momento": "action",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": null
+          },
+          "dano": {
+            "recursos": {
+              "stress": "1"
+            }
+          }
+        },
+        {
+          "slug": "receber-esperanca",
+          "nome": "Receber Esperança",
+          "tipo": "healing",
+          "momento": "action",
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "dano": {
+            "recursos": {
+              "hope": "1"
+            }
+          }
+        }
+      ]
+    },
+    "ancestralidade:brinquedos:costuras-vivas": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "reaction",
+          "descricao": "Ao sofrer dano físico, marque 1 Ponto de Fadiga e, ao aplicar esse dano, marque 1 Ponto de Vida a menos (até um mínimo de zero). A redução é feita à mão: o sistema não a aplica sozinho.",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "usos": {
+            "max": "1",
+            "recovery": "shortRest"
+          },
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        }
+      ]
+    },
+    "subclasse:atirador-de-elite:especializacao:carga-ampliada": {
+      "recurso": {
+        "max": "3",
+        "recovery": "longRest",
+        "icon": "fa-solid fa-bullseye"
+      },
+      "notaRecurso": "Fichas adicionais da Carga Personalizada (3 + 3 = 6). Mesma recarga: descanso longo; início da sessão manual (PI4).",
+      "acoes": [
+        {
+          "slug": "alto-calibre",
+          "nome": "Alto Calibre",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ]
+        },
+        {
+          "slug": "cano-longo",
+          "nome": "Cano Longo",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ]
+        },
+        {
+          "slug": "forca-concussiva",
+          "nome": "Força Concussiva",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ]
+        },
+        {
+          "slug": "tiro-serrilhado",
+          "nome": "Tiro Serrilhado",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ]
+        },
+        {
+          "slug": "municao-tracante",
+          "nome": "Munição Traçante",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "efeitos": [
+            "tracante"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "tracante",
+          "nome": "Munição Traçante",
+          "transfer": false,
+          "duracao": "temporary",
+          "mudancas": [
+            {
+              "key": "system.difficulty",
+              "type": "add",
+              "value": -1
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "AQUA": {
+    "Build": {
+      "SoMestre": "Aqua RPG: só o mestre pode recriar os compêndios.",
+      "Inicio": "Aqua RPG: recriando os compêndios…",
+      "Concluido": "Aqua RPG: compêndios recriados ({total} itens).",
+      "Falhou": "Aqua RPG: falha ao recriar os compêndios. {erro}",
+      "PackAusente": "Compêndio {pack} não encontrado. Reinicie o servidor do Foundry depois de instalar ou atualizar o módulo."
+    },
+    "Dominio": {
+      "Registrado": "Aqua RPG: domínio registrado nas configurações de Homebrew do Daggerheart ({ids}).",
+      "Falhou": "Aqua RPG: não foi possível registrar o domínio Flagelo. Veja o console."
+    },
+    "Erro": {
+      "ChaveInvalida": "Chave de documento vazia ou inválida: {chave}.",
+      "Colisao": "As chaves \"{anterior}\" e \"{chave}\" geraram o mesmo id ({id}).",
+      "SlugInvalido": "Texto inválido para gerar slug: {texto}.",
+      "DominioSemConfig": "O domínio {dominio} não tem configuração em data/foundry.json.",
+      "EfeitoInexistente": "{chave}: a ação {acao} cita o efeito {efeito}, que não existe.",
+      "AncestralidadeHabilidades": "{chave}: uma ancestralidade precisa de exatamente 2 habilidades.",
+      "AutomacaoSemItem": "Automação em data/foundry.json para chave que não existe: {chaves}.",
+      "PastaSemPai": "Pasta com pai inexistente no compêndio {pack}."
+    }
+  }
+}

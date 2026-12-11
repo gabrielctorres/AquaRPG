@@ -1,0 +1,240 @@
+{
+  "slug": "flagelo",
+  "nome": "Flagelo",
+  "fonte": "Codex Aqua v5, p. 05 e 30–31",
+  "icone": "modules/aqua-rpg/assets/dominios/flageloIcon.png",
+  "carta": "modules/aqua-rpg/assets/cartas/FlageloCarta.jpg",
+  "descricao": "O domínio do Flagelo é a arte de agir no momento calculado. Destina-se a quem domina o espaço mutável entre si e os inimigos, transformando a distância em arma. Concentra-se na aplicação contínua da precisão, na disciplina do controle do campo de batalha e na pressão calculada. Suas táticas oferecem meios de desmontar a defesa de um adversário, seja com um disparo à distância, seja com um posicionamento engenhoso.",
+  "notaCartas": "Cartas sem id próprio no inventário: nas de categoria C ou E, mecanica = chave da carta.",
+  "cartas": [
+    {
+      "chave": "carta:flagelo:golpe-imobilizante",
+      "nome": "Golpe Imobilizante",
+      "nivel": 1,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 1,
+      "texto": "Em um ataque bem-sucedido com uma arma à distância, você pode marcar 1 Ponto de Fadiga para causar o dano normal da arma e prender a roupa ou armadura do alvo a uma superfície próxima. O alvo fica Imobilizado até gastar uma ação para se libertar.",
+      "categoria": "B"
+    },
+    {
+      "chave": "carta:flagelo:a-espera-da-abertura",
+      "nome": "À Espera da Abertura",
+      "nivel": 1,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 0,
+      "texto": "Se você não se mover nem atacar enquanto estiver em foco, pode definir um “gatilho” para um adversário que consiga ver. A qualquer momento antes de você voltar a ficar em foco, quando esse adversário se mover ou realizar uma ação, você pode imediatamente fazer um ataque de reação contra ele, desde que esteja ao alcance da sua arma.",
+      "categoria": "E",
+      "mecanica": "carta:flagelo:a-espera-da-abertura"
+    },
+    {
+      "chave": "carta:flagelo:tiro-de-advertencia",
+      "nome": "Tiro de Advertência",
+      "nivel": 1,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 1,
+      "texto": "Gaste 1 Ponto de Esperança para receber vantagem em uma rolagem para intimidar uma multidão ou indivíduo, disparando um projétil ou exibindo sua arma subitamente.",
+      "categoria": "B"
+    },
+    {
+      "chave": "carta:flagelo:retirada-calculada",
+      "nome": "Retirada Calculada",
+      "nivel": 2,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 1,
+      "texto": "Quando um adversário entrar em alcance corpo a corpo com você, marque 1 Ponto de Fadiga para fazer um teste de reação de Agilidade (12). Em caso de sucesso, mova-se imediatamente para uma distância muito próxima.",
+      "categoria": "B"
+    },
+    {
+      "chave": "carta:flagelo:fraqueza-estrutural",
+      "nome": "Fraqueza Estrutural",
+      "nivel": 2,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 1,
+      "texto": "Faça um teste de Conhecimento ou Instinto (12) para analisar um objeto mecânico, uma defesa estacionária ou uma barreira resistente. Em caso de sucesso, o mestre revela uma falha crítica ou vulnerabilidade estrutural. Se atacar esse ponto, você causa 1d10 de dano físico adicional.",
+      "categoria": "B + E",
+      "mecanica": "carta:flagelo:fraqueza-estrutural"
+    },
+    {
+      "chave": "carta:flagelo:reflexo-preditivo",
+      "nome": "Reflexo Preditivo",
+      "nivel": 3,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Quando um adversário errar um ataque contra você ou um aliado em distância próxima de você, gaste 1 Ponto de Esperança para marcá-lo. No próximo ataque que qualquer aliado fizer contra esse adversário, o aliado recebe vantagem enquanto você aponta uma brecha na guarda do inimigo.",
+      "categoria": "B + C",
+      "mecanica": "carta:flagelo:reflexo-preditivo"
+    },
+    {
+      "chave": "carta:flagelo:rasgando-o-horizonte",
+      "nome": "Rasgando o Horizonte",
+      "nivel": 3,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 3,
+      "texto": "O alcance máximo de todas as suas armas à distância aumenta em um patamar (por exemplo, Próximo passa a Distante; Distante passa a Muito Distante). Se acertar um alvo no seu novo alcance máximo, você causa 1d6 de dano físico adicional.",
+      "categoria": "C",
+      "mecanica": "carta:flagelo:rasgando-o-horizonte"
+    },
+    {
+      "chave": "carta:flagelo:postura-impassivel",
+      "nome": "Postura Impassível",
+      "nivel": 4,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Sua disciplina mental e seu distanciamento tático dificultam que abalem você. Receba vantagem em testes para resistir a manipulação mental. Além disso, quando obtiver um sucesso com Esperança em uma rolagem social, você pode perguntar ao mestre se a pessoa esconde um segredo tático ou uma ameaça física.",
+      "categoria": "E",
+      "mecanica": "carta:flagelo:postura-impassivel"
+    },
+    {
+      "chave": "carta:flagelo:tecnica-do-ricochete",
+      "nome": "Técnica do Ricochete",
+      "nivel": 4,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Marque 1 Ponto de Fadiga para fazer um teste de ataque com arma à distância, ricocheteando um projétil em uma superfície rígida próxima. Esse ataque ignora a cobertura do adversário, desde que exista uma trajetória para o ricochete alcançá-lo. Em caso de sucesso, cause o dano da sua arma mais 1d8 de dano físico.",
+      "categoria": "B"
+    },
+    {
+      "chave": "carta:flagelo:trajetoria-impecavel",
+      "nome": "Trajetória Impecável",
+      "nivel": 5,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 3,
+      "texto": "Você domina a física dos impactos. Quando obtiver um sucesso com Esperança em um ataque à distância, pode empurrar o alvo para o próximo patamar de distância, afastando-o de você, em vez de receber a Esperança.",
+      "categoria": "C",
+      "mecanica": "carta:flagelo:trajetoria-impecavel"
+    },
+    {
+      "chave": "carta:flagelo:vigiar-a-linha",
+      "nome": "Vigiar a Linha",
+      "nivel": 5,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Gaste 1 Ponto de Esperança antes de o seu foco terminar para vigiar a linha. Até você voltar a ficar em foco, nas duas primeiras vezes em que um adversário tentar se mover em direção a você ou a um aliado enquanto estiver ao alcance da sua arma, você pode imediatamente fazer um ataque de reação contra ele. Em caso de sucesso, o adversário deve marcar 2 Pontos de Fadiga ou encerrar imediatamente seu movimento onde estiver.",
+      "categoria": "B + E",
+      "mecanica": "carta:flagelo:vigiar-a-linha"
+    },
+    {
+      "chave": "carta:flagelo:foco-implacavel",
+      "nome": "Foco Implacável",
+      "nivel": 6,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Enquanto estiver em foco, se obtiver Medo em uma rolagem de ataque à distância, você pode marcar 3 Pontos de Fadiga em vez de passar o foco. Nesse caso, seu próximo ataque contra o mesmo alvo recebe vantagem.",
+      "categoria": "C",
+      "mecanica": "carta:flagelo:foco-implacavel"
+    },
+    {
+      "chave": "carta:flagelo:geometria-perfeita",
+      "nome": "Geometria Perfeita",
+      "nivel": 6,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 1,
+      "texto": "Ao usar uma habilidade que empurre ou deslize um adversário, você escolhe a direção exata do movimento, independentemente da origem do ataque. Se empurrar um adversário contra outro, ambos devem marcar 2 Pontos de Fadiga.",
+      "categoria": "E + B",
+      "mecanica": "carta:flagelo:geometria-perfeita"
+    },
+    {
+      "chave": "carta:flagelo:toque-do-flagelo",
+      "nome": "Toque do Flagelo",
+      "nivel": 7,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Se 4 ou mais cartas de domínio na sua mão forem do Flagelo, receba os seguintes benefícios:\n• Você pode manter uma sexta carta de domínio na sua mão, desde que seja do Flagelo e de 3º nível ou inferior.\n• Você recebe +2 em todos os testes de reação.",
+      "categoria": "B + C",
+      "mecanica": "carta:flagelo:toque-do-flagelo",
+      "modelo": "Cartas *-Touched* oficiais (domainTouched)"
+    },
+    {
+      "chave": "carta:flagelo:velocidade-do-impacto",
+      "nome": "Velocidade do Impacto",
+      "nivel": 7,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 1,
+      "texto": "Quando usar a carta de domínio Trajetória Impecável para empurrar um alvo, se ele colidir com um objeto sólido (uma parede, um pilar ou outra criatura), sofre 1d6 de dano adicional e fica Atordoado até o fim do próximo turno dele. Enquanto estiver Atordoado, não pode realizar ações na próxima vez que estiver em foco.",
+      "categoria": "C",
+      "mecanica": "carta:flagelo:velocidade-do-impacto"
+    },
+    {
+      "chave": "carta:flagelo:fluxo-da-batalha",
+      "nome": "Fluxo da Batalha",
+      "nivel": 8,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Você domina a arte do contra-ataque. Sempre que usar uma reação com sucesso, pode imediatamente recuperar 1 Ponto de Fadiga ou receber 1 Ponto de Esperança.",
+      "categoria": "B"
+    },
+    {
+      "chave": "carta:flagelo:impacto-destruidor",
+      "nome": "Impacto Destruidor",
+      "nivel": 8,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 3,
+      "texto": "Uma vez por sessão, quando causar dano que ultrapasse o Limiar Maior de um adversário, gaste 2 Pontos de Esperança para reduzir permanentemente a Dificuldade dele em 2 pelo restante do encontro, ao arrancar sua proteção.",
+      "categoria": "B",
+      "textoPdf": "Uma vez por sessão, quando causar dano que ultrapasse o Limiar Grave de um adversário, gaste 2 Pontos de Esperança para reduzir permanentemente a Dificuldade dele em 2 pelo restante do encontro, ao arrancar sua proteção.",
+      "decisoes": [
+        "0.4 Impacto Destruidor: o gatilho é o Limiar Maior, não o Grave (texto ajustado; o do PDF fica em textoPdf)"
+      ]
+    },
+    {
+      "chave": "carta:flagelo:postura-de-mira-infalivel",
+      "nome": "Postura de Mira Infalível",
+      "nivel": 9,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 3,
+      "texto": "Uma vez por sessão, você pode entrar em um estado de concentração total que dura até o fim do encontro. Enquanto estiver concentrado, obtém um sucesso crítico se o resultado do seu Dado de Esperança for exatamente um ponto maior que o do seu Dado de Medo. Quando esta carta é usada, ela é imediatamente colocada na sua reserva.",
+      "categoria": "C",
+      "mecanica": "carta:flagelo:postura-de-mira-infalivel"
+    },
+    {
+      "chave": "carta:flagelo:troca-tatica",
+      "nome": "Troca Tática",
+      "nivel": 9,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 3,
+      "texto": "Quando um aliado em distância próxima for alvo de um ataque, você pode imediatamente fazer um teste de reação de Agilidade (18). Em caso de sucesso, mova-se até ficar em alcance corpo a corpo do aliado e troque de lugar com ele. Você se torna o novo alvo do ataque, e o aliado pode imediatamente fazer um ataque de reação.",
+      "categoria": "B + E",
+      "mecanica": "carta:flagelo:troca-tatica"
+    },
+    {
+      "chave": "carta:flagelo:estratagema-do-grao-mestre",
+      "nome": "Estratagema do Grão-Mestre",
+      "nivel": 10,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 3,
+      "texto": "Você está três passos à frente de todos. No início de cada sessão, receba 3 marcadores de Estratagema. Você pode gastar um marcador a qualquer momento (inclusive enquanto um adversário estiver em foco) para:\n• Obrigar um adversário em distância próxima a refazer uma rolagem de ataque e ficar com o menor resultado.\n• Permitir que um aliado em distância muito próxima faça uma reação para se mover um patamar ou realizar um ataque.",
+      "categoria": "B"
+    },
+    {
+      "chave": "carta:flagelo:ancora-tatica",
+      "nome": "Âncora Tática",
+      "nivel": 10,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 3,
+      "texto": "Você tem um senso extraordinário de posicionamento. Enquanto estiver em distância muito próxima de um aliado, você e esse aliado recebem +2 na Evasão.",
+      "categoria": "B + E",
+      "mecanica": "carta:flagelo:ancora-tatica"
+    }
+  ]
+}

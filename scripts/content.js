@@ -9,7 +9,12 @@ export const PACKS = {
   dominios: "aqua-dominios",
   ancestralidades: "aqua-ancestralidades",
   comunidades: "aqua-comunidades",
+  tabelas: "aqua-tabelas",
 };
+
+/** Tipo de documento de cada pack (o padrão é Item). Também é o type das pastas do pack. */
+export const TIPO_DO_PACK = { [PACKS.tabelas]: "RollTable" };
+export const tipoDoPack = (pack) => TIPO_DO_PACK[pack] ?? "Item";
 
 /** Arquivos que construirPacotes precisa, caminho relativo à raiz do módulo. */
 export const ARQUIVOS_DE_DADOS = {
@@ -18,11 +23,12 @@ export const ARQUIVOS_DE_DADOS = {
   ancestralidades: "data/ancestralidades.json",
   comunidades: "data/comunidades.json",
   foundry: "data/foundry.json",
+  impulso: "data/impulso.json",
 };
 
 export const uuidNoPack = (pack, id) => `Compendium.${MODULE_ID}.${pack}.Item.${id}`;
 
-const escapar = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+export const escapar = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 /** Texto neutro (string com \n ou lista de parágrafos; "• " abre item de lista) -> HTML. */
 export function html(texto) {
@@ -201,8 +207,8 @@ function efeitoDoSrd(id, e, img) {
 }
 
 /**
- * Monta pastas e itens dos 5 compêndios.
- * @param {{pistoleiro, flagelo, ancestralidades, comunidades, foundry}} dados conteúdo de ARQUIVOS_DE_DADOS
+ * Monta pastas e documentos dos compêndios (5 de itens e o de tabelas).
+ * @param {{pistoleiro, flagelo, ancestralidades, comunidades, foundry, impulso}} dados conteúdo de ARQUIVOS_DE_DADOS
  * @returns {{pacotes: Object<string, {pastas: object[], itens: object[]}>, dominios: object[]}}
  */
 export function construirPacotes(dados) {
@@ -222,7 +228,8 @@ export function construirPacotes(dados) {
   };
   const atribuicao = (chave) => ({ source: foundry.atribuicao.source, page: pagina(chave), artist: foundry.atribuicao.artist });
   // mecanica só onde há parte C ou E (texto que a automação futura vai procurar); A e B puros não levam.
-  const temMecanica = (entrada) => entrada.mecanica && /[CE]/.test(entrada.categoria ?? "");
+  // Item que o módulo passou a automatizar por inteiro (automatizadoEm) também não leva.
+  const temMecanica = (entrada) => entrada.mecanica && /[CE]/.test(entrada.categoria ?? "") && !entrada.automatizadoEm;
   const bandeiras = (entrada, extra = {}) => ({
     [MODULE_ID]: { chave: entrada.chave, ...(temMecanica(entrada) ? { mecanica: entrada.mecanica } : {}), ...extra },
   });
@@ -237,7 +244,7 @@ export function construirPacotes(dados) {
   // Pai sempre antes do filho na lista, para criar em ordem.
   function pasta(pack, caminho, nome, { pai = null, sorting = "a", color = null, sort = 0 } = {}) {
     const chave = `pasta:${pack}:${caminho}`;
-    const doc = { _id: id(chave), name: nome, type: "Item", folder: pai, sorting, color, sort, description: "", flags: { [MODULE_ID]: { chave } } };
+    const doc = { _id: id(chave), name: nome, type: tipoDoPack(pack), folder: pai, sorting, color, sort, description: "", flags: { [MODULE_ID]: { chave } } };
     pacotes[pack].pastas.push(doc);
     return doc._id;
   }
@@ -475,10 +482,53 @@ export function construirPacotes(dados) {
     });
   }
 
+  // ---------- Tabelas de Impulso (RollTable, formato do pack rolltables do SRD) ----------
+  const pt = PACKS.tabelas;
+  const pImpulso = pasta(pt, "impulso", nomesPastas.tabelas.impulso, { sorting: "m", sort: 100 });
+  for (const t of construirTabelas(dados.impulso, id)) adicionar(pt, { ...t, folder: pImpulso });
+
   const sobrou = Object.keys(automacao).filter((k) => !automacaoUsada.has(k));
   if (sobrou.length) throw new ErroAqua("AQUA.Erro.AutomacaoSemItem", { chaves: sobrou.join(", ") });
   const iconeSobrou = Object.keys(icones).filter((k) => k !== "nota" && !iconesUsados.has(k));
   if (iconeSobrou.length) throw new ErroAqua("AQUA.Erro.IconeSemHabilidade", { chaves: iconeSobrou.join(", ") });
 
   return { pacotes, dominios: [dom] };
+}
+
+/**
+ * Tabelas A, B e C do Impulso como RollTable (sistema-formatos.md 9.8). _id da tabela = stableId(chave) e de
+ * cada resultado = stableId("<chave da tabela>:resultado:<n>"). Sem pasta nem sort (quem chama põe).
+ * @param {{img: string, imgResultado: string, tabelas: object[]}} impulso conteúdo de data/impulso.json
+ * @param {(chave: string) => string} id gerador de ids estáveis
+ */
+export function construirTabelas(impulso, id) {
+  return impulso.tabelas.map((t) => {
+    if (t.resultados.length !== 12) throw new ErroAqua("AQUA.Erro.TabelaD12", { chave: t.chave });
+    return {
+      _id: id(t.chave),
+      name: t.nome,
+      img: impulso.img,
+      description: html(t.cabecalho),
+      replacement: true,
+      displayRoll: true,
+      formula: t.formula,
+      // prefixo ("Quero", "No momento,", "Mas"): o botão Gerar opções monta a frase como no exemplo do livro.
+      flags: { [MODULE_ID]: { chave: t.chave, prefixo: t.prefixo } },
+      results: t.resultados.map((texto, i) => {
+        const chave = `${t.chave}:resultado:${i + 1}`;
+        return {
+          _id: id(chave),
+          type: "text",
+          weight: 1,
+          range: [i + 1, i + 1],
+          name: "",
+          img: impulso.imgResultado,
+          description: html(texto),
+          drawn: false,
+          flags: { [MODULE_ID]: { chave } },
+          documentUuid: null,
+        };
+      }),
+    };
+  });
 }

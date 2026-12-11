@@ -1,0 +1,53 @@
+<section
+    class='tab {{tabs.aqua.cssClass}} {{tabs.aqua.id}}'
+    data-tab='{{tabs.aqua.id}}'
+    data-group='{{tabs.aqua.group}}'
+>
+    <div class="aqua-aba">
+        <fieldset class="glassy aqua-bloco">
+            <legend>{{localize "AQUA.Ficha.Impulso.Titulo"}}</legend>
+            <textarea name="flags.aqua-rpg.impulso.texto" rows="4" placeholder="{{localize 'AQUA.Ficha.Impulso.Dica'}}" {{#unless aqua.editavel}}disabled{{/unless}}>{{aqua.impulso.texto}}</textarea>
+            <div class="aqua-botoes">
+                <button type="button" data-action="aquaGerarOpcoes">{{localize "AQUA.Ficha.Impulso.GerarOpcoes"}}</button>
+                <button type="button" data-action="aquaRegraDeImpulso" {{#if aqua.impulso.usado}}disabled{{/if}}>{{localize "AQUA.Ficha.Impulso.Regra"}}</button>
+                {{#if aqua.impulsoResolvido}}
+                <button type="button" data-action="aquaImpulsoResolvido">{{localize "AQUA.Ficha.Impulso.Resolvido"}}</button>
+                {{/if}}
+            </div>
+            {{#if aqua.impulso.usado}}<p class="aqua-nota">{{localize "AQUA.Ficha.Impulso.Usado"}}</p>{{/if}}
+        </fieldset>
+
+        {{#if aqua.blocos.carga}}
+        <fieldset class="glassy aqua-bloco">
+            <legend>{{localize "AQUA.Ficha.Carga.Titulo"}}</legend>
+            <ul class="aqua-fichas">
+                {{#each aqua.cargas as |carga|}}
+                <li><span>{{carga.nome}}</span> <strong>{{carga.valor}} / {{carga.max}}</strong></li>
+                {{/each}}
+            </ul>
+            <p class="aqua-nota">{{localize "AQUA.Ficha.Carga.Recargas"}}</p>
+        </fieldset>
+        {{/if}}
+
+        {{#if aqua.blocos.mira}}
+        <fieldset class="glassy aqua-bloco">
+            <legend>{{localize "AQUA.Ficha.Mira.Titulo"}}</legend>
+            <label class="aqua-interruptor">
+                <input type="checkbox" name="flags.aqua-rpg.miraPaciente" {{checked aqua.mira}} {{#unless aqua.editavel}}disabled{{/unless}}>
+                {{localize "AQUA.Ficha.Mira.Imovel"}}
+            </label>
+            <p class="aqua-nota">{{localize "AQUA.Ficha.Mira.Nota"}}</p>
+        </fieldset>
+        {{/if}}
+
+        {{#if aqua.blocos.valsa}}
+        <fieldset class="glassy aqua-bloco">
+            <legend>{{localize "AQUA.Ficha.Valsa.Titulo"}}</legend>
+            <div class="aqua-botoes">
+                <button type="button" data-action="aquaValsa" {{#unless aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Valsa.Botao"}}</button>
+            </div>
+            {{#if aqua.valsaArmada}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Valsa.Armada"}}</p>{{/if}}
+        </fieldset>
+        {{/if}}
+    </div>
+</section>

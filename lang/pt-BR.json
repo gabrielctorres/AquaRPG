@@ -21,7 +21,89 @@
       "AutomacaoSemItem": "Automação em data/foundry.json para chave que não existe: {chaves}.",
       "HabilidadeSemIcone": "{chave}: a habilidade não tem ícone em data/foundry.json (icones).",
       "IconeSemHabilidade": "Ícone em data/foundry.json (icones) para chave que não é habilidade: {chaves}.",
-      "PastaSemPai": "Pasta com pai inexistente no compêndio {pack}."
+      "PastaSemPai": "Pasta com pai inexistente no compêndio {pack}.",
+      "TabelaD12": "{chave}: uma tabela de Impulso precisa de 12 resultados (d12)."
+    },
+    "Settings": {
+      "ImpulsoResolvido": {
+        "Nome": "Impulso Resolvido (regra opcional)",
+        "Dica": "Mostra na aba Aqua o botão que transforma o Impulso antigo numa Experiência +2 (Codex Aqua, p. 27)."
+      }
+    },
+    "Sessao": {
+      "Sentinela": "Aqua RPG: marcador de sessão"
+    },
+    "Ficha": {
+      "Rotulo": "Aqua RPG: Ficha de Personagem",
+      "Aba": "Aqua",
+      "Impulso": {
+        "Titulo": "Impulso",
+        "Dica": "Um desejo, uma ação presente e uma complicação. Quero… No momento,… Mas…",
+        "GerarOpcoes": "Gerar opções",
+        "Regra": "Regra de Impulso",
+        "Resolvido": "Impulso Resolvido",
+        "Usado": "A Regra de Impulso já foi usada nesta sessão."
+      },
+      "Carga": {
+        "Titulo": "Carga Personalizada",
+        "Recargas": "Recarrega no descanso longo, no início da sessão e no descanso curto com a ação de intervalo Recarregar Carga Personalizada."
+      },
+      "Mira": {
+        "Titulo": "Mira Paciente",
+        "Imovel": "Imóvel em foco",
+        "Nota": "Ligado, um teste de dualidade em que o dado de Esperança mostra exatamente um a menos que o de Medo é um Sucesso Crítico. Mover o token desliga."
+      },
+      "Valsa": {
+        "Titulo": "Valsa de Balas",
+        "Botao": "Mover em foco (teste de Agilidade)",
+        "Armada": "Próximo ataque: +2d8 de dano físico."
+      }
+    },
+    "Impulso": {
+      "SemTabelas": "Aqua RPG: as tabelas de Impulso não estão no compêndio Aqua: Tabelas. O mestre precisa rodar buildPacks().",
+      "Opcao": "Opção de Impulso",
+      "Dados": "d12: A {a} · B {b} · C {c}",
+      "SemAliados": "Não há outro personagem no mundo.",
+      "JaUsado": "A Regra de Impulso já foi usada nesta sessão.",
+      "Vazio": "O campo Impulso está vazio.",
+      "Aliado": {
+        "Titulo": "Regra de Impulso: aliado",
+        "Rotulo": "Aliado envolvido na decisão:",
+        "Confirmar": "Dar 1 Esperança"
+      },
+      "Regra": {
+        "Titulo": "Regra de Impulso",
+        "Texto": "Uma vez por sessão, quando seu personagem tomar uma decisão importante para seguir ou contrariar seu Impulso, conte ao grupo o que aquela escolha significa para ele. Se a decisão mudar uma relação, abrir um caminho ou criar uma consequência para a história, escolha um dos benefícios abaixo. Você pode receber apenas um desses benefícios por sessão, mesmo que seu Impulso apareça outras vezes.",
+        "Mestre": "O mestre decide se a decisão vale."
+      },
+      "Beneficio": {
+        "Esperanca": "Ganhe 1 Esperança.",
+        "Fadiga": "Recupere 1 Ponto de Fadiga.",
+        "Aliado": "Um aliado envolvido na decisão ganha 1 Esperança.",
+        "AliadoNome": "{nome}, aliado envolvido na decisão, ganha 1 Esperança."
+      },
+      "Resolvido": {
+        "Titulo": "Impulso Resolvido",
+        "Texto": "O Impulso antigo vira uma Experiência +2 ligada ao que o personagem viveu. Ajuste o texto; depois escreva o Impulso novo.",
+        "Confirmar": "Criar Experiência +2"
+      }
+    },
+    "Brio": {
+      "Titulo": "Brio e Glória",
+      "Critico": "Sucesso Crítico em um ataque.",
+      "ZeroPV": "{alvo} foi reduzido a 0 PV.",
+      "Botao": "Recuperar 1 PF (Brio e Glória)",
+      "JaUsado": "Este Brio e Glória já foi usado.",
+      "Recuperou": "{nome} recuperou 1 Ponto de Fadiga (Brio e Glória)."
+    },
+    "Carga": {
+      "Recarregada": "Carga Personalizada de {nome} recarregada.",
+      "Descanso": {
+        "Nome": "Recarregar Carga Personalizada",
+        "Descricao": "Recupere todas as fichas gastas da Carga Personalizada (Pistoleiro).",
+        "Registrado": "Aqua RPG: ação de descanso curto Recarregar Carga Personalizada adicionada às configurações de Homebrew do Daggerheart.",
+        "Falhou": "Aqua RPG: não foi possível adicionar a ação de descanso Recarregar Carga Personalizada. Veja o console."
+      }
     }
   }
 }

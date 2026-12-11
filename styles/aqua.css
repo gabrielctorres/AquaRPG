@@ -1,0 +1,39 @@
+/* Só o necessário para a aba Aqua e as mensagens do módulo. O resto vem do tema do sistema. */
+.aqua-rpg .aqua-aba {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px;
+  overflow-y: auto;
+}
+.aqua-rpg .aqua-bloco textarea {
+  width: 100%;
+  resize: vertical;
+}
+.aqua-rpg .aqua-botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.aqua-rpg .aqua-fichas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.aqua-rpg .aqua-fichas li {
+  display: flex;
+  justify-content: space-between;
+}
+.aqua-rpg .aqua-interruptor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.aqua-rpg .aqua-nota {
+  font-size: var(--font-size-12, 12px);
+  opacity: 0.8;
+}
+.aqua-rpg .aqua-destaque {
+  font-weight: bold;
+}

@@ -520,3 +520,9 @@ e `domains/engenho-2` tem outras 21 cartas. Para eles, o PDF é a única fonte.
 - **Carga Ampliada** (AE2): recurso próprio de 3 fichas (3 + 3 = 6), porque `resource.max` não aceita fórmula com referência a outro item. Sangrar fica no texto.
 - **Sobrenatural** (CO1): custo 2 Esperança 1×/descanso; o +1d6+1 de Evasão fica no texto (efeito não rola dado).
 - **Carga Personalizada** (PI4): recarga automática no descanso longo; início de sessão e descanso curto com ação de intervalo ficam manuais.
+
+### Desvios de automação na 0.2.0
+- **Carga Personalizada** (PI4): as três recargas passam a ser automáticas: descanso longo (sistema), início da sessão (efeito-sentinela apagado pelo "Recarregar Sessão" do mestre) e descanso curto pela ação de intervalo "Recarregar Carga Personalizada" (Homebrew). Os efeitos de cada disparo (Alto Calibre, Cano Longo, Força Concussiva) continuam no texto.
+- **Mira Paciente** (AE1): o crítico com Esperança = Medo − 1 é aplicado pelo módulo em qualquer teste de dualidade; o chat mostra "Crítico Garantido" (rótulo do sistema). Mover o token desliga; o fim do foco sem mover é desligado à mão.
+- **Brio e Glória** (PI3) e **Valsa de Balas** (DU3): automatizados (botão no chat; +2d8 no próximo ataque).
+- **Condições novas**: status no token sem regra automática (D4). Sangrar segue no texto.

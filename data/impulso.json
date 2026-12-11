@@ -1,0 +1,70 @@
+{
+  "fonte": "Codex Aqua v5 (Livro I), Capítulo 2: Criando Impulsos, p. 26. Texto copiado do livro.",
+  "img": "icons/sundries/documents/document-torn-diagram-tan.webp",
+  "imgResultado": "icons/svg/d12-grey.svg",
+  "tabelas": [
+    {
+      "chave": "tabela:impulso:a",
+      "nome": "Tabela A — O que me move?",
+      "cabecalho": "Quero…",
+      "prefixo": "Quero",
+      "formula": "1d12",
+      "resultados": [
+        "descobrir o que aconteceu na Era Perdida.",
+        "encontrar alguém que desapareceu no mar.",
+        "proteger as pessoas que considero minha família.",
+        "cumprir uma promessa feita a alguém que perdi.",
+        "provar que posso escolher meu próprio destino.",
+        "recuperar algo que pertenceu ao meu povo.",
+        "encontrar um lugar onde eu possa viver livre.",
+        "desfazer uma injustiça cometida no passado.",
+        "deixar um legado que sobreviva a mim.",
+        "conhecer o que existe além das rotas dos mapas.",
+        "descobrir a verdade sobre minha origem.",
+        "escapar do futuro que minha família planejou para mim."
+      ]
+    },
+    {
+      "chave": "tabela:impulso:b",
+      "nome": "Tabela B — O que estou perseguindo ou evitando?",
+      "cabecalho": "No momento,…",
+      "prefixo": "No momento,",
+      "formula": "1d12",
+      "resultados": [
+        "procuro uma ilha que desapareceu dos mapas.",
+        "sigo os rastros de uma pessoa desaparecida.",
+        "investigo uma relíquia da Era Perdida.",
+        "busco respostas nas ruínas de Insula.",
+        "tento me aproximar de um espírito ligado ao Véu.",
+        "procuro alguém que conheceu minha família.",
+        "fujo de uma obrigação que herdei.",
+        "evito voltar ao lugar onde tudo começou.",
+        "escondo algo que encontrei durante uma viagem.",
+        "me afasto de quem espera que eu cumpra uma promessa.",
+        "tento deixar para trás uma antiga lealdade.",
+        "evito uma verdade que já começo a suspeitar."
+      ]
+    },
+    {
+      "chave": "tabela:impulso:c",
+      "nome": "Tabela C — O que torna isso difícil?",
+      "cabecalho": "Mas…",
+      "prefixo": "Mas",
+      "formula": "1d12",
+      "resultados": [
+        "alguém próximo a mim quer a mesma coisa por outro motivo.",
+        "minha família espera que eu siga outro caminho.",
+        "não sei se posso confiar na pessoa que me guia.",
+        "o Império também tem interesse nessa busca.",
+        "uma promessa antiga me impede de agir livremente.",
+        "conseguir o que desejo pode prejudicar alguém inocente.",
+        "parte da verdade foi apagada da história.",
+        "tenho medo do que farei se encontrar o que procuro.",
+        "alguém depende de mim para que eu desista.",
+        "meu povo considera essa busca perigosa ou proibida.",
+        "cada pista me afasta mais das pessoas que amo.",
+        "talvez esse sonho nunca tenha sido meu."
+      ]
+    }
+  ]
+}

@@ -7,12 +7,16 @@ import { PACKS } from "../scripts/content.js";
 
 const NOMES = Object.values(PACKS);
 
-test("buildPacks (mestre) recria os 5 compêndios, registra o Flagelo antes das cartas e trava de novo", async () => {
+test("buildPacks (mestre) recria os 6 compêndios, registra o Flagelo antes das cartas e trava de novo", async () => {
   const stub = instalarFoundryStub({ packs: NOMES });
   try {
     assert.equal(await buildPacks(), true, JSON.stringify(stub.notificacoes));
     const contagem = Object.fromEntries(NOMES.map((n) => [n, stub.game.packs.get(`aqua-rpg.${n}`).itens.size]));
-    assert.deepEqual(contagem, { "aqua-classes": 6, "aqua-subclasses": 8, "aqua-dominios": 21, "aqua-ancestralidades": 15, "aqua-comunidades": 4 });
+    assert.deepEqual(contagem, { "aqua-classes": 6, "aqua-subclasses": 8, "aqua-dominios": 21, "aqua-ancestralidades": 15, "aqua-comunidades": 4, "aqua-tabelas": 3 });
+    // O pack de tabelas é criado como RollTable, com a pasta do tipo RollTable.
+    assert.ok(stub.eventos.includes("RollTable.create:aqua-rpg.aqua-tabelas:3"));
+    const pastaTabelas = [...stub.game.packs.get("aqua-rpg.aqua-tabelas").pastas.values()];
+    assert.deepEqual(pastaTabelas.map((p) => p.type), ["RollTable"]);
     for (const n of NOMES) assert.equal(stub.game.packs.get(`aqua-rpg.${n}`).locked, true, `${n} destravado`);
     const iSetting = stub.eventos.indexOf("settings.set:daggerheart.Homebrew");
     const iCartas = stub.eventos.indexOf("Item.create:aqua-rpg.aqua-dominios:21");
@@ -60,7 +64,7 @@ test("compêndio ausente: falha com aviso antes de apagar qualquer coisa", async
     // Farol B7: o motivo chega traduzido pela chave, não como texto fixo.
     assert.match(stub.notificacoes.at(-1)[1], /AQUA\.Build\.PackAusente/);
     assert.deepEqual(stub.eventos, [], "nada apagado, criado ou gravado");
-    for (const n of NOMES.slice(0, -1)) assert.equal(stub.game.packs.get(`aqua-rpg.${n}`).locked, true);
+    for (const n of NOMES.filter((n) => n !== "aqua-comunidades")) assert.equal(stub.game.packs.get(`aqua-rpg.${n}`).locked, true);
   } finally {
     stub.remover();
   }

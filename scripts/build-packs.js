@@ -3,7 +3,7 @@
 // docs/referencias/foundry-core.md.
 import { MODULE_ID } from "./ids.js";
 import { ErroAqua } from "./erros.js";
-import { ARQUIVOS_DE_DADOS, PACKS, construirPacotes, dominioHomebrew } from "./content.js";
+import { ARQUIVOS_DE_DADOS, PACKS, construirPacotes, dominioHomebrew, tipoDoPack } from "./content.js";
 
 const SISTEMA = "daggerheart";
 const SETTING_HOMEBREW = "Homebrew";
@@ -67,24 +67,28 @@ async function criarPastas(pack, pastas) {
   }
 }
 
+// Classe de documento do pack (Item ou RollTable), pelo global do Foundry.
+const CLASSES = { Item: () => Item, RollTable: () => RollTable };
+
 async function recriarPack(nome, { pastas, itens }) {
+  const Documento = CLASSES[tipoDoPack(nome)]();
   const pack = game.packs.get(`${MODULE_ID}.${nome}`);
   if (!pack) throw new ErroAqua("AQUA.Build.PackAusente", { pack: `${MODULE_ID}.${nome}` });
   if (pack.locked) await pack.configure({ locked: false });
   try {
     const ids = (await pack.getIndex()).map((i) => i._id);
-    if (ids.length) await Item.deleteDocuments(ids, { pack: pack.collection });
+    if (ids.length) await Documento.deleteDocuments(ids, { pack: pack.collection });
     const pastasAntigas = pack.folders.map((f) => f.id);
     if (pastasAntigas.length) await Folder.deleteDocuments(pastasAntigas, { pack: pack.collection });
     await criarPastas(pack, pastas);
-    await Item.createDocuments(itens, { pack: pack.collection, keepId: true });
+    await Documento.createDocuments(itens, { pack: pack.collection, keepId: true });
   } finally {
     await pack.configure({ locked: true });
   }
   return itens.length;
 }
 
-/** Recria os 5 compêndios do módulo. Uso: game.modules.get("aqua-rpg").api.buildPacks() */
+/** Recria os compêndios do módulo (itens e tabelas). Uso: game.modules.get("aqua-rpg").api.buildPacks() */
 export async function buildPacks() {
   if (!game.user.isGM) {
     ui.notifications.error(game.i18n.localize("AQUA.Build.SoMestre"));

@@ -3,6 +3,57 @@
 Versões no formato SemVer. Texto das regras: Codex Aqua v5 (Livro I), com as decisões registradas em
 `docs/referencias/aqua-pdf.md` (seção 0.4).
 
+## [0.2.0] - 2026-12-11
+
+Plano: `docs/plano-0.2.0.md` (decisões D1 a D4). Roteiro de conferência: `docs/verificacao/0.2.0.md`.
+
+### Ficha Aqua
+- A ficha de personagem passa a ser a **Ficha Aqua**: a do sistema com uma aba "Aqua" a mais. A do sistema continua
+  disponível em Configurar Ficha. Se o mestre já tinha escolhido outra ficha padrão, a escolha dele vale.
+- A aba mostra o Impulso sempre e os blocos do Pistoleiro (Carga Personalizada, Mira Paciente, Valsa de Balas) só para
+  quem tem as habilidades.
+
+### Impulso
+- Campo Impulso na aba (desejo, ação presente e complicação).
+- Compêndio novo **Aqua: Tabelas** com as Tabelas A, B e C do livro (d12). "Gerar opções" rola as três e mostra a
+  frase no chat ("Quero… No momento,… Mas…").
+- **Regra de Impulso**: escolha um dos 3 benefícios (1 Esperança, recuperar 1 PF, 1 Esperança para um aliado
+  envolvido). O botão aplica, avisa no chat que o mestre decide se a decisão vale e fica desligado até a próxima sessão.
+- **Impulso Resolvido** (regra opcional, desligada por padrão nas configurações do módulo): transforma o Impulso antigo
+  numa Experiência +2 e limpa o campo. O id da Experiência vem de uma chave guardada no personagem, não é aleatório.
+- Início da sessão: a recarga de Sessão do mestre (aba Daggerheart) também libera a Regra de Impulso. Só conta quando
+  quem apaga o marcador é um mestre. Para isso cada
+  personagem leva um marcador de sessão nos Efeitos. Vale só para personagens com token vinculado e com a expiração
+  automática de efeitos ligada (limites do sistema).
+
+### Pistoleiro
+- **Carga Personalizada**: as fichas (e as da Carga Ampliada) também voltam no início da sessão e no descanso curto
+  com a ação de intervalo nova "Recarregar Carga Personalizada". A ação entra uma vez nas configurações de Homebrew,
+  ao lado das que o mestre já tiver; se o mestre apagar, ela não volta.
+- **Brio e Glória**: crítico num ataque, ou adversário levado a 0 PV, mostra no chat o botão "Recuperar 1 PF (Brio e
+  Glória)". Cada botão vale uma vez e só para quem controla o Pistoleiro. O caso dos 0 PV usa o resumo de dano do
+  sistema (ligado por padrão) e só reconhece o adversário cujo token está na cena que quem aplica o dano está vendo.
+- **Mira Paciente**: interruptor "Imóvel em foco". Ligado, qualquer teste de dualidade com Esperança = Medo − 1 vira
+  Sucesso Crítico (o sistema mostra "Crítico Garantido"). Mover o token desliga; sair do foco sem mover é à mão.
+- **Valsa de Balas**: botão que rola Agilidade e arma +2d8 de dano físico no próximo ataque. O próximo ataque consome
+  o bônus, acerte ou erre: se errar, ele some logo depois da rolagem de ataque; se acertar, fica para o dano desse
+  ataque e some depois dele (mesmo que o jogador desmarque o bônus no diálogo de dano).
+- Brio e Glória e Valsa de Balas perdem a marcação `mecanica` (automatizados por inteiro). Carga Personalizada,
+  Carga Ampliada e Mira Paciente continuam marcadas (efeitos dos disparos, Sangrar e o fim do foco ficam à mão).
+
+### Condições
+- Atordoado, Sangrando, Em Chamas, Camuflado, Invisível, Intimidado e Marcado por Tinta como status de token, com
+  ícone e descrição do livro. Sem regra automática nesta versão.
+
+### Para o mestre
+- Depois de atualizar: voltar à tela de configuração (ou reiniciar o servidor) para o Foundry ler o compêndio novo, e
+  rodar `buildPacks()` de novo. No teste, voltar ao setup e reabrir o mundo bastou.
+- Diálogo da Regra de Impulso com largura fixa (abria ocupando a tela toda).
+
+### Revisão e teste
+- Revisão do Farol: 91% de conformidade; as 8 observações foram corrigidas ou registradas.
+- Teste no Foundry 14.369 com Daggerheart 2.12.4: ver o resultado em `docs/verificacao/0.2.0.md`.
+
 ## [0.1.0] - 2026-12-11
 
 - Idioma: `lang/pt-BR.json` também declarado como `en` no module.json. O Foundry em inglês não carregava o arquivo pt-BR e mostrava as chaves AQUA.* cruas (achado no teste real no Foundry 14.369). O texto continua só em pt-BR.

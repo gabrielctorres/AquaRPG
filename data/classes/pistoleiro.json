@@ -59,7 +59,8 @@
       "nome": "Brio e Glória",
       "texto": "Sempre que obtiver um Sucesso Crítico em um ataque, pode recuperar 1 Ponto de Fadiga adicional. Além disso, quando reduzir um Adversário a 0 PV, pode recuperar 1 Ponto de Fadiga.",
       "mecanica": "PI3",
-      "categoria": "C"
+      "categoria": "C",
+      "automatizadoEm": "0.2.0"
     },
     {
       "chave": "classe:pistoleiro:recurso:carga-personalizada",
@@ -139,7 +140,8 @@
           "nome": "Valsa de Balas",
           "texto": "Sempre que fizer um teste de Agilidade para se mover a outro local enquanto estiver em foco (por exemplo, de Próximo para Distante), seu próximo ataque causa +2d8 de dano físico.",
           "mecanica": "DU3",
-          "categoria": "C"
+          "categoria": "C",
+          "automatizadoEm": "0.2.0"
         }
       ]
     },

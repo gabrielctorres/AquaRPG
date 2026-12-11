@@ -1,6 +1,7 @@
 // Stub mínimo dos globais do Foundry para testar scripts do módulo no Node.
-// Só o que o módulo usa: Hooks, game.modules/user/settings/i18n/packs, ui.notifications,
-// foundry.utils (getRoute, fetchJsonWithTimeout, deepClone) e Item/Folder com pack.
+// Só o que o módulo usa: Hooks, game.modules/user/users/settings/i18n/packs/system.api, ui.notifications,
+// foundry.utils (getRoute, fetchJsonWithTimeout, deepClone), Actors.registerSheet, CONFIG.statusEffects e
+// Item/Folder/RollTable com pack.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -22,6 +23,15 @@ class PackFalso {
   }
   get folders() {
     return [...this.pastas.values()].map((f) => ({ id: f._id }));
+  }
+}
+
+// Ficha de personagem do sistema (game.system.api.applications.sheets.actors.Character), só a forma estática.
+class ClasseFichaFalsa {
+  static PARTS = { header: { id: "header" }, effects: { id: "effects" } };
+  static TABS = { primary: { tabs: [{ id: "features" }, { id: "effects" }], initial: "features", labelPrefix: "X" } };
+  async _preparePartContext(_partId, context) {
+    return context;
   }
 }
 
@@ -49,7 +59,7 @@ function classeDeDocumento(nome, campo, log) {
   };
 }
 
-export function instalarFoundryStub({ moduleId = "aqua-rpg", isGM = true, packs = [] } = {}) {
+export function instalarFoundryStub({ moduleId = "aqua-rpg", isGM = true, packs = [], homebrew } = {}) {
   const ganchos = new Map();
   const registrar = (nome, fn, once) => {
     if (!ganchos.has(nome)) ganchos.set(nome, []);
@@ -77,13 +87,23 @@ export function instalarFoundryStub({ moduleId = "aqua-rpg", isGM = true, packs 
     },
   };
 
-  const settings = new Map([["daggerheart.Homebrew", { domains: { arcana: { id: "arcana" } } }]]);
+  const settings = new Map([["daggerheart.Homebrew", homebrew ?? { domains: { arcana: { id: "arcana" } } }]]);
+  const registradas = new Map();
+  const fichas = [];
+  const usuario = { id: "usuario1", isGM };
   const notificacoes = [];
   const game = {
     modules: new Map([[moduleId, { id: moduleId, active: true }]]),
-    user: { isGM },
+    user: usuario,
+    users: { activeGM: isGM ? usuario : null },
+    actors: [],
+    system: { api: { applications: { sheets: { actors: { Character: ClasseFichaFalsa } } } } },
     packs: mapaPacks,
     settings: {
+      register(ns, k, cfg) {
+        registradas.set(`${ns}.${k}`, cfg);
+        if (!settings.has(`${ns}.${k}`)) settings.set(`${ns}.${k}`, cfg.default);
+      },
       get: (ns, k) => structuredClone(settings.get(`${ns}.${k}`)),
       async set(ns, k, v) {
         eventos.push(`settings.set:${ns}.${k}`);
@@ -113,17 +133,21 @@ export function instalarFoundryStub({ moduleId = "aqua-rpg", isGM = true, packs 
       },
       deepClone: (o) => structuredClone(o),
     },
+    documents: { collections: { Actors: { registerSheet: (scope, classe, opcoes) => fichas.push({ scope, classe, opcoes }) } } },
   };
+  const CONFIG = { statusEffects: [] };
 
-  const nomes = ["Hooks", "game", "ui", "foundry", "Item", "Folder"];
+  const nomes = ["Hooks", "game", "ui", "foundry", "CONFIG", "Item", "Folder", "RollTable"];
   const anteriores = Object.fromEntries(nomes.map((n) => [n, globalThis[n]]));
   Object.assign(globalThis, {
     Hooks,
     game,
     ui,
     foundry,
+    CONFIG,
     Item: classeDeDocumento("Item", "itens", log),
     Folder: classeDeDocumento("Folder", "pastas", log),
+    RollTable: classeDeDocumento("RollTable", "itens", log),
   });
   return {
     Hooks,
@@ -131,6 +155,9 @@ export function instalarFoundryStub({ moduleId = "aqua-rpg", isGM = true, packs 
     eventos,
     notificacoes,
     settings,
+    registradas,
+    fichas,
+    CONFIG,
     remover() {
       for (const n of nomes) {
         if (anteriores[n] === undefined) delete globalThis[n];

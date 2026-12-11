@@ -74,6 +74,9 @@
     },
     "comunidades": {
       "recursos": "Recursos de Comunidade"
+    },
+    "tabelas": {
+      "impulso": "Impulso"
     }
   },
   "classes": {
@@ -152,7 +155,7 @@
         "recovery": "longRest",
         "icon": "fa-solid fa-bullseye"
       },
-      "notaRecurso": "O sistema aceita uma recarga por recurso: descanso longo. Início da sessão e descanso curto com ação de intervalo ficam manuais (mecanica PI4).",
+      "notaRecurso": "O sistema aceita uma recarga por recurso: descanso longo. Início da sessão e descanso curto com ação de intervalo: módulo (scripts/pistoleiro.js, 0.2.0). Efeitos no disparo continuam no texto (mecanica PI4).",
       "acoes": [
         {
           "slug": "alto-calibre",
@@ -644,7 +647,7 @@
         "recovery": "longRest",
         "icon": "fa-solid fa-bullseye"
       },
-      "notaRecurso": "Fichas adicionais da Carga Personalizada (3 + 3 = 6). Mesma recarga: descanso longo; início da sessão manual (PI4).",
+      "notaRecurso": "Fichas adicionais da Carga Personalizada (3 + 3 = 6). Mesmas recargas: descanso longo pelo sistema; início da sessão e descanso curto com ação de intervalo pelo módulo (0.2.0).",
       "acoes": [
         {
           "slug": "alto-calibre",

@@ -733,3 +733,273 @@ O padrão oficial do "ou" é **duas ações `healing`**: Gore and Glory [S:domai
   Nenhum item oficial usa dado em `system.evasion` nem em outro campo numérico.
 - Conclusão: "+1d6+1 de Evasão" fica **só texto** (a ação pode cobrar as 2 Esperanças com `uses 1/shortRest`, como
   Bone-Touched 1.6, sem efeito).
+
+---
+
+## 9. Reconhecimento da 0.2.0
+
+Conferido em 2026-12-11 pelo Sonar, contra `docs/plano-0.2.0.md`. Só leitura no sistema 2.12.4, no core 14.369 e na
+tag 2.12.4 do repositório (clone raso no scratchpad). Mesmas siglas do topo: [B:n], [S:arquivo], [F:arquivo:n].
+**Resumo do que não tem forma oficial:** R2 (nenhum hook de "início da sessão"), R3 (nenhum hook de "ação de descanso
+escolhida"), R4 (não existe faixa de crítico), R5 (nada remove o bônus depois do "próximo ataque"), R7 (o hook de dano
+não diz quem causou). Para cada um há uma alternativa sem patch abaixo.
+
+### 9.1 (R1) Aba nova na ficha herdada: **há forma oficial**
+- `CharacterSheet` [B:21977] declara `static PARTS` [B:22073-22114] (`limited, sidebar, header, features, loadout,
+  inventory, biography, effects`, cada um `{id, scrollable?, template}`) e `static TABS` [B:22118-22124]:
+  `{primary: {tabs: [{id:'features'},{id:'loadout'},{id:'inventory'},{id:'biography'},{id:'effects'}], initial: 'features', labelPrefix: 'DAGGERHEART.GENERAL.Tabs'}}`.
+- Como o core usa isso (ApplicationV2):
+  - `_configureRenderParts` faz `deepClone(this.constructor.PARTS)` [F:client/applications/api/handlebars-application.mjs:88-92].
+    O sistema só tira `limited` para quem não é LIMITED [B:20976-20988]; uma parte nova entra sozinha.
+  - `_prepareContext` monta `context.tabs = this._prepareTabs(grupo)` quando há um só grupo [F:client/applications/api/application.mjs:691-694];
+    `_prepareTabs` dá a cada aba `{group, id, active, cssClass, label}`, e `label` vem de `labelPrefix.id` **só se a
+    aba não trouxer `label` próprio** (`tab.label ??=`) [F:…/application.mjs:704-716]. `_getTabsConfig` lê `this.constructor.TABS[grupo]` [F:…:725-727].
+  - `DEFAULT_OPTIONS` é **mesclado** pela cadeia de herança [F:…/application.mjs:441-443]: a subclasse declara só as
+    `actions`/`classes` novas. `PARTS` e `TABS` **não** são mesclados (campo estático sombreia): a subclasse espalha os do pai.
+- Navegação: `header.hbs:136` inclui `templates/sheets/global/tabs/tab-navigation.hbs`, que faz `{{#each tabs as |tab|}}`
+  e cria `<a data-action="tab" data-group data-tab>{{localize tab.label}}</a>`: a aba nova aparece sem mexer no template do sistema.
+- Molde do conteúdo da aba (igual a `biography.hbs`/`tab-effects.hbs`):
+  `<section class='tab {{tabs.aqua.cssClass}} {{tabs.aqua.id}}' data-tab='{{tabs.aqua.id}}' data-group='{{tabs.aqua.group}}'>…</section>`.
+  O CSS do sistema já põe qualquer `.tab` na célula certa da grade (`grid-row: 2; grid-column: 2`, e `.tab.active` em flex)
+  [`styles/daggerheart.css:1190-1218`].
+- Dados da parte: sobrescrever `_preparePartContext(partId, context, options)` chamando `super` primeiro (o sistema faz
+  `switch (partId)` [B:22231-22252]).
+- Forma (molde do edgeheart, só referência: `Data/modules/edgeheart-cyberpunk/scripts/edgeheart-character.js:651-699`):
+  ```js
+  const Base = game.system.api.applications.sheets.actors.Character;
+  class AquaCharacterSheet extends Base {
+    static DEFAULT_OPTIONS = { classes: ["aqua-rpg"], actions: { aquaX: AquaCharacterSheet.#x } };
+    static PARTS = { ...Base.PARTS, aqua: { id: "aqua", scrollable: [".aqua-aba"], template: "modules/aqua-rpg/templates/aba-aqua.hbs" } };
+    static TABS = { primary: { ...Base.TABS.primary, tabs: [...Base.TABS.primary.tabs, { id: "aqua", label: "Aqua" }] } };
+    async _preparePartContext(partId, context, options) {
+      context = await super._preparePartContext(partId, context, options);
+      if (partId === "aqua") { /* context.aqua = … */ }
+      return context;
+    }
+  }
+  ```
+- **Ficha padrão (D2):** `registerSheet` guarda o pedido até o `ready` e processa em ordem [F:client/applications/apps/document-sheet-config.mjs:410-419].
+  Em `#registerSheet` [F:…:428-456]: `isDefault = existingDefault ? existingDefault === id : makeDefault`, onde
+  `existingDefault` é a escolha salva na setting `core.sheetClasses`. Logo `makeDefault: true` do módulo (registrado depois
+  do sistema, [B:50138]) vence **enquanto o mestre não tiver salvo outro padrão** em Configurar Ficha; se salvou, vale o salvo.
+  O id da ficha é `"aqua-rpg." + sheetClass.name` [F:…:413]: não renomear a classe depois de publicada.
+
+### 9.2 (R2) "Início da sessão": **não há hook; há um mecanismo oficial que serve**
+- Recarga `session` existe em `CONFIG.DH.GENERAL.refreshTypes` [B:702-719]. Quem dispara: **só** o botão do mestre na aba
+  "Daggerheart" da barra lateral (`DaggerheartMenu` [B:24512], `#onRefreshActors` [B:24573-24579]) chamando
+  `RefreshFeatures(refreshKeys)` [B:4640-4741]. A função **não é exportada** (só aparece em [B:4640] e [B:24575]) e
+  **não chama hook**.
+- O que ela faz, para cada ator de `game.actors` do tipo `character`/`adversary` **com `prototypeToken.actorLink`** [B:4648]:
+  1. `expireActiveEffects(actor, refreshTypes)` [B:4649]: apaga os ActiveEffects cujo `system.duration.type` é um dos
+     tipos escolhidos [B:4379-4399, 4370-4374]. Depende da setting `Automation.autoExpireActiveEffects` (padrão `true`,
+     [B:18432-18436]).
+  2. Zera `resource.value` dos itens com `resource.recovery` igual ao tipo [B:4653-4671] e `uses.value` das ações [B:4673-4697].
+  3. Cria uma mensagem sem tipo e sem flags (`title` + `content` do `refreshMessage.hbs`) [B:4724-4737].
+- `DhRefresh` **não** é isso: é um sinal de "redesenhar a interface" com `{refreshType}` de `RefreshType`
+  (`DhCoundownRefresh`, `DhTagTeamRollRefresh`, `DhGroupRollRefresh`, `DhEffectsDisplayRefresh`, `DhSceneRefresh`,
+  `DhCompendiumBrowserRefresh`) [B:13184-13191, 13137-13138]. Nenhum valor é "session".
+- Durações de efeito: `CONFIG.DH.EFFECTS.activeEffectDurations` = `temporary, act, scene, shortRest, longRest, session, custom`
+  [B:2655-2684]; campo `system.duration.type` do efeito `base` [B:34479-34487]. Formato nos packs (Mockery, [S:adversaries/adversary_Courtier_CBBuEXAlLKFMJdjg.json]):
+  `{"type": "base", "system": {"changes": [], "duration": {"type": "scene"}, …}}`. Nenhum documento oficial usa `"session"`
+  (conferido em todo `src/packs`), mas o valor é aceito pelo `choices`.
+- **Alternativa sem patch (recomendada):** o módulo mantém no ator um efeito-sentinela `type: "base"`,
+  `system.duration.type: "session"`, `system.changes: []`, marcado com `flags["aqua-rpg"].chave = "sessao"`. Quando o mestre
+  faz a recarga de sessão, o sistema apaga esse efeito e o core dispara `deleteActiveEffect` em todos os clientes; o
+  módulo escuta (`Hooks.on("deleteActiveEffect", (efeito, opcoes, userId) => …)`, agir só em `game.user.id === userId`)
+  e recarrega a Carga Personalizada, zera `impulso.usadoNaSessao` e recria a sentinela. Limites herdados do sistema:
+  só pega atores com `actorLink` e só se `autoExpireActiveEffects` estiver ligado.
+- Plano B (mais simples, não automático): botão "Nova sessão" no próprio módulo, só para o mestre.
+
+### 9.3 (R3) Descanso curto com ação de intervalo: **dá para acrescentar a ação; não há hook de "ação escolhida"**
+- As ações de descanso vêm da setting `daggerheart.Homebrew`, campo `restMoves` [B:18692-18701]:
+  `{shortRest: {nrChoices: 2, moves: {<id>: move}}, longRest: {…}}`, com o padrão em `CONFIG.DH.GENERAL.defaultRestOptions`
+  [B:271-…, exportado em B:974]. Cada `move` (`restMoveField`, [B:18565-18576]):
+  `{name: String (required), icon: String (required, classe Font Awesome), img: FilePath, description: HTML, actions: ActionCollection, effects: Object[]}`.
+  Exemplo oficial `prepare` [B:380-430]: `actions` é um objeto `{<_id>: {_id, type: 'healing', systemPath: 'restMoves.shortRest.moves.prepare.actions', name, img, actionType: 'action', chatDisplay: false, target: {type: 'self'}, damage: {parts: {hope: {applyTo: 'hope', value: {custom: {enabled: true, formula: '1'}}}}}}}`.
+- O próprio menu Homebrew cria uma ação nova assim [B:19324-19334]:
+  `updateSource({["restMoves.shortRest.moves." + randomID()]: {name, img, description: '', actions: [], effects: []}})`.
+  A migração do sistema só completa ações dos moves padrão e preserva os outros [B:46677-46690].
+- **Um módulo pode acrescentar sem patch**: mesmo caminho do domínio da seção 3 — no `ready`, só o mestre, ler a setting,
+  `toObject()`, gravar `restMoves.shortRest.moves.aquaRecarregarCarga = {name, icon, img, description, actions: {}, effects: []}`
+  e `game.settings.set("daggerheart", "Homebrew", data)`. Id fixo = idempotente; o mestre vê e pode apagar no menu Homebrew.
+  A janela de descanso lê `game.system.settings.homebrew.restMoves` ao abrir [B:12016], e o `onChange` da setting atualiza
+  essa referência sem recarregar (seção 3).
+- Como a escolha aparece: `DhpDowntime.takeDowntime` [B:12181-12275] cria uma ChatMessage **sem `type`** com
+  `system: {moves: [{...move, movePath: "shortRest.moves.<id>", needsTarget}], actor: <uuid do ator>}` [B:12186-12195, 12201-12231].
+  Mensagem sem tipo não tem DataModel, e o core guarda o `system` como objeto simples (`initialize` → `deepClone(value)`)
+  [F:common/data/fields.mjs:4337-4348]: `message.system.moves` e `message.system.actor` ficam legíveis.
+- **Detecção sem patch (recomendada):** `Hooks.on("createChatMessage", msg => …)` e procurar
+  `msg.system?.moves?.some(m => m.movePath === "shortRest.moves.aquaRecarregarCarga")`; o ator é `fromUuid(msg.system.actor)`.
+  Agir só no cliente do autor (`msg.author.id === game.user.id`) para não recarregar duas vezes.
+  (Alternativa: dar ao move uma ação sem efeito e escutar `daggerheart.postUseAction`; mais peças, mesmo resultado.)
+- `DowntimeTrigger` [nome em B:3107]: emitido **só** pelo botão "descanso" da ficha de Grupo (Party), por socket, com
+  `{actorId: <uuid>, downtimeType: 'shortRest'|'longRest'}` [B:26893-26912]; quem recebe roda
+  `Hooks.callAll('DowntimeTrigger', data)` [B:13140-13141], e o sistema só abre a janela de descanso para o dono
+  (`PartySheet.downtimeMoveQuery` [B:26940-26946], ligado em [B:50370]). O botão da ficha do personagem abre a janela direto,
+  sem esse hook [B:23259-23263]. Não diz qual ação foi escolhida: **não serve** para a recarga.
+
+### 9.4 (R4) Crítico sob condição (Esperança = Medo − 1): **não há faixa de crítico; há `guaranteedCritical`**
+- O crítico de dualidade é só `dHope.total === dFear.total`, ou `guaranteedCritical` [B:44581-44585]. `withHope`/`withFear`
+  devolvem `false` quando `guaranteedCritical` [B:44587-44595]; o rótulo vira "Sucesso Crítico Garantido"
+  (`DAGGERHEART.GENERAL.guaranteedCriticalSuccess`) [B:44597-44605]. Não há campo de faixa de crítico para personagem
+  (`criticalThreshold` existe só no adversário, d20). Nenhum item dos packs usa chave com "crit" em `changes`.
+- Única forma oficial de forçar crítico: change `system.rules.roll.guaranteedCritical` (schema [B:35726-35729]). O
+  `MoveContext.initialize` liga `guaranteedCritical` se **qualquer** efeito aplicado tiver essa chave, e pula o diálogo
+  [B:10275-10282]; o construtor da rolagem lê `options.guaranteedCritical` [B:44505]. Uso oficial: Blaze of Glory cria o
+  efeito com `{key: 'system.rules.roll.guaranteedCritical', type: 'add', value: 'true'}` [B:11921-11936]. É incondicional:
+  **não serve** para "Esperança = Medo − 1".
+- Ordem da rolagem [B:9557-9568]: `preRoll*` (sem dados) → diálogo → `post*RollConfiguration` (rolagem montada, **não
+  avaliada**) [B:9579-9598] → `buildEvaluate` → `buildPost`. No `D20Roll.buildEvaluate` já se calcula
+  `target.hit = roll.isCritical || total >= dificuldade` e `config.roll.success` [B:10090-10102]. Depois,
+  `DHRoll.buildPost` chama `daggerheart.postRoll` / `postRollDuality` **antes** de criar a mensagem [B:9657-9668];
+  a mensagem guarda `system: deepClone(config)` e `rolls: [roll]` [B:9701-9707]. Só então
+  `DualityRoll.buildPost` [B:44697-44702] roda `dualityUpdate` → `addDualityResourceUpdates`, que dá +1 Esperança e
+  −1 Estresse lendo `config.evaluated.isCritical` [B:44729-44749, 44769].
+- `roll.options` **é** o próprio `config` (o core guarda a referência, [F:client/dice/roll.mjs:38]; `createRollInstance`
+  passa `config` [B:9570-9572]); `MoveContext.toJSON` serializa as propriedades próprias [B:10356-10360], então
+  `config.guaranteedCritical` vai para a rolagem salva e volta no `fromData`.
+- **Alternativa sem patch (recomendada):** em `Hooks.on("daggerheart.postRollDuality", (config, message) => …)`, com Mira
+  Paciente ligada e ataque (`config.roll?.type === "attack"`, tipo de rolagem em [B:789-…]; a arma oficial tem
+  `system.attack.roll.type: "attack"`, ex. [S:items/weapons/weapon_Aantari_Bow_ijodu5yNBoMxpkHV.json]):
+  se `config.evaluated.dHope.total === config.evaluated.dFear.total - 1`, então
+  `config.evaluated.guaranteedCritical = true; config.guaranteedCritical = true;` e refazer o que já foi calculado:
+  `config.targets.forEach(t => t.hit = true); if (config.roll) config.roll.success = true;`.
+  Efeitos: a mensagem sai crítica, o dano lê `message.system.roll.isCritical` [B:8086, 10370-10380] e dá o bônus de
+  crítico, e a Esperança/Estresse do crítico entram. **Diferenças a aceitar:** o rótulo diz "Crítico Garantido" e a
+  rolagem não conta "com Esperança" (o crítico já dá a Esperança). Precedente de módulo mexendo na rolagem por hook
+  oficial: `edgeheart-character.js:1228` (`postDualityRollConfiguration`).
+
+### 9.5 (R5) +2d8 de dano físico no próximo ataque: **o bônus é oficial; "só o próximo" não é**
+- Chave atual: `system.bonuses.damage.dice` (lista de textos, `bonusField` [B:35267-35272]; no personagem
+  `bonuses.damage` [B:35586]). **Não usar** `system.bonuses.damage.physical.dice`: é formato antigo que a migração
+  converte em `system.bonuses.damage.dice` + condicional [B:34273-34379] (ainda aparece no config de BP Modifiers [B:1229]).
+- "Físico" é uma **condicional** do efeito: `system.conditionals: [{type: "damageType", damageType: "physical"}]`
+  (`DamageTypeConditional`, testa `action.damage.main.type.has(...)` [B:34214-34256]). Para limitar a ataques:
+  `{type: "actionType", actionTypes: ["attack"]}` (`ActionTypeConditional` [B:34153-34211]; ids em
+  `CONFIG.DH.EFFECTS.actionType` = `action, reaction, attack, spellcast` [B:2779-…]).
+- Molde oficial quase igual: **Grindletooth Venom** ("+1d6 na próxima rolagem de dano")
+  [S:items/consumables/consumable_Grindletooth_Venom_8WkhvSzeOmLdnoLJ.json]:
+  `{"name": "Grindletooth Venom", "type": "base", "transfer": false, "system": {"changes": [{"key": "system.bonuses.damage.dice", "type": "add", "value": "1d6", "priority": null, "phase": "initial"}], "duration": {"description": ""}, "conditionals": [{"type": "damageType", "damageType": "physical"}]}}`,
+  aplicado por uma ação `type: "effect"`. **O sistema não remove esse efeito depois da rolagem**: "próxima" fica a cargo
+  da mesa.
+- Como entra no dano: a rolagem monta `options.bonusEffects` com os efeitos que passam nas condicionais e têm chave
+  `system.bonuses.damage`, cada um `{id, name, changes, origEffect, selected: !effect.disabled}` [B:9937-9967, 9532-9534,
+  12977-12991]; `getBonus` soma só os `selected` [B:9870-9893]. O diálogo de dano deixa o jogador desmarcar.
+- **Quando "o próximo ataque" aconteceu (sem patch):** o dano passa sempre por `DamageRoll.build`, tanto no fluxo da ação
+  quanto pelo botão "Rolar dano" do chat (`DamageField.execute(config, messageId, true)` [B:8062-8103],
+  chamado por `onRollDamage` [B:42156-42160]). `DamageRoll` não tem sufixo de hook (`getHooks` → `[]` [B:9783]), então o
+  hook é o **genérico** `daggerheart.postRoll(config, message)` [B:9659], chamado em `DamageRoll.buildPost` [B:12941].
+  Recomendado: nele, se `config.bonusEffects?.[idDoEfeito]?.selected` e `config.action?.type === "attack"`
+  (ou `config.roll?.type`), apagar o efeito da Valsa e limpar `flags["aqua-rpg"].valsa`.
+  `daggerheart.postDamageAction` **não serve sozinho**: só roda dentro de `executeWorkflow` [B:11024-11031], e o botão do
+  chat chama o passo direto, sem hook.
+
+### 9.6 (R6) Status de token: **há forma oficial**
+- O sistema monta no `setup` [B:50230-50241]:
+  `CONFIG.statusEffects = [...CONFIG.statusEffects.filter(x => !['dead','unconscious'].includes(x.id)), ...Object.values(CONFIG.DH.GENERAL.conditions()).map(x => ({...x, name: game.i18n.localize(x.name), systemEffect: true}))]`.
+- `CONFIG.DH.GENERAL.conditions` é uma **função** que devolve objeto novo a cada chamada [B:248-269, exportada B:964]:
+  acrescentar ali exigiria trocar a função (patch). Formato de cada condição:
+  `{id: 'hidden', name: 'DAGGERHEART.CONFIG.Condition.hidden.name', img: 'icons/magic/perception/silhouette-stealth-shadow.webp', description: 'DAGGERHEART.CONFIG.Condition.hidden.description'}` [B:256-261].
+- No v14, `CONFIG.statusEffects` é um `Proxy` de array que também indexa por id [F:client/config.mjs:1688-…]; atribuir
+  o array inteiro passa por um setter que esvazia e reinsere [F:client/client.mjs:30-39]. O core cria o efeito por
+  `CONFIG.statusEffects[statusId]` e copia tudo menos `id`/`hud` para o ActiveEffect (`name` localizado,
+  `statuses: [id]`) [F:client/documents/active-effect.mjs:127-138]; o sistema chama isso em `toggleStatusEffect` [B:25770-25800].
+- **Caminho sem patch:** acrescentar em `CONFIG.statusEffects` com `push` (ou `CONFIG.statusEffects[id] = {...}`), no
+  `init` **ou** no `setup` do módulo. No `init` sobrevive, porque o `setup` do sistema filtra só `dead`/`unconscious`;
+  no `setup` do módulo entra depois das condições do sistema (o sistema carrega antes).
+  Formato: `{id: "aqua-sangrando", name: "<nome já localizado ou chave i18n>", img: "icons/…", description: "<chave i18n ou texto>", systemEffect: true}`.
+- **`systemEffect: true` importa:** o HUD do sistema separa `systemStatusEffects` (os com `systemEffect`, sempre visíveis)
+  dos genéricos, que só aparecem se `appearance.showGenericStatusEffects` estiver ligado (padrão `true`) [B:15798-15818,
+  18216, 15985-16000].
+- `description`: o tooltip de condição do sistema faz `game.i18n.localize(statusData.description)` [B:26291]; chave i18n ou
+  texto pronto funcionam. `hud: false` ou `{actorTypes: [...]}` esconde do HUD [B:15986-15991].
+- Imunidade a condição (`rules.conditionImmunities`) só existe para as do sistema [B:41806-41818]; não afeta as novas.
+
+### 9.7 (R7) Crítico de ataque e adversário a 0 PV (Brio e Glória): **o crítico tem dado oficial; "quem levou a 0" não**
+- **Ataque crítico:** a mensagem do ataque é `type: "dualityRoll"` (modelo `DHActorRoll` [B:10453-…]):
+  `message.system.roll` devolve a `DualityRoll` de `message.rolls` [B:10501-10512] → `.isCritical`;
+  `message.system.source = {actor: <uuid>, item: <id do item>, originItem, action: <id da ação>}` [B:10487-10492];
+  `message.system.actionActor` = `fromUuidSync(source.actor)` [B:10514-10517]; `message.system.action` resolve a ação [B:10546-10552]
+  (arma: `type: "attack"`). Detecção sem patch: `Hooks.on("createChatMessage", msg => msg.type === "dualityRoll" && msg.system.roll?.isCritical && …)`,
+  ou o próprio `daggerheart.postRollDuality` (`config.evaluated.isCritical`, `config.source.actor`) da seção 9.4.
+- **0 PV:** no Daggerheart o PV conta o que está **marcado**; "a 0 PV" = `system.resources.hitPoints.value === max`
+  (o sistema marca Derrotado nesse momento: `becameMax` em [B:35155-35170]).
+- `daggerheart.postTakeDamage(actor, updates)` [B:26018] **não traz a origem**: `updates` é
+  `[{key, value, damageTypes?…}]`. O `actionUuid` chega a `takeDamage` [B:25927] mas não entra em nenhum hook
+  (`preTakeDamage(actor, args)` recebe só `{main, resourceUpdates}` de `#parseDamageArgs` [B:25928-25929, 26045-26059]).
+- **Alternativa sem patch (recomendada):** a mensagem-resumo de dano. Depois de aplicar o dano a todos os alvos,
+  `DamageField.applyDamage` cria `type: "systemMessage"` com `speaker = getSpeaker({actor: <ator da ação>})` (= o atacante) e
+  `flags.daggerheart.resourcesUpdates = [{token: {id, name, img, resistant, immune}, updates}]` [B:8192-8227]. Ela sai
+  pelo fluxo da ação e pelo botão "Aplicar dano" do chat (`onApplyDamage` → passo `applyDamage` [B:42162-42185]), e só
+  depois que os `takeDamage` terminaram [B:8193], então o PV do alvo já está atualizado. Ator do alvo:
+  `canvas.scene.tokens.get(token.id)?.actor` (como o próprio `onUndoDamage` faz [B:42206-42210]). Depende de
+  `Automation.summaryMessages.damage` (padrão `true` [B:18248-18251]); desligado, não há fonte.
+  Escutar `createChatMessage`, conferir `speaker.actor` = Pistoleiro, alvo `adversary` com `hitPoints.value === max`, e
+  postar o botão "Recuperar 1 PF (Brio e Glória)".
+
+### 9.8 (R8) RollTable em pack de módulo: **há forma oficial**
+- Pack oficial `rolltables` no `system.json`: `{"name": "rolltables", "label": "Rolltables", "system": "daggerheart", "path": "packs/rolltables.db", "type": "RollTable", "private": false, "flags": {}}`.
+  `system` só é obrigatório para `ActiveEffect`, `Actor`, `Item` (`SYSTEM_SPECIFIC_COMPENDIUM_TYPES` [F:common/constants.mjs:1828];
+  regra em [F:common/packages/base-package.mjs:618-623]); para `RollTable` é opcional.
+- Documento (Random Objectives, [S:rolltables/tables_Random_Objectives_I5L1dlgxXTNrCCkL.json]):
+  `{"name": "Random Objectives", "img": "icons/sundries/documents/document-torn-diagram-tan.webp", "description": "", "replacement": true, "displayRoll": true, "folder": "94bFJP3btPxvbpqP", "formula": "1d12", "_id": "I5L1dlgxXTNrCCkL", "sort": 300000, "flags": {"daggerheart": {"formulaName": "Roll Formula", "altFormula": {}, "activeAltFormula": null}}, "results": [...]}`
+  (12 resultados). As `flags.daggerheart` são da ficha de tabela do sistema, que faz `new DhRollTable(flags.daggerheart)`
+  [B:28754, 28791] e é registrada em [B:50170]: podem faltar.
+- Resultado:
+  `{"type": "text", "weight": 1, "range": [1, 1], "_id": "LDuVbmdvhJiEOe7U", "name": "", "img": "icons/svg/d12-grey.svg", "description": "<p>Acquire (obtain or steal) an important item or items.</p>", "drawn": false, "flags": {}, "documentUuid": null}`.
+  Schema v14 do `TableResult` [F:common/documents/table-result.mjs:48-63]: `_id, type ("text"|"document"), name, img, description (HTML), documentUuid, weight, range [min,max], drawn, flags`.
+  `RollTable` [F:common/documents/roll-table.mjs:49-61]: `_id, name (obrigatório), img, description, results, formula, replacement, displayRoll, folder, sort, ownership, flags`.
+  `TABLE_RESULT_TYPES` = `text`, `document` [F:common/constants.mjs:961-…]. O texto vai em `description` (não em `text`).
+- `_id` estável dos resultados: é um `DocumentIdField` (16 alfanuméricos); ao criar, `keepEmbeddedIds` é `true` por padrão
+  [F:common/abstract/_types.mjs:121], então os ids que o `buildPacks()` gerar para `results` são mantidos (com `keepId: true`
+  para o `_id` da tabela, seção 5). Pasta do pack: `Folder` com `type: "RollTable"` (ex. [S:rolltables/folders_Core_Rules_94bFJP3btPxvbpqP.json]).
+- Rolar: `table.draw({displayChat: true})` [F:client/documents/roll-table.mjs:98]. Tabela de compêndio **não** marca
+  `drawn` (`if (!this.replacement && !this.pack)` [F:…:108-113]); mesmo assim usar `replacement: true`, como o oficial.
+
+### 9.9 (R9) Experiência nova no personagem: **há forma oficial**
+- `system.experiences` é `TypedObjectField` indexado por id aleatório, cada entrada
+  `{name: String, value: Number (inteiro, padrão 0), description: String, core: Boolean (padrão false)}` [B:35520-35527].
+- O sistema cria assim: `actor.update({["system.experiences." + foundry.utils.randomID()]: {...}})` [B:29102, 29283, 29514];
+  na subida de nível: `{name, value: <modificador>, core: true}` [B:25516-25522]. Atenção: o botão "adicionar" das
+  configurações do personagem grava `{name: 'Experience', modifier: 0}` [B:29096-29102], e `modifier` **não** existe no
+  schema (fica `value: 0`): usar `value`.
+- As duas primeiras experiências do ator viram `core: true` sozinhas [B:36252-36261].
+- Apagar: `actor.update({["system.experiences." + id]: _del})` [B:29175-29178]. `_del` é global do core v14:
+  `_del: new foundry.data.operators.ForcedDeletion()` [F:client/client.mjs:68]; o módulo pode usar o mesmo.
+- Para o C6: `const id = foundry.utils.randomID(); await actor.update({["system.experiences." + id]: {name: textoDoImpulso, value: 2, description: "", core: false}, "flags.aqua-rpg.impulso.experiencia": id});`.
+
+## 10. Conferido pelo Forja na 0.2.0, 2026-12-11
+
+Só leitura no sistema 2.12.4 (`build/daggerheart.js`). Complementa a seção 9; onde ela resumiu demais, a correção
+está marcada.
+- **Correção da 9.2 (recarga de recurso):** `RefreshFeatures` só zera `resource.value` quando `progression` é
+  `increasing`; com `decreasing` (Carga Personalizada, Carga Ampliada) grava o máximo avaliado:
+  `DhActiveEffect.effectSafeEval(Roll.replaceFormulaData(resource.max, actor.getRollData()))` [B:4661-4669].
+  O módulo recarrega com o mesmo cálculo (`scripts/pistoleiro.js`).
+- **Quem apaga efeito de duração `session`:** `expireActiveEffects` é chamado só em [B:4649] (recarga do mestre),
+  [B:12268] (descanso: `shortRest`/`longRest`) e [B:32353] (`act`); `refreshIsAllowed` só aceita `session` quando
+  o tipo pedido é `session` [B:4354-4370]. A sentinela da 9.2 não cai em descanso nem em fim de rodada.
+- **`actor.modifyResource([{key, value}])`** [B:26085-26150]: `hitPoints` e `stress` têm `reverse: true` (o valor
+  conta o que está marcado), `hope` não [B:2217-2239]; o resultado fica entre 0 e o máximo. `{key: "stress", value: -1}`
+  limpa 1 PF; `{key: "hope", value: 1}` dá 1 Esperança. Ator que o usuário não controla vai pelo mestre:
+  `emitGMUpdate` → `emitAsGM` (socket se não for mestre) [B:13277-13291], tratado em [B:13198-13200].
+  A atualização não é esperada (`forEach(async …)` [B:26136-26159]): quem precisa do valor anterior guarda antes.
+- **`takeDamage`** [B:25926-26019]: `daggerheart.preTakeDamage(actor, args)` roda antes de qualquer mudança
+  [B:25928]; o PV do adversário entra positivo (reverse) e é somado num só update `hitPoints` [B:25980-25987].
+  Por isso o Brio e Glória guarda o PV do adversário no `preTakeDamage` e compara com o resumo de dano.
+- **Rolagem de atributo pela ficha:** `actor.rollTrait(trait, {event})` [B:25751-25766]; o botão da ficha depois
+  aplica custos e a Esperança/Medo da rolagem com `result.resourceUpdates.addResources(...)` e
+  `updateResources()` [B:22830-22840]. A Valsa de Balas faz o mesmo.
+- **Crítico (complemento da 9.4):** `config.evaluated` **é** a rolagem (`config.evaluated = roll` [B:9616]);
+  `DualityRoll.isCritical` lê `this.guaranteedCritical` [B:44581-44585], copiado de `options` no construtor
+  [B:44505]. `D20Roll.buildEvaluate` também grava `config.successConsumed = data.success` [B:10101]: o módulo
+  refaz esse campo junto com `target.hit` e `roll.success`.
+- **Bônus de dano (complemento da 9.5):** `DamageRoll.createRollInstance(config)` passa a própria `config` como
+  `options` [B:12879-12881], e `bonusEffectBuilder` grava `options.bonusEffects[effect.id] = {id, name, changes,
+  origEffect, selected}` [B:9937-9967]: no `daggerheart.postRoll` do dano, `config.bonusEffects[id].origEffect.parent`
+  é o ator dono do efeito. `ActionTypeConditional.test` com só `attack` compara `action.roll.type` [B:34191-34207].
+- **Ação de descanso (complemento da 9.3):** `takeDowntime` repete o move tantas vezes quanto foi escolhido
+  (`move.selected`) [B:12185-12193]; o módulo recarrega uma vez só.
+- **Ficha:** `DHBaseActorSheet.DEFAULT_OPTIONS.form.submitOnChange = true` [B:20813-20822] e as fichas de ator não
+  sobrescrevem `_processFormData`/`_processSubmitData`: um campo `name="flags.aqua-rpg.…"` na aba é gravado no ator
+  pelo formulário do core.

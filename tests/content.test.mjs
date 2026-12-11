@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { idDaChave } from "../scripts/ids.js";
-import { ARQUIVOS_DE_DADOS, PACKS, construirPacotes, html, uuidNoPack } from "../scripts/content.js";
+import { ARQUIVOS_DE_DADOS, PACKS, construirPacotes, html, tipoDoPack, uuidNoPack } from "../scripts/content.js";
 
 const lerDados = () =>
   Object.fromEntries(
@@ -11,7 +11,8 @@ const lerDados = () =>
   );
 const dados = lerDados();
 const { pacotes, dominios } = construirPacotes(dados);
-const itens = Object.values(pacotes).flatMap((p) => p.itens);
+// Só os packs de Item; o de tabelas tem testes próprios (tabelas.test.mjs).
+const itens = Object.entries(pacotes).filter(([p]) => tipoDoPack(p) === "Item").flatMap(([, p]) => p.itens);
 const pastas = Object.values(pacotes).flatMap((p) => p.pastas);
 const porUuid = new Map(Object.entries(pacotes).flatMap(([pack, p]) => p.itens.map((i) => [uuidNoPack(pack, i._id), i])));
 const DOMINIOS_DO_SISTEMA = ["arcana", "blade", "bone", "codex", "grace", "midnight", "sage", "splendor", "valor", "dread"];
@@ -201,7 +202,9 @@ test("mecanica só em item com parte C ou E (Farol B2)", () => {
   for (const item of itens) {
     const { chave, mecanica } = item.flags["aqua-rpg"];
     const cat = porChave.get(chave)?.categoria ?? "";
-    assert.equal(!!mecanica, /[CE]/.test(cat), `${item.name} (${cat || "sem categoria"})`);
+    // Item automatizado por inteiro pelo módulo (automatizadoEm) perde a marcação (plano 0.2.0, item 5).
+    const esperado = /[CE]/.test(cat) && !porChave.get(chave)?.automatizadoEm;
+    assert.equal(!!mecanica, esperado, `${item.name} (${cat || "sem categoria"})`);
   }
 });
 

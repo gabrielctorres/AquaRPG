@@ -1,0 +1,54 @@
+{
+  "fonte": "Codex Aqua v5 (Livro I); Em Chamas vem do Livro Básico (Lodo Vermelho, Incendiar) com a decisão Q11. Status de token sem regra automática (decisão D4).",
+  "condicoes": [
+    {
+      "chave": "condicao:atordoado",
+      "slug": "atordoado",
+      "nome": "Atordoado",
+      "img": "icons/svg/daze.svg",
+      "descricao": "Enquanto estiver Atordoado, não pode realizar ações na próxima vez que estiver em foco. Dura até o fim do próximo turno dele. (Velocidade do Impacto, Flagelo 7)"
+    },
+    {
+      "chave": "condicao:sangrando",
+      "slug": "sangrando",
+      "nome": "Sangrando",
+      "img": "icons/svg/blood.svg",
+      "descricao": "Marca 1 Ponto de Fadiga no início do turno até usar uma ação completa para cuidar do ferimento e remover a condição. (Tiro Serrilhado, Carga Ampliada)"
+    },
+    {
+      "chave": "condicao:em-chamas",
+      "slug": "em-chamas",
+      "nome": "Em Chamas",
+      "img": "icons/svg/fire.svg",
+      "descricao": "Dura até o fogo ser apagado com sucesso em um teste de Acuidade (14). Enquanto estiver Em Chamas, o alvo sofre 1d4 pontos de dano mágico sempre que fizer um teste (Livro Básico, Incendiar). Pela torreta Esquentado, sofre 2d6 mágicos sempre que agir."
+    },
+    {
+      "chave": "condicao:camuflado",
+      "slug": "camuflado",
+      "nome": "Camuflado",
+      "img": "icons/magic/perception/shadow-stealth-eyes-purple.webp",
+      "descricao": "Enquanto estiver Camuflado, você permanece invisível se estiver parado quando um adversário se mover para uma posição da qual normalmente poderia vê-lo. Você deixa de estar Camuflado quando se mover para dentro da linha de visão de um adversário, se mover dentro dela ou realizar um ataque."
+    },
+    {
+      "chave": "condicao:invisivel",
+      "slug": "invisivel",
+      "nome": "Invisível",
+      "img": "icons/svg/invisible.svg",
+      "descricao": "O livro não define regra própria para esta condição. Criaturas Marcadas por Tinta não podem ficar Invisíveis. (Rastro de Tinta)"
+    },
+    {
+      "chave": "condicao:intimidado",
+      "slug": "intimidado",
+      "nome": "Intimidado",
+      "img": "icons/svg/terror.svg",
+      "descricao": "Temporariamente Intimidado: sofre desvantagem para atacar quem o intimidou. (Arma Lendária, Engenho 10)"
+    },
+    {
+      "chave": "condicao:marcado-por-tinta",
+      "slug": "marcado-por-tinta",
+      "nome": "Marcado por Tinta",
+      "img": "icons/tools/scribal/ink-quill-red.webp",
+      "descricao": "Dura até o fim da cena ou ser removida por magia. Criaturas marcadas não podem ficar Ocultas, Camufladas ou Invisíveis e deixam um rastro visível nos mapas no mesmo plano. (Rastro de Tinta)"
+    }
+  ]
+}

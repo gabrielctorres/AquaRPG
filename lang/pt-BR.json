@@ -19,6 +19,8 @@
       "EfeitoInexistente": "{chave}: a ação {acao} cita o efeito {efeito}, que não existe.",
       "AncestralidadeHabilidades": "{chave}: uma ancestralidade precisa de exatamente 2 habilidades.",
       "AutomacaoSemItem": "Automação em data/foundry.json para chave que não existe: {chaves}.",
+      "HabilidadeSemIcone": "{chave}: a habilidade não tem ícone em data/foundry.json (icones).",
+      "IconeSemHabilidade": "Ícone em data/foundry.json (icones) para chave que não é habilidade: {chaves}.",
       "PastaSemPai": "Pasta com pai inexistente no compêndio {pack}."
     }
   }

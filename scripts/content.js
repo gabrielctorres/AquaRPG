@@ -260,8 +260,15 @@ export function construirPacotes(dados) {
     return { actions, effects, resource, featureForm: a.featureForm, domainTouched: a.domainTouched };
   }
 
-  function feature(pack, entrada, { folder, img, chaveAtribuicao }) {
+  // Habilidade (feature) usa o ícone genérico do Foundry de data/foundry.json (icones), como o SRD;
+  // a arte do módulo fica nos itens-pai e nas cartas. Ações e efeitos herdam o ícone da habilidade.
+  const icones = foundry.icones ?? {};
+  const iconesUsados = new Set();
+  function feature(pack, entrada, { folder, chaveAtribuicao }) {
     const _id = id(entrada.chave);
+    const img = icones[entrada.chave];
+    if (!img) throw new ErroAqua("AQUA.Erro.HabilidadeSemIcone", { chave: entrada.chave });
+    iconesUsados.add(entrada.chave);
     const auto = automatizar(entrada.chave, _id, img, entrada.nome);
     return adicionar(pack, {
       name: entrada.nome,
@@ -294,7 +301,7 @@ export function construirPacotes(dados) {
   const pItens = pasta(pc, "itens", nomesPastas.classes.itens, { sorting: "m", sort: 200 });
   const pItensClasse = pasta(pc, `itens/${pistoleiro.chave.split(":")[1]}`, pistoleiro.nome, { pai: pItens });
 
-  const ctxClasse = { folder: pRecursosClasse, img: imgClasse, chaveAtribuicao: pistoleiro.chave };
+  const ctxClasse = { folder: pRecursosClasse, chaveAtribuicao: pistoleiro.chave };
   const esperanca = feature(pc, pistoleiro.esperanca, ctxClasse);
   const recursos = pistoleiro.recursos.map((r) => feature(pc, r, ctxClasse));
   const itensDeClasse = pistoleiro.itensDeClasse.opcoes.map((o) =>
@@ -365,7 +372,7 @@ export function construirPacotes(dados) {
   for (const sub of pistoleiro.subclasses) {
     const features = NIVEIS.flatMap((n) =>
       sub[n].map((h) => {
-        const f = feature(ps, h, { folder: pastaNivel[n], img: sub.arte, chaveAtribuicao: sub.chave });
+        const f = feature(ps, h, { folder: pastaNivel[n], chaveAtribuicao: sub.chave });
         return { type: TIPO_NIVEL[n], item: uuidNoPack(ps, f._id) };
       }),
     );
@@ -435,7 +442,7 @@ export function construirPacotes(dados) {
     const tipos = ["primary", "secondary"];
     if (a.habilidades.length !== 2) throw new ErroAqua("AQUA.Erro.AncestralidadeHabilidades", { chave: a.chave });
     const features = a.habilidades.map((h, i) => {
-      const f = feature(pa, h, { folder: pAnc, img: a.arte, chaveAtribuicao: a.chave });
+      const f = feature(pa, h, { folder: pAnc, chaveAtribuicao: a.chave });
       return { type: tipos[i], item: uuidNoPack(pa, f._id) };
     });
     adicionar(pa, {
@@ -454,7 +461,7 @@ export function construirPacotes(dados) {
   const pm = PACKS.comunidades;
   const pCom = pasta(pm, "recursos", nomesPastas.comunidades.recursos, { sorting: "a", sort: 100 });
   for (const c of comunidades) {
-    const f = feature(pm, c.habilidade, { folder: pCom, img: c.carta, chaveAtribuicao: c.chave });
+    const f = feature(pm, c.habilidade, { folder: pCom, chaveAtribuicao: c.chave });
     adicionar(pm, {
       name: c.nome,
       type: "community",
@@ -470,6 +477,8 @@ export function construirPacotes(dados) {
 
   const sobrou = Object.keys(automacao).filter((k) => !automacaoUsada.has(k));
   if (sobrou.length) throw new ErroAqua("AQUA.Erro.AutomacaoSemItem", { chaves: sobrou.join(", ") });
+  const iconeSobrou = Object.keys(icones).filter((k) => k !== "nota" && !iconesUsados.has(k));
+  if (iconeSobrou.length) throw new ErroAqua("AQUA.Erro.IconeSemHabilidade", { chaves: iconeSobrou.join(", ") });
 
   return { pacotes, dominios: [dom] };
 }

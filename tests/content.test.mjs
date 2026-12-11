@@ -235,3 +235,31 @@ test("html: parágrafos, listas e escape", () => {
   assert.equal(html("a\n• b\n• c\nd"), "<p>a</p><ul><li><p>b</p></li><li><p>c</p></li></ul><p>d</p>");
   assert.equal(html(["x < y & z"]), "<p>x &lt; y &amp; z</p>");
 });
+
+test("habilidades: feature, ações e efeitos usam o ícone genérico do Foundry, nunca a arte do módulo", () => {
+  const features = itens.filter((i) => i.type === "feature");
+  assert.equal(features.length, Object.keys(dados.foundry.icones).filter((k) => k !== "nota").length);
+  for (const f of features) {
+    const chave = f.flags["aqua-rpg"].chave;
+    assert.equal(f.img, dados.foundry.icones[chave], chave);
+    assert.match(f.img, /^icons\//, chave);
+    assert.doesNotMatch(f.img, /modules\/aqua-rpg/, chave);
+    for (const a of Object.values(f.system.actions)) assert.equal(a.img, f.img, `${chave}: ação ${a.name}`);
+    for (const e of f.effects) assert.equal(e.img, f.img, `${chave}: efeito ${e.name}`);
+  }
+});
+
+test("arte do módulo continua nos itens-pai e nas cartas", () => {
+  for (const i of itens.filter((x) => ["class", "subclass", "ancestry", "community", "domainCard"].includes(x.type))) {
+    assert.match(i.img, /^modules\/aqua-rpg\//, i.name);
+  }
+});
+
+test("habilidade sem ícone e ícone para chave que não é habilidade são erros", () => {
+  const sem = lerDados();
+  delete sem.foundry.icones["ancestralidade:rati:espremido"];
+  assert.throws(() => construirPacotes(sem), { chave: "AQUA.Erro.HabilidadeSemIcone", dados: { chave: "ancestralidade:rati:espremido" } });
+  const sobra = lerDados();
+  sobra.foundry.icones["classe:pistoleiro"] = "icons/svg/item-bag.svg";
+  assert.throws(() => construirPacotes(sobra), { chave: "AQUA.Erro.IconeSemHabilidade", dados: { chaves: "classe:pistoleiro" } });
+});

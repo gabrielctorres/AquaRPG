@@ -93,6 +93,22 @@ for (const f of citam) {
   for (const m of txt.matchAll(/modules\/aqua-rpg\/([^"'`)\s]+)/g)) exigir(m[1], rel(f));
 }
 
+// 4b. Ícones do core do Foundry (icons/...) citados em código e dados existem na instalação local.
+// Pasta public do Foundry: variável FOUNDRY_APP_PUBLIC, ou a instalação padrão no Windows. Sem ela, só aviso.
+const publicFoundry = process.env.FOUNDRY_APP_PUBLIC ??
+  path.join(process.env.LOCALAPPDATA ?? "", "Programs", "Foundry Virtual Tabletop", "resources", "app", "public");
+const iconesCitados = new Map();
+for (const f of citam) {
+  for (const m of fs.readFileSync(f, "utf8").matchAll(/["'`](icons\/[^"'`\s]+)["'`]/g)) iconesCitados.set(m[1], rel(f));
+}
+if (!fs.existsSync(path.join(publicFoundry, "icons"))) {
+  avisos.push(`pasta de ícones do Foundry não encontrada (${publicFoundry}); ${iconesCitados.size} ícone(s) icons/... não conferido(s). Defina FOUNDRY_APP_PUBLIC.`);
+} else {
+  for (const [icone, origem] of iconesCitados) {
+    if (!fs.existsSync(path.join(publicFoundry, icone))) erros.push(`ícone do Foundry inexistente: ${icone} (em ${origem})`);
+  }
+}
+
 // 5. Nenhum PDF no que vai para o zip.
 if (fs.existsSync(path.join(RAIZ, "module.json")) && /\.pdf\b/i.test(fs.readFileSync(path.join(RAIZ, "module.json"), "utf8"))) {
   erros.push("module.json cita um .pdf");

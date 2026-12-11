@@ -22,6 +22,30 @@
     "carta:flagelo:ancora-tatica": 31,
     "carta:flagelo:*": 30
   },
+  "icones": {
+    "nota": "Ícone de cada habilidade (feature), da biblioteca do Foundry (icons/...), escolhido pelo tema como no SRD. As ações e efeitos da habilidade usam o mesmo ícone. Arte do módulo só nos itens-pai e nas cartas.",
+    "classe:pistoleiro:esperanca": "icons/skills/ranged/tracers-triple-orange.webp",
+    "classe:pistoleiro:recurso:brio-e-gloria": "icons/magic/symbols/star-solid-gold.webp",
+    "classe:pistoleiro:recurso:carga-personalizada": "icons/weapons/ammunition/ammo-round-hollow-point-red.webp",
+    "subclasse:duelista:fundacao:descarregar-o-tambor": "icons/skills/ranged/bullets-triple-ball-orange.webp",
+    "subclasse:duelista:especializacao:reflexos-a-queima-roupa": "icons/weapons/guns/pistol-aimed.webp",
+    "subclasse:duelista:maestria:valsa-de-balas": "icons/skills/movement/figure-running-gray.webp",
+    "subclasse:atirador-de-elite:fundacao:mira-paciente": "icons/skills/targeting/crosshair-scope-sniper-green.webp",
+    "subclasse:atirador-de-elite:especializacao:carga-ampliada": "icons/weapons/ammunition/ammunition-belt.webp",
+    "subclasse:atirador-de-elite:maestria:tiro-perfeito": "icons/skills/ranged/rifle-scoped-firing-yellow-green.webp",
+    "ancestralidade:mer:habitante-do-oceano": "icons/magic/water/bubbles-air-water-blue.webp",
+    "ancestralidade:mer:linguagem-das-ondas": "icons/creatures/fish/fish-bluefin-yellow-blue.webp",
+    "ancestralidade:nous:glamour": "icons/magic/perception/silhouette-stealth-shadow.webp",
+    "ancestralidade:nous:eco-do-veu": "icons/creatures/magical/spirit-undead-ghost-blue.webp",
+    "ancestralidade:brinquedos:costuras-vivas": "icons/skills/wounds/injury-stitched-flesh-red.webp",
+    "ancestralidade:brinquedos:feito-com-carinho": "icons/magic/life/heart-hand-gold-green.webp",
+    "ancestralidade:rati:espremido": "icons/creatures/mammals/rodent-rat-green.webp",
+    "ancestralidade:rati:sentidos-agucados": "icons/magic/perception/eye-ringed-green.webp",
+    "ancestralidade:trog:escamas": "icons/commodities/leather/scales-green.webp",
+    "ancestralidade:trog:mandibulas": "icons/creatures/abilities/mouth-teeth-sharp.webp",
+    "comunidade:alem-do-veu:sobrenatural": "icons/magic/control/hypnosis-mesmerism-swirl.webp",
+    "comunidade:cria-de-piratas:sem-deuses-sem-mestres": "icons/sundries/flags/banner-flag-pirate.webp"
+  },
   "dominios": {
     "flagelo": {
       "id": "aqua-flagelo",

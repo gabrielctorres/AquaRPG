@@ -48,5 +48,14 @@ Versões no formato SemVer. Texto das regras: Codex Aqua v5 (Livro I), com as de
 - A descrição do Pistoleiro traz a introdução das subclasses do livro.
 - Mensagens de erro ao usuário saem de `lang/pt-BR.json`; chaves de tradução sem uso foram removidas.
 
+### Ícones das habilidades
+- As habilidades (classe, subclasses, ancestralidades e comunidades) usam ícones da biblioteca do
+  Foundry escolhidos pelo tema, como o SRD faz. As ações e os efeitos de cada habilidade usam o mesmo
+  ícone. A arte do módulo fica só na classe, nas subclasses, ancestralidades, comunidades e cartas.
+- Os ícones ficam em `data/foundry.json` (`icones`, por chave). Habilidade sem ícone, ou ícone para
+  chave que não é habilidade, é erro no `buildPacks()`.
+- `npm run check` confere se cada `icons/...` citado existe na instalação local do Foundry (pasta em
+  `FOUNDRY_APP_PUBLIC` ou a instalação padrão do Windows). Sem a pasta, só avisa.
+
 ### Falta para fechar a 0.1.0
 - Rodar o roteiro de conferência no Foundry.

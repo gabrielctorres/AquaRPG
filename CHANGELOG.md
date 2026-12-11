@@ -3,7 +3,7 @@
 Versões no formato SemVer. Texto das regras: Codex Aqua v5 (Livro I), com as decisões registradas em
 `docs/referencias/aqua-pdf.md` (seção 0.4).
 
-## [0.1.0] - em andamento
+## [0.1.0] - 2026-12-11
 
 - Idioma: `lang/pt-BR.json` também declarado como `en` no module.json. O Foundry em inglês não carregava o arquivo pt-BR e mostrava as chaves AQUA.* cruas (achado no teste real no Foundry 14.369). O texto continua só em pt-BR.
 

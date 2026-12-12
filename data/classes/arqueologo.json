@@ -1,0 +1,295 @@
+{
+  "chave": "classe:arqueologo",
+  "nome": "Arqueólogo",
+  "fonte": "Codex Aqua v5, p. 10–11",
+  "arte": "modules/aqua-rpg/assets/Classes/Arqueologista.png",
+  "descricao": "Estudiosos da magia que exploram lugares esquecidos, recuperam conhecimentos perdidos e usam sua compreensão do passado para despertar poderes antigos. Escolha esta classe para investigar ruínas, decifrar segredos e enfrentar perigos com conhecimento e magia.",
+  "dominios": [
+    {
+      "nome": "Códice",
+      "dominio": "codex",
+      "decisao": "Q3: Códice = Codex"
+    },
+    {
+      "nome": "Sabedoria",
+      "dominio": "sage",
+      "decisao": "Q3: Sabedoria = Sage"
+    }
+  ],
+  "evasao": 10,
+  "pontosDeVida": 6,
+  "conjuracao": {
+    "atributo": null,
+    "nota": "A classe não tem atributo de conjuração; cada subclasse dá o seu"
+  },
+  "itensDeClasse": {
+    "texto": "Anotações, esboços, mapas e traduções; pincéis, cinzéis e instrumentos de análise.",
+    "mecanica": "AQ1",
+    "categoria": "A",
+    "decisoes": [
+      "O ponto e vírgula do PDF separa as duas opções de item de classe (choiceB), como nas classes oficiais"
+    ],
+    "opcoes": [
+      {
+        "chave": "classe:arqueologo:item:anotacoes-esbocos-mapas-e-traducoes",
+        "nome": "Anotações, esboços, mapas e traduções"
+      },
+      {
+        "chave": "classe:arqueologo:item:pinceis-cinzeis-e-instrumentos-de-analise",
+        "nome": "Pincéis, cinzéis e instrumentos de análise"
+      }
+    ]
+  },
+  "esperanca": {
+    "chave": "classe:arqueologo:esperanca",
+    "nome": "Afinidade Desenterrada",
+    "texto": "Gaste 3 Esperanças para marcar com um símbolo antigo uma fera, planta ou elemental que possa tocar. Até seu próximo descanso, ela considera você um aliado confiável, entende sua fala e atende a pedidos razoáveis. Você sente sua direção geral enquanto estiver a alcance Distante.",
+    "custo": {
+      "esperanca": 3
+    },
+    "mecanica": "AQ2",
+    "categoria": "B + E"
+  },
+  "recursos": [
+    {
+      "chave": "classe:arqueologo:recurso:avaliacao-arcana",
+      "nome": "Avaliação Arcana",
+      "texto": "Ao encontrar um objeto desconhecido, você tem Vantagem em testes para investigá-lo, identificá-lo ou compreendê-lo. Durante um descanso, pode realizar gratuitamente uma ação de intervalo para identificar um objeto e descobrir suas propriedades.",
+      "mecanica": "AQ3",
+      "categoria": "E"
+    },
+    {
+      "chave": "classe:arqueologo:recurso:artigos-de-pesquisa",
+      "nome": "Artigos de Pesquisa",
+      "texto": "No patamar 1, receba um Artigo de Pesquisa; receba outro nos patamares 2, 3 e 4. Escreva uma palavra ou expressão curta para descrever o tema estudado, como Mortos-vivos Antigos, Arquitetura Anã, Elementais ou Civilizações Perdidas. Você tem Vantagem em testes relacionados aos temas de seus artigos. Uma vez por sessão, atualize um artigo com um novo tema.",
+      "mecanica": "AQ4",
+      "categoria": "C + E",
+      "artigos": {
+        "porPatamar": 1,
+        "maximo": 4,
+        "trocasPorSessao": 1
+      },
+      "decisoes": [
+        "Plano 0.3.0: bloco na aba Aqua com 1 tema por patamar alcançado (actor.system.tier, sistema-formatos 11.6). Escrever o tema de um artigo novo é livre; trocar um tema já escrito vale 1×/sessão. A Vantagem fica com a mesa"
+      ]
+    }
+  ],
+  "subclassesIntro": "Escolha a trilha que define como seu saber antigo muda o mundo.",
+  "subclasses": [
+    {
+      "chave": "subclasse:cacador-de-reliquias",
+      "nome": "Caçador de Relíquias",
+      "arte": "modules/aqua-rpg/assets/cartas/CacadorReliquiasCartas.jpg",
+      "descricao": "Enfrente ruínas antigas, supere armadilhas mortais e recupere artefatos poderosos de lugares esquecidos.",
+      "conjuracao": {
+        "atributo": "finesse",
+        "atributoPdf": "instinct",
+        "decisao": "0.4 Arqueólogo: seguir o original, o Caçador de Relíquias conjura com Acuidade (o PDF imprime Instinto)"
+      },
+      "fundacao": [
+        {
+          "chave": "subclasse:cacador-de-reliquias:fundacao:especialista-em-antiguidades",
+          "nome": "Especialista em Antiguidades",
+          "texto": "Ao procurar compartimentos, esconderijos ou objetos valiosos, você tem Vantagem no teste. Se obtiver sucesso, também encontra mecanismos próximos ao achado.",
+          "mecanica": "CR2",
+          "categoria": "E"
+        },
+        {
+          "chave": "subclasse:cacador-de-reliquias:fundacao:ferramentas-expeditas",
+          "nome": "Ferramentas Expeditas",
+          "texto": "Você improvisa ferramentas e equipamentos simples com materiais ao redor como se tivesse a ferramenta básica apropriada.",
+          "mecanica": "CR2",
+          "categoria": "E"
+        }
+      ],
+      "especializacao": [
+        {
+          "chave": "subclasse:cacador-de-reliquias:especializacao:sabio-do-relicario",
+          "nome": "Sábio do Relicário",
+          "texto": "Ao usar um objeto identificado por você, gaste 1 Esperança para maximizar um dado de efeito ou dano.",
+          "mecanica": "CR3",
+          "categoria": "B + E",
+          "custo": {
+            "esperanca": 1
+          },
+          "decisoes": [
+            "Plano 0.3.0: ação de 1 Esperança; maximizar o dado fica no texto (o sistema não sabe se o objeto foi identificado por você)"
+          ]
+        },
+        {
+          "chave": "subclasse:cacador-de-reliquias:especializacao:mestre-de-armadilhas",
+          "nome": "Mestre de Armadilhas",
+          "texto": "Quando ativaria uma armadilha, faça um teste de Reação de Agilidade contra a Dificuldade dela. Com sucesso, evita o efeito e descobre seu mecanismo. Depois disso, tem Vantagem em testes para desarmá-la ou contorná-la.",
+          "mecanica": "CR4",
+          "categoria": "B + E",
+          "decisoes": [
+            "R7 (sistema-formatos 11.7): ação de teste de Reação de Agilidade sem Dificuldade; a mesa compara com a da armadilha. Evitar o efeito e a Vantagem depois ficam no texto"
+          ]
+        }
+      ],
+      "maestria": [
+        {
+          "chave": "subclasse:cacador-de-reliquias:maestria:busca-afortunada",
+          "nome": "Busca Afortunada",
+          "texto": "Ao descobrir um objeto, passagem ou segredo escondido durante a exploração, ganhe 2 Esperanças. Você tem Vantagem em testes de Presença para negociar.",
+          "textoPdf": "Ao descobrir um objeto, passagem ou segredo escondido durante a exploração, ganhe 1 Esperança. Você tem Vantagem em testes de Presença para negociar.",
+          "mecanica": "CR5",
+          "categoria": "B + E",
+          "ganhoEsperanca": 2,
+          "decisoes": [
+            "0.4 Arqueólogo: seguir o original, Busca Afortunada dá 2 Esperanças (o PDF imprime 1)"
+          ]
+        },
+        {
+          "chave": "subclasse:cacador-de-reliquias:maestria:fugitivo-de-templos",
+          "nome": "Fugitivo de Templos",
+          "texto": "Quando marcaria PV por armadilha ou perigo ambiental, você pode marcar 1 Ponto de Fadiga em vez disso para evitar o dano e se mover imediatamente para alcance Próximo.",
+          "mecanica": "CR6",
+          "categoria": "B + E",
+          "custo": {
+            "fadiga": 1
+          },
+          "decisoes": [
+            "Plano 0.3.0: ação de 1 PF; evitar o dano e mover ficam no texto (o sistema não marca a origem do dano)"
+          ]
+        }
+      ]
+    },
+    {
+      "chave": "subclasse:escriba-silvestre",
+      "nome": "Escriba Silvestre",
+      "arte": "modules/aqua-rpg/assets/cartas/EscribaSilvestreCarta.jpg",
+      "descricao": "Decifre idiomas esquecidos, grave magia antiga e comande o poder de civilizações perdidas.",
+      "conjuracao": {
+        "atributo": "knowledge"
+      },
+      "fundacao": [
+        {
+          "chave": "subclasse:escriba-silvestre:fundacao:inscricao-runica",
+          "nome": "Inscrição Rúnica",
+          "texto": "Durante um descanso, inscreva uma runa em si, num objeto ou superfície que possa tocar. Só pode manter uma runa por vez:\n• Fera: Vantagem em testes de Agilidade, Acuidade ou Força, ou em Manejo de Animais.\n• Elemental: Ao acertar um ataque, marque 1 Ponto de Fadiga para causar +1d8 de dano mágico.\n• Natureza: Ao recuperar PV ou PF, marque 1 Ponto de Fadiga para recuperar +1d4.\n• Celestial: Ao falhar em teste de Conhecimento, Instinto ou Presença, marque 1 Ponto de Fadiga para refazer os Dados de Dualidade e usar o novo resultado.",
+          "textoPdf": "Durante um descanso, inscreva uma runa em si, num objeto ou superfície que possa tocar. Só pode manter uma runa por vez:\n• Fera: Vantagem em testes de Agilidade, Astúcia ou Força, ou em Manejo de Animais.\n• Elemental: Ao acertar um ataque, marque 1 Ponto de Fadiga para causar +1d8 de dano mágico.\n• Natureza: Ao recuperar PV ou PF, marque 1 Ponto de Fadiga para recuperar +1d4.\n• Celestial: Ao falhar em teste de Conhecimento, Instinto ou Presença, marque 1 Ponto de Fadiga para refazer os Dados de Dualidade e usar o novo resultado.",
+          "notaDoModulo": "Nota do módulo: a Vantagem automática da Fera (marcada no diálogo dos testes de Agilidade, Acuidade ou Força) vale para o Escriba, portador da Inscrição Rúnica. Runa inscrita em outra criatura (Escrita Viva) fica com a mesa.",
+          "mecanica": "ES2",
+          "categoria": "B + C",
+          "limiteDeRunas": 1,
+          "runas": [
+            {
+              "slug": "fera",
+              "nome": "Fera"
+            },
+            {
+              "slug": "elemental",
+              "nome": "Elemental"
+            },
+            {
+              "slug": "natureza",
+              "nome": "Natureza"
+            },
+            {
+              "slug": "celestial",
+              "nome": "Celestial"
+            }
+          ],
+          "decisoes": [
+            "Q6: Astúcia = Acuidade",
+            "Plano 0.3.0: runas ativas no bloco Runas da aba Aqua; a troca é livre no bloco (o livro diz durante um descanso; a mesa controla)",
+            "R2 (11.2): Fera dá Vantagem por hook de rolagem em Agilidade, Acuidade e Força; Manejo de Animais no texto",
+            "R3 (11.3): Elemental arma +1d8 no dano do próximo ataque que acertou; o dado entra com o tipo do ataque, o 'mágico' fica no texto",
+            "R4 (11.4): Natureza = duas ações de cura 1d4 (PV e PF), 1 PF cada",
+            "R1 (11.1): Celestial = ação de 1 PF (molde Luckbender); refazer é o clique oficial nos dados da mensagem"
+          ]
+        }
+      ],
+      "especializacao": [
+        {
+          "chave": "subclasse:escriba-silvestre:especializacao:linguas-antigas",
+          "nome": "Línguas Antigas",
+          "texto": "Durante um descanso, estude um idioma que encontrou para se comunicar fluentemente. Uma vez por sessão, marque 1 Ponto de Fadiga para compreender e falar um idioma não estudado até o fim da cena.",
+          "mecanica": "ES3",
+          "categoria": "B + E",
+          "custo": {
+            "fadiga": 1
+          }
+        },
+        {
+          "chave": "subclasse:escriba-silvestre:especializacao:escrita-viva",
+          "nome": "Escrita Viva",
+          "texto": "Mantenha duas runas diferentes. Sua Inscrição Rúnica pode ter como alvo qualquer criatura; compartilhe pensamentos simples a alcance Distante.",
+          "mecanica": "ES4",
+          "categoria": "C + E",
+          "limiteDeRunas": 2,
+          "decisoes": [
+            "Plano 0.3.0: o limite de runas do bloco passa a 2; runa em outra criatura e pensamentos ficam no texto"
+          ]
+        },
+        {
+          "chave": "subclasse:escriba-silvestre:especializacao:protecao-runica",
+          "nome": "Proteção Rúnica",
+          "texto": "Quando uma criatura com runas fizer um teste de Reação, marque 1 Ponto de Fadiga para conceder Vantagem.",
+          "mecanica": "ES5",
+          "categoria": "B + E",
+          "custo": {
+            "fadiga": 1
+          },
+          "decisoes": [
+            "R2 (11.2): não há efeito oficial que dê Vantagem; a ação cobra 1 PF e a Vantagem no teste de Reação do outro fica no texto"
+          ]
+        }
+      ],
+      "maestria": [
+        {
+          "chave": "subclasse:escriba-silvestre:maestria:runas-superiores",
+          "nome": "Runas Superiores",
+          "texto": "Mantenha até três runas diferentes e aprenda duas raras: Lua (seus testes de Conjuração não fazem você perder a condição Oculto) e Estrela (marque 1 Ponto de Fadiga ao usar Conjuração para adicionar (Proficiência)d8 ao resultado).",
+          "textoPdf": "Mantenha até três runas diferentes e aprenda duas raras: Lua (seus testes de Conjuração não fazem você perder a condição Oculto) e Estrela (marque 1 Ponto de Fadiga ao usar Conjuração para adicionar 1d8 ao resultado).",
+          "mecanica": "ES6",
+          "categoria": "B + C + E",
+          "limiteDeRunas": 3,
+          "runas": [
+            {
+              "slug": "lua",
+              "nome": "Lua"
+            },
+            {
+              "slug": "estrela",
+              "nome": "Estrela"
+            }
+          ],
+          "decisoes": [
+            "0.4 Arqueólogo: seguir o original, a runa Estrela soma (Proficiência)d8 (o PDF imprime 1d8)",
+            "R3 (11.3): Estrela = ação de 1 PF que arma (Proficiência)d8 no próximo teste de Conjuração (número gravado ao armar)",
+            "Lua fica no texto"
+          ]
+        },
+        {
+          "chave": "subclasse:escriba-silvestre:maestria:reinscricao-runica",
+          "nome": "Reinscrição Rúnica",
+          "texto": "Uma vez por cena, troque uma runa enquanto estiver em foco, em vez de durante um descanso. Ao trocá-la, ative seu efeito sem marcar Pontos de Fadiga.",
+          "mecanica": "ES7",
+          "categoria": "B + C",
+          "decisoes": [
+            "R5 (11.5) e revisão do Farol: ação 1×/cena; a runa ligada no bloco depois dela é a trocada e só a próxima ação dessa runa sai sem o PF (o módulo desmarca o custo no diálogo). Sem troca, cobra normalmente; a Reinscrição não usada se perde no descanso"
+          ]
+        }
+      ],
+      "nota": "Durante uma exploração, seus estudos podem transformar uma pista obscura em uma vantagem concreta para todo o grupo."
+    }
+  ],
+  "perguntasDeOrigem": {
+    "instrucao": "Responda a qualquer das perguntas a seguir. Você também pode criar suas próprias perguntas.",
+    "perguntas": [
+      "Qual ruína você jurou explorar um dia, e por que ainda não voltou lá?",
+      "Quem lhe ensinou a ler a primeira inscrição antiga, e o que aconteceu com essa pessoa?",
+      "Que objeto você guarda mesmo sabendo que ele deveria estar numa biblioteca?"
+    ]
+  },
+  "vinculos": {
+    "instrucao": "Faça uma das perguntas a seguir, ou invente as suas, para os personagens dos outros jogadores responderem.",
+    "perguntas": [
+      "Que segredo seu eu descobri por acaso e ainda não contei a ninguém?",
+      "Por que é em você que eu confio para segurar a corda quando desço numa escavação?",
+      "Que objeto seu eu insisto em examinar sempre que você se distrai?"
+    ]
+  }
+}

@@ -49,5 +49,46 @@
             {{#if aqua.valsaArmada}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Valsa.Armada"}}</p>{{/if}}
         </fieldset>
         {{/if}}
+
+        {{#if aqua.blocos.artigos}}
+        <fieldset class="glassy aqua-bloco">
+            <legend>{{localize "AQUA.Ficha.Artigos.Titulo"}}</legend>
+            <ul class="aqua-lista">
+                {{#each aqua.artigos.lista as |artigo|}}
+                <li>
+                    <span class="aqua-rotulo">{{localize "AQUA.Ficha.Artigos.Artigo" n=artigo.numero}}</span>
+                    <span class="aqua-valor">{{#if artigo.vazio}}<em>{{localize "AQUA.Ficha.Artigos.SemTema"}}</em>{{else}}{{artigo.tema}}{{/if}}</span>
+                    {{#if artigo.vazio}}
+                    <button type="button" data-action="aquaArtigo" data-indice="{{artigo.indice}}" {{#unless @root.aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Artigos.Escrever"}}</button>
+                    {{else}}
+                    <button type="button" data-action="aquaArtigo" data-indice="{{artigo.indice}}" {{#if @root.aqua.artigos.trocaUsada}}disabled{{/if}}{{#unless @root.aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Artigos.Trocar"}}</button>
+                    {{/if}}
+                </li>
+                {{/each}}
+            </ul>
+            <p class="aqua-nota">{{localize "AQUA.Ficha.Artigos.Nota"}}</p>
+            {{#if aqua.artigos.trocaUsada}}<p class="aqua-nota">{{localize "AQUA.Ficha.Artigos.TrocaUsada"}}</p>{{/if}}
+        </fieldset>
+        {{/if}}
+
+        {{#if aqua.blocos.runas}}
+        <fieldset class="glassy aqua-bloco">
+            <legend>{{localize "AQUA.Ficha.Runas.Titulo"}}</legend>
+            <p class="aqua-nota">{{localize "AQUA.Ficha.Runas.Ativas" ativas=aqua.runas.ativas limite=aqua.runas.limite}}</p>
+            <div class="aqua-runas">
+                {{#each aqua.runas.lista as |runa|}}
+                <label class="aqua-interruptor">
+                    <input type="checkbox" data-action="aquaRuna" data-runa="{{runa.slug}}" {{checked runa.ativa}} {{#unless @root.aqua.editavel}}disabled{{/unless}}>
+                    {{localize runa.rotulo}}
+                </label>
+                {{/each}}
+            </div>
+            <p class="aqua-nota">{{localize "AQUA.Ficha.Runas.Regra"}}</p>
+            {{#if aqua.runas.reinscricaoAguardando}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Runas.ReinscricaoTrocar"}}</p>{{/if}}
+            {{#if aqua.runas.reinscricaoRuna}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Runas.ReinscricaoRuna" runa=(localize aqua.runas.reinscricaoRuna)}}</p>{{/if}}
+            {{#if aqua.runas.elemental}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Runas.Elemental"}}</p>{{/if}}
+            {{#if aqua.runas.estrela}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Runas.Estrela" n=aqua.runas.estrela}}</p>{{/if}}
+        </fieldset>
+        {{/if}}
     </div>
 </section>

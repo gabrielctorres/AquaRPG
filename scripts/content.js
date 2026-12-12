@@ -19,12 +19,16 @@ export const tipoDoPack = (pack) => TIPO_DO_PACK[pack] ?? "Item";
 /** Arquivos que construirPacotes precisa, caminho relativo à raiz do módulo. */
 export const ARQUIVOS_DE_DADOS = {
   pistoleiro: "data/classes/pistoleiro.json",
+  arqueologo: "data/classes/arqueologo.json",
   flagelo: "data/dominios/flagelo.json",
   ancestralidades: "data/ancestralidades.json",
   comunidades: "data/comunidades.json",
   foundry: "data/foundry.json",
   impulso: "data/impulso.json",
 };
+
+/** Classes do módulo, na ordem dos compêndios (chaves de ARQUIVOS_DE_DADOS). */
+export const CLASSES = ["pistoleiro", "arqueologo"];
 
 export const uuidNoPack = (pack, id) => `Compendium.${MODULE_ID}.${pack}.Item.${id}`;
 
@@ -208,11 +212,11 @@ function efeitoDoSrd(id, e, img) {
 
 /**
  * Monta pastas e documentos dos compêndios (5 de itens e o de tabelas).
- * @param {{pistoleiro, flagelo, ancestralidades, comunidades, foundry, impulso}} dados conteúdo de ARQUIVOS_DE_DADOS
+ * @param {{pistoleiro, arqueologo, flagelo, ancestralidades, comunidades, foundry, impulso}} dados conteúdo de ARQUIVOS_DE_DADOS
  * @returns {{pacotes: Object<string, {pastas: object[], itens: object[]}>, dominios: object[]}}
  */
 export function construirPacotes(dados) {
-  const { pistoleiro, flagelo, foundry } = dados;
+  const { flagelo, foundry } = dados;
   // Os arquivos de ancestralidades e comunidades guardam a lista dentro de um objeto com a fonte.
   const { ancestralidades } = dados.ancestralidades;
   const { comunidades } = dados.comunidades;
@@ -284,7 +288,8 @@ export function construirPacotes(dados) {
       img,
       folder,
       system: {
-        description: html(entrada.texto),
+        // notaDoModulo: o que o módulo automatiza só em parte, em itálico depois do texto do livro.
+        description: html(entrada.texto) + (entrada.notaDoModulo ? `<p><em>${escapar(entrada.notaDoModulo)}</em></p>` : ""),
         resource: auto.resource,
         actions: auto.actions,
         attribution: atribuicao(chaveAtribuicao),
@@ -298,111 +303,115 @@ export function construirPacotes(dados) {
     });
   }
 
-  // ---------- Classe ----------
+  // ---------- Classes e subclasses (mesmas pastas para todas; uma subpasta por classe) ----------
   const pc = PACKS.classes;
-  const nomesPastas = foundry.pastas;
-  const cfgClasse = foundry.classes[pistoleiro.chave];
-  const imgClasse = pistoleiro.arte;
-  const pRecursos = pasta(pc, "recursos", nomesPastas.classes.recursos, { sorting: "m", sort: 100 });
-  const pRecursosClasse = pasta(pc, `recursos/${pistoleiro.chave.split(":")[1]}`, pistoleiro.nome, { pai: pRecursos });
-  const pItens = pasta(pc, "itens", nomesPastas.classes.itens, { sorting: "m", sort: 200 });
-  const pItensClasse = pasta(pc, `itens/${pistoleiro.chave.split(":")[1]}`, pistoleiro.nome, { pai: pItens });
-
-  const ctxClasse = { folder: pRecursosClasse, chaveAtribuicao: pistoleiro.chave };
-  const esperanca = feature(pc, pistoleiro.esperanca, ctxClasse);
-  const recursos = pistoleiro.recursos.map((r) => feature(pc, r, ctxClasse));
-  const itensDeClasse = pistoleiro.itensDeClasse.opcoes.map((o) =>
-    adicionar(pc, {
-      name: o.nome,
-      type: "loot",
-      _id: id(o.chave),
-      img: imgClasse,
-      folder: pItensClasse,
-      system: { description: "", quantity: 1, actions: {}, attribution: atribuicao(pistoleiro.chave), gmNotes: "" },
-      effects: [],
-      flags: bandeiras({ chave: o.chave }),
-    }),
-  );
-  const sug = cfgClasse.sugestoes;
-  const classeId = id(pistoleiro.chave);
-  const uuidClasse = uuidNoPack(pc, classeId);
-  adicionar(pc, {
-    name: pistoleiro.nome,
-    type: "class",
-    _id: classeId,
-    img: imgClasse,
-    folder: null,
-    system: {
-      description: html([pistoleiro.descricao, pistoleiro.subclassesIntro]) + `<p><em>${escapar(sug.nota)}</em></p>`,
-      domains: pistoleiro.dominios.map((d) => foundry.dominios[d.dominio]?.id ?? d.dominio),
-      classItems: [],
-      hitPoints: pistoleiro.pontosDeVida,
-      evasion: pistoleiro.evasao,
-      features: [
-        { type: "hope", item: uuidNoPack(pc, esperanca._id) },
-        ...recursos.map((r) => ({ type: "class", item: uuidNoPack(pc, r._id) })),
-      ],
-      inventory: {
-        take: cfgClasse.inventario.take,
-        choiceA: cfgClasse.inventario.choiceA,
-        choiceB: itensDeClasse.map((i) => uuidNoPack(pc, i._id)),
-      },
-      characterGuide: {
-        suggestedTraits: sug.atributos,
-        suggestedPrimaryWeapon: sug.armaPrimaria,
-        suggestedSecondaryWeapon: sug.armaSecundaria,
-        suggestedArmor: sug.armadura,
-      },
-      isMulticlass: false,
-      attribution: atribuicao(pistoleiro.chave),
-      backgroundQuestions: pistoleiro.perguntasDeOrigem.perguntas,
-      connections: pistoleiro.vinculos.perguntas,
-      gmNotes: "",
-      levelupOptionTiers: { 2: {}, 3: {}, 4: {} },
-    },
-    effects: [],
-    flags: bandeiras(pistoleiro, { sugestaoDoModulo: true }),
-  });
-
-  // ---------- Subclasses ----------
   const ps = PACKS.subclasses;
-  const slugClasse = pistoleiro.chave.split(":")[1];
-  const pSubClasse = pasta(ps, slugClasse, pistoleiro.nome, { sorting: "a", sort: 100 });
-  const pSubRecursos = pasta(ps, "recursos", nomesPastas.subclasses.recursos, { sorting: "m", sort: 200 });
+  const nomesPastas = foundry.pastas;
+  const pRecursos = pasta(pc, "recursos", nomesPastas.classes.recursos, { sorting: "m", sort: 100 });
+  const pItens = pasta(pc, "itens", nomesPastas.classes.itens, { sorting: "m", sort: 200 });
+  // Recursos depois das pastas das classes (100, 200…).
+  const pSubRecursos = pasta(ps, "recursos", nomesPastas.subclasses.recursos, { sorting: "m", sort: 10000 });
   const NIVEIS = ["fundacao", "especializacao", "maestria"];
   const TIPO_NIVEL = { fundacao: "foundation", especializacao: "specialization", maestria: "mastery" };
-  const pastaNivel = {};
+  const pastaPorNivel = {};
   NIVEIS.forEach((n, i) => {
-    const pn = pasta(ps, `recursos/${n}`, nomesPastas.subclasses[n], { pai: pSubRecursos, sorting: "m", sort: (i + 1) * 100 });
-    pastaNivel[n] = pasta(ps, `recursos/${n}/${slugClasse}`, pistoleiro.nome, { pai: pn });
+    pastaPorNivel[n] = pasta(ps, `recursos/${n}`, nomesPastas.subclasses[n], { pai: pSubRecursos, sorting: "m", sort: (i + 1) * 100 });
   });
-  for (const sub of pistoleiro.subclasses) {
-    const features = NIVEIS.flatMap((n) =>
-      sub[n].map((h) => {
-        const f = feature(ps, h, { folder: pastaNivel[n], chaveAtribuicao: sub.chave });
-        return { type: TIPO_NIVEL[n], item: uuidNoPack(ps, f._id) };
+
+  CLASSES.map((nome) => dados[nome]).forEach((classe, indice) => {
+    const slugClasse = classe.chave.split(":")[1];
+    const cfgClasse = foundry.classes[classe.chave];
+    const imgClasse = classe.arte;
+    const pRecursosClasse = pasta(pc, `recursos/${slugClasse}`, classe.nome, { pai: pRecursos });
+    const pItensClasse = pasta(pc, `itens/${slugClasse}`, classe.nome, { pai: pItens });
+
+    const ctxClasse = { folder: pRecursosClasse, chaveAtribuicao: classe.chave };
+    const esperanca = feature(pc, classe.esperanca, ctxClasse);
+    const recursos = classe.recursos.map((r) => feature(pc, r, ctxClasse));
+    const itensDeClasse = classe.itensDeClasse.opcoes.map((o) =>
+      adicionar(pc, {
+        name: o.nome,
+        type: "loot",
+        _id: id(o.chave),
+        img: imgClasse,
+        folder: pItensClasse,
+        system: { description: "", quantity: 1, actions: {}, attribution: atribuicao(classe.chave), gmNotes: "" },
+        effects: [],
+        flags: bandeiras({ chave: o.chave }),
       }),
     );
-    adicionar(ps, {
-      name: sub.nome,
-      type: "subclass",
-      _id: id(sub.chave),
-      img: sub.arte,
-      folder: pSubClasse,
+    const sug = cfgClasse.sugestoes;
+    const classeId = id(classe.chave);
+    const uuidClasse = uuidNoPack(pc, classeId);
+    adicionar(pc, {
+      name: classe.nome,
+      type: "class",
+      _id: classeId,
+      img: imgClasse,
+      folder: null,
       system: {
-        description: html([sub.descricao, ...(sub.nota ? [sub.nota] : [])]),
-        spellcastingTrait: sub.conjuracao?.atributo ?? null,
-        features,
-        featureState: 1,
+        description: html([classe.descricao, classe.subclassesIntro]) + `<p><em>${escapar(sug.nota)}</em></p>`,
+        domains: classe.dominios.map((d) => foundry.dominios[d.dominio]?.id ?? d.dominio),
+        classItems: [],
+        hitPoints: classe.pontosDeVida,
+        evasion: classe.evasao,
+        features: [
+          { type: "hope", item: uuidNoPack(pc, esperanca._id) },
+          ...recursos.map((r) => ({ type: "class", item: uuidNoPack(pc, r._id) })),
+        ],
+        inventory: {
+          take: cfgClasse.inventario.take,
+          choiceA: cfgClasse.inventario.choiceA,
+          choiceB: itensDeClasse.map((i) => uuidNoPack(pc, i._id)),
+        },
+        characterGuide: {
+          suggestedTraits: sug.atributos,
+          suggestedPrimaryWeapon: sug.armaPrimaria,
+          suggestedSecondaryWeapon: sug.armaSecundaria,
+          suggestedArmor: sug.armadura,
+        },
         isMulticlass: false,
-        attribution: atribuicao(sub.chave),
-        linkedClass: uuidClasse,
+        attribution: atribuicao(classe.chave),
+        backgroundQuestions: classe.perguntasDeOrigem.perguntas,
+        connections: classe.vinculos.perguntas,
         gmNotes: "",
+        levelupOptionTiers: { 2: {}, 3: {}, 4: {} },
       },
       effects: [],
-      flags: bandeiras(sub),
+      flags: bandeiras(classe, { sugestaoDoModulo: true }),
     });
-  }
+
+    // Subclasses da classe.
+    const pSubClasse = pasta(ps, slugClasse, classe.nome, { sorting: "a", sort: (indice + 1) * 100 });
+    const pastaNivel = Object.fromEntries(NIVEIS.map((n) => [n, pasta(ps, `recursos/${n}/${slugClasse}`, classe.nome, { pai: pastaPorNivel[n] })]));
+    for (const sub of classe.subclasses) {
+      const features = NIVEIS.flatMap((n) =>
+        sub[n].map((h) => {
+          const f = feature(ps, h, { folder: pastaNivel[n], chaveAtribuicao: sub.chave });
+          return { type: TIPO_NIVEL[n], item: uuidNoPack(ps, f._id) };
+        }),
+      );
+      adicionar(ps, {
+        name: sub.nome,
+        type: "subclass",
+        _id: id(sub.chave),
+        img: sub.arte,
+        folder: pSubClasse,
+        system: {
+          description: html([sub.descricao, ...(sub.nota ? [sub.nota] : [])]),
+          spellcastingTrait: sub.conjuracao?.atributo ?? null,
+          features,
+          featureState: 1,
+          isMulticlass: false,
+          attribution: atribuicao(sub.chave),
+          linkedClass: uuidClasse,
+          gmNotes: "",
+        },
+        effects: [],
+        flags: bandeiras(sub),
+      });
+    }
+  });
 
   // ---------- Domínio ----------
   const pd = PACKS.dominios;

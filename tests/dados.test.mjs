@@ -6,6 +6,7 @@ import { criarRegistro, slug } from "../scripts/ids.js";
 
 const ler = (rel) => JSON.parse(fs.readFileSync(new URL(`../${rel}`, import.meta.url), "utf8"));
 const pistoleiro = ler("data/classes/pistoleiro.json");
+const arqueologo = ler("data/classes/arqueologo.json");
 const flagelo = ler("data/dominios/flagelo.json");
 const { ancestralidades } = ler("data/ancestralidades.json");
 const { comunidades } = ler("data/comunidades.json");
@@ -20,7 +21,7 @@ function entradas(obj, out = []) {
   }
   return out;
 }
-const todas = [pistoleiro, flagelo, ancestralidades, comunidades].flatMap((d) => entradas(d));
+const todas = [pistoleiro, arqueologo, flagelo, ancestralidades, comunidades].flatMap((d) => entradas(d));
 
 const S = "[a-z0-9]+(?:-[a-z0-9]+)*";
 const FORMATOS = [
@@ -56,7 +57,7 @@ test("cartas: mecanica = chave só nas de categoria C ou E", () => {
 
 test("todo id de mecânica existe no inventário", () => {
   const ids = todas.filter((e) => !e.chave.startsWith("carta:")).map((e) => e.mecanica).filter(Boolean);
-  ids.push(pistoleiro.itensDeClasse.mecanica, ...comunidades.map((c) => c.adjetivosMecanica));
+  ids.push(pistoleiro.itensDeClasse.mecanica, arqueologo.itensDeClasse.mecanica, ...comunidades.map((c) => c.adjetivosMecanica));
   for (const id of ids) assert.match(inventario, new RegExp(`^\\| ${id} \\|`, "m"), `mecânica ${id} não está no inventário`);
 });
 
@@ -120,7 +121,41 @@ test("comunidades: Além do Véu e Cria de Piratas com 6 adjetivos e 1 habilidad
 });
 
 test("nenhum texto tem resto de quebra de linha do PDF", () => {
-  const textos = JSON.stringify([pistoleiro, ancestralidades, comunidades]);
+  const textos = JSON.stringify([pistoleiro, arqueologo, ancestralidades, comunidades]);
   assert.doesNotMatch(textos, /­/);
   assert.doesNotMatch(textos, /[a-zà-ú]- [a-zà-ú]/, "hífen de quebra sobrando");
+});
+
+test("Arqueólogo: números, domínios Códice + Sabedoria (Q3) e decisões 0.4", () => {
+  assert.equal(arqueologo.evasao, 10);
+  assert.equal(arqueologo.pontosDeVida, 6);
+  assert.deepEqual(arqueologo.dominios.map((x) => x.dominio), ["codex", "sage"]);
+  assert.deepEqual(arqueologo.esperanca.custo, { esperanca: 3 });
+  assert.deepEqual(arqueologo.subclasses.map((s) => s.nome), ["Caçador de Relíquias", "Escriba Silvestre"]);
+  const [cacador, escriba] = arqueologo.subclasses;
+  assert.equal(cacador.conjuracao.atributo, "finesse", "0.4: Caçador conjura com Acuidade");
+  assert.equal(cacador.conjuracao.atributoPdf, "instinct");
+  assert.equal(escriba.conjuracao.atributo, "knowledge");
+  const busca = cacador.maestria.find((h) => h.nome === "Busca Afortunada");
+  assert.equal(busca.ganhoEsperanca, 2);
+  assert.match(busca.texto, /ganhe 2 Esperanças/);
+  assert.match(busca.textoPdf, /ganhe 1 Esperança/);
+  const superiores = escriba.maestria.find((h) => h.nome === "Runas Superiores");
+  assert.match(superiores.texto, /\(Proficiência\)d8/, "0.4: Estrela soma (Proficiência)d8");
+  assert.match(superiores.textoPdf, /adicionar 1d8/);
+  const inscricao = escriba.fundacao[0];
+  assert.match(inscricao.texto, /Agilidade, Acuidade ou Força/, "Q6: Astúcia = Acuidade");
+  assert.match(inscricao.textoPdf, /Astúcia/);
+  assert.equal(arqueologo.perguntasDeOrigem.perguntas.length, 3);
+  assert.equal(arqueologo.vinculos.perguntas.length, 3);
+});
+
+test("Arqueólogo: limite de runas 1, 2 (Escrita Viva), 3 (Runas Superiores); Lua e Estrela só nas Superiores", () => {
+  const escriba = arqueologo.subclasses[1];
+  const [inscricao] = escriba.fundacao;
+  const escrita = escriba.especializacao.find((h) => h.nome === "Escrita Viva");
+  const superiores = escriba.maestria.find((h) => h.nome === "Runas Superiores");
+  assert.deepEqual([inscricao.limiteDeRunas, escrita.limiteDeRunas, superiores.limiteDeRunas], [1, 2, 3]);
+  assert.deepEqual(inscricao.runas.map((r) => r.slug), ["fera", "elemental", "natureza", "celestial"]);
+  assert.deepEqual(superiores.runas.map((r) => r.slug), ["lua", "estrela"]);
 });

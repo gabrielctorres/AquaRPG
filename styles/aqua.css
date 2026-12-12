@@ -37,3 +37,28 @@
 .aqua-rpg .aqua-destaque {
   font-weight: bold;
 }
+.aqua-rpg .aqua-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.aqua-rpg .aqua-lista li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.aqua-rpg .aqua-lista .aqua-valor {
+  flex: 1;
+}
+.aqua-rpg .aqua-lista button {
+  flex: 0 0 auto;
+  width: auto;
+}
+.aqua-rpg .aqua-runas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}

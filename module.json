@@ -2,7 +2,7 @@
   "id": "aqua-rpg",
   "title": "Aqua RPG",
   "description": "Cenário Aqua (Codex Aqua, Livro I) para Daggerheart: classes, subclasses, domínios, ancestralidades, comunidades, Impulso e condições.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.369"

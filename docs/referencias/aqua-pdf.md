@@ -173,20 +173,20 @@ interceptar rolagem, custo ou dano do sistema).
 | AQ1 | Itens de classe (anotações, mapas, pincéis, cinzéis…) | A | — | baixo | |
 | AQ2 | Esperança **Afinidade Desenterrada** (3 Esperança; fera/planta/elemental vira aliado até o descanso) | B + E | Hope Feature com custo | baixo | Ação com custo 3 Esperança; o efeito é narrativo |
 | AQ3 | **Avaliação Arcana** (Vantagem p/ investigar objeto desconhecido; identificar grátis no descanso) | E | — | baixo | Texto |
-| AQ4 | **Artigos de Pesquisa**: 1 por patamar (1–4), tema curto, Vantagem em testes relacionados, trocar 1 tema por sessão | C | nenhum | baixo | Lista de textos em flag. A Vantagem fica com o mestre |
+| AQ4 | **Artigos de Pesquisa**: 1 por patamar (1–4), tema curto, Vantagem em testes relacionados, trocar 1 tema por sessão | C + E | nenhum | baixo | Lista de textos em flag. A Vantagem fica com o mestre |
 | CR1 | Caçador de Relíquias · Conjuração: Instinto | A | — | baixo | |
 | CR2 | **Especialista em Antiguidades**, **Ferramentas Expeditas** | E | — | baixo | Texto |
-| CR3 | **Sábio do Relicário**: 1 Esperança para maximizar um dado de efeito/dano de objeto identificado | E | — | médio | Texto; sem como saber se o objeto foi "identificado por você" |
-| CR4 | **Mestre de Armadilhas**: teste de Reação de Agilidade contra a Dificuldade da armadilha | B | ação de reação | baixo | |
-| CR5 | **Busca Afortunada**: +1 Esperança ao descobrir algo; Vantagem em Presença p/ negociar | B + E | — | baixo | Botão "+1 Esperança" |
-| CR6 | **Fugitivo de Templos**: em vez de marcar PV por armadilha/perigo ambiental, marque 1 PF e mova | E | — | médio | O sistema não marca a origem do dano como "armadilha" |
+| CR3 | **Sábio do Relicário**: 1 Esperança para maximizar um dado de efeito/dano de objeto identificado | B + E | — | médio | Texto; sem como saber se o objeto foi "identificado por você" |
+| CR4 | **Mestre de Armadilhas**: teste de Reação de Agilidade contra a Dificuldade da armadilha | B + E | ação de reação | baixo | |
+| CR5 | **Busca Afortunada**: +1 Esperança ao descobrir algo; Vantagem em Presença p/ negociar | B + E | — | baixo | Ação que dá **2 Esperança** (decisão 0.4); a Vantagem em Presença fica no texto |
+| CR6 | **Fugitivo de Templos**: em vez de marcar PV por armadilha/perigo ambiental, marque 1 PF e mova | B + E | — | médio | O sistema não marca a origem do dano como "armadilha" |
 | ES1 | Escriba Silvestre · Conjuração: Conhecimento | A | — | baixo | |
-| ES2 | **Inscrição Rúnica**: 1 runa ativa (Fera, Elemental, Natureza, Celestial) | C | nenhum | médio | Runa ativa em flag; cada runa vira ação/efeito. Celestial (refazer os Dados de Dualidade) é a parte arriscada. Q6 (Astúcia) |
-| ES3 | **Línguas Antigas** | E | — | baixo | Texto |
+| ES2 | **Inscrição Rúnica**: 1 runa ativa (Fera, Elemental, Natureza, Celestial) | B + C | nenhum | médio | Runas ativas no bloco da aba (limite 1/2/3). Fera: Vantagem por hook em Agi/Acu/For, inclusive ataques (0.4). Elemental: +1d8 no ataque com arma ou magia. Natureza: 2 ações de cura 1d4. Celestial: 1 PF + clique oficial no dado. Q6 (Astúcia) |
+| ES3 | **Línguas Antigas** | B + E | — | baixo | Texto |
 | ES4 | **Escrita Viva**: 2 runas; runa em qualquer criatura; pensamentos a Distante | C | — | médio | Limite de runas 1→2→3 |
-| ES5 | **Proteção Rúnica**: 1 PF para dar Vantagem num teste de Reação de criatura com runa | B | — | médio | |
-| ES6 | **Runas Superiores**: 3 runas; Lua (Conjuração não tira Oculto), Estrela (1 PF: +1d8 no teste de Conjuração) | C | — | médio | |
-| ES7 | **Reinscrição Rúnica**: 1×/cena trocar runa em foco e ativar sem PF | C | — | médio | |
+| ES5 | **Proteção Rúnica**: 1 PF para dar Vantagem num teste de Reação de criatura com runa | B + E | — | médio | |
+| ES6 | **Runas Superiores**: 3 runas; Lua (Conjuração não tira Oculto), Estrela (1 PF: +1d8 no teste de Conjuração) | B + C + E | — | médio | |
+| ES7 | **Reinscrição Rúnica**: 1×/cena trocar runa em foco e ativar sem PF | B + C | — | médio | Ação 1×/cena; a próxima ação da runa trocada sai sem o PF (hook); o descanso limpa |
 
 ### Classe Cartógrafo (p. 12–13) · Evasão 9 · PV 6 · Valor + Inovação
 
@@ -510,6 +510,8 @@ e `domains/engenho-2` tem outras 21 cartas. Para eles, o PDF é a única fonte.
 | Q21 | Morteiro: **(Proficiência)d8+12**. |
 | Q18 | Ancestralidades Mistas: **só texto** no diário. |
 | C5 | Regra de Impulso: botão aplica o benefício e marca "usado nesta sessão"; o mestre decide se a decisão vale. |
+| Fera | Runa Fera (ES2): a Vantagem vale em **todo teste** de Agilidade, Acuidade ou Força, **inclusive ataques** (letra do livro; decisão do usuário em 2026-12-11). |
+| Itens de classe | Quando o livro separa os itens de classe com ";", são as **2 opções** de item de classe (formato das classes oficiais). |
 
 ### Observações das fontes (sem mudança no módulo)
 - Velocidade do Impacto: o original também mistura "fim do próximo turno" e "próximo foco"; segue o PDF.
@@ -526,3 +528,10 @@ e `domains/engenho-2` tem outras 21 cartas. Para eles, o PDF é a única fonte.
 - **Mira Paciente** (AE1): o crítico com Esperança = Medo − 1 é aplicado pelo módulo em qualquer teste de dualidade; o chat mostra "Crítico Garantido" (rótulo do sistema). Mover o token desliga; o fim do foco sem mover é desligado à mão.
 - **Brio e Glória** (PI3) e **Valsa de Balas** (DU3): automatizados (botão no chat; +2d8 no próximo ataque).
 - **Condições novas**: status no token sem regra automática (D4). Sangrar segue no texto.
+
+### Desvios de automação na 0.3.0 (Arqueólogo)
+- **Runa Elemental** (ES2): vale em ataque com arma e de magia; o +1d8 entra no dano do ataque com o tipo do ataque; o sistema não dá forma de um dado bônus ter tipo próprio. "Mágico" fica no texto.
+- **Runa Celestial** (ES2): a ação cobra 1 PF; refazer é o clique oficial no dado da mensagem. O sistema não avisa "teste falho" nem recalcula o acerto depois do reroll.
+- **Runa Fera** (ES2): Vantagem automática em Agilidade, Acuidade e Força (inclusive ataques, decisão 0.4) por hook de rolagem, só para o Escriba; Manejo de Animais e runa em outra criatura (Escrita Viva) ficam com a mesa.
+- **Proteção Rúnica** (ES5): só o custo; a Vantagem no teste de Reação do outro fica no texto (não há efeito oficial de Vantagem).
+- **Reinscrição Rúnica** (ES7): usar a ação e ligar a runa nova no bloco; a próxima ação **dessa runa** sai sem o PF (hook). Sem troca, cobra normalmente; o descanso limpa.

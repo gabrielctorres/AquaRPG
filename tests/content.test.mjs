@@ -93,23 +93,111 @@ test("toda referência (UUID de feature, linkedClass, choiceB, pasta) aponta par
       assert.equal(porUuid.get(uuid).type, "feature");
     }
   }
-  const classe = pacotes[PACKS.classes].itens.find((i) => i.type === "class");
-  for (const u of classe.system.inventory.choiceB) assert.equal(porUuid.get(u)?.type, "loot");
-});
-
-test("subclasses: linkedClass = UUID da classe, sem conjuração, fundação/especialização/maestria", () => {
-  const classe = pacotes[PACKS.classes].itens.find((i) => i.type === "class");
-  const subs = pacotes[PACKS.subclasses].itens.filter((i) => i.type === "subclass");
-  assert.deepEqual(subs.map((s) => s.name), ["Duelista", "Atirador de Elite"]);
-  for (const s of subs) {
-    assert.equal(s.system.linkedClass, `Compendium.aqua-rpg.aqua-classes.Item.${classe._id}`);
-    assert.equal(s.system.spellcastingTrait, null);
-    assert.deepEqual(s.system.features.map((f) => f.type), ["foundation", "specialization", "mastery"]);
+  for (const classe of pacotes[PACKS.classes].itens.filter((i) => i.type === "class")) {
+    for (const u of classe.system.inventory.choiceB) assert.equal(porUuid.get(u)?.type, "loot", classe.name);
   }
 });
 
+const classeDe = (chave) => pacotes[PACKS.classes].itens.find((i) => i.type === "class" && i.flags["aqua-rpg"].chave === chave);
+const subclasseDe = (chave) => pacotes[PACKS.subclasses].itens.find((i) => i.type === "subclass" && i.flags["aqua-rpg"].chave === chave);
+
+test("subclasses: linkedClass = UUID da própria classe, conjuração e fundação/especialização/maestria", () => {
+  const subs = pacotes[PACKS.subclasses].itens.filter((i) => i.type === "subclass");
+  assert.deepEqual(subs.map((s) => s.name), ["Duelista", "Atirador de Elite", "Caçador de Relíquias", "Escriba Silvestre"]);
+  const esperado = {
+    "subclasse:duelista": ["classe:pistoleiro", null, ["foundation", "specialization", "mastery"]],
+    "subclasse:atirador-de-elite": ["classe:pistoleiro", null, ["foundation", "specialization", "mastery"]],
+    // 0.4 Arqueólogo: o Caçador conjura com Acuidade (o PDF imprime Instinto).
+    "subclasse:cacador-de-reliquias": ["classe:arqueologo", "finesse", ["foundation", "foundation", "specialization", "specialization", "mastery", "mastery"]],
+    "subclasse:escriba-silvestre": ["classe:arqueologo", "knowledge", ["foundation", "specialization", "specialization", "specialization", "mastery", "mastery"]],
+  };
+  for (const s of subs) {
+    const [classe, conjuracao, niveis] = esperado[s.flags["aqua-rpg"].chave];
+    assert.equal(s.system.linkedClass, `Compendium.aqua-rpg.aqua-classes.Item.${classeDe(classe)._id}`, s.name);
+    assert.equal(s.system.spellcastingTrait, conjuracao, s.name);
+    assert.deepEqual(s.system.features.map((f) => f.type), niveis, s.name);
+  }
+});
+
+test("Arqueólogo: Códice + Sabedoria, Evasão 10, PV 6, Esperança de 3, 2 recursos e 2 itens de classe", () => {
+  const classe = classeDe("classe:arqueologo");
+  assert.equal(classe.system.evasion, 10);
+  assert.equal(classe.system.hitPoints, 6);
+  assert.deepEqual(classe.system.domains, ["codex", "sage"]);
+  assert.deepEqual(classe.system.features.map((f) => f.type), ["hope", "class", "class"]);
+  assert.deepEqual(classe.system.features.map((f) => porUuid.get(f.item).name), ["Afinidade Desenterrada", "Avaliação Arcana", "Artigos de Pesquisa"]);
+  assert.deepEqual(classe.system.inventory.choiceB.map((u) => porUuid.get(u).name), ["Anotações, esboços, mapas e traduções", "Pincéis, cinzéis e instrumentos de análise"]);
+  assert.equal(classe.flags["aqua-rpg"].sugestaoDoModulo, true);
+  assert.match(classe.system.description, /sugestão do módulo, não do livro/);
+  assert.match(classe.system.description, /Escolha a trilha que define como seu saber antigo muda o mundo\./);
+  assert.equal(classe.system.backgroundQuestions.length, 3);
+  assert.equal(classe.system.connections.length, 3);
+  const [acao] = Object.values(porUuid.get(classe.system.features[0].item).system.actions);
+  assert.deepEqual(acao.cost.map((c) => [c.key, c.value]), [["hope", 3]]);
+  assert.equal(acao.type, "effect");
+});
+
+const acoesDe = (nome) => Object.values(itens.find((i) => i.name === nome).system.actions);
+
+test("Caçador de Relíquias: Mestre de Armadilhas é teste de Reação de Agilidade sem Dificuldade (11.7)", () => {
+  const [acao] = acoesDe("Mestre de Armadilhas");
+  assert.equal(acao.type, "attack");
+  assert.equal(acao.actionType, "reaction");
+  assert.equal(acao.roll.type, "reaction");
+  assert.equal(acao.roll.trait, "agility");
+  assert.equal(acao.roll.difficulty, null);
+  assert.deepEqual(acao.damage, { main: null, resources: {} });
+  assert.deepEqual(acao.cost, []);
+});
+
+test("Caçador de Relíquias: Busca Afortunada dá 2 Esperanças (0.4), Sábio 1 Esperança, Fugitivo 1 PF", () => {
+  const [busca] = acoesDe("Busca Afortunada");
+  assert.equal(busca.type, "healing");
+  assert.equal(busca.damage.resources.hope.value.custom.formula, "2");
+  assert.equal(busca.target.type, "self");
+  assert.deepEqual(acoesDe("Sábio do Relicário")[0].cost.map((c) => [c.key, c.value]), [["hope", 1]]);
+  const [fugitivo] = acoesDe("Fugitivo de Templos");
+  assert.deepEqual(fugitivo.cost.map((c) => [c.key, c.value]), [["stress", 1]]);
+  assert.equal(fugitivo.actionType, "reaction");
+});
+
+test("Escriba Silvestre: ações de runa com 1 PF; Natureza em duas curas de 1d4 (11.4); Fera só texto e desligada", () => {
+  const inscricao = itens.find((i) => i.name === "Inscrição Rúnica");
+  const acoes = Object.values(inscricao.system.actions);
+  assert.deepEqual(acoes.map((a) => a.name), ["Runa Elemental", "Runa Natureza: PV", "Runa Natureza: PF", "Runa Celestial"]);
+  for (const a of acoes) assert.deepEqual(a.cost.map((c) => [c.key, c.value]), [["stress", 1]], a.name);
+  const [pv, pf] = acoes.filter((a) => a.type === "healing");
+  assert.equal(pv.damage.resources.hitPoints.value.custom.formula, "1d4");
+  assert.equal(pv.damage.resources.hitPoints.applyTo, "hitPoints");
+  assert.equal(pf.damage.resources.stress.value.custom.formula, "1d4");
+  assert.equal(pf.damage.resources.stress.applyTo, "stress");
+  for (const a of acoes.filter((a) => a.type === "effect")) assert.deepEqual(a.effects, [], `${a.name}: molde Luckbender, sem efeito`);
+  assert.equal(inscricao.effects.length, 1);
+  const [fera] = inscricao.effects;
+  assert.equal(fera._id, idDaChave("subclasse:escriba-silvestre:fundacao:inscricao-runica:efeito:fera"));
+  assert.equal(fera.transfer, true);
+  assert.equal(fera.disabled, true, "liga só com a runa Fera ativa");
+  assert.deepEqual(fera.system.changes.map((c) => c.key), ["system.advantageSources"]);
+  assert.match(fera.system.changes[0].value, /Agilidade, Acuidade ou Força/);
+  assert.match(inscricao.system.description, /<em>Nota do módulo: a Vantagem automática da Fera .* vale para o Escriba.*Escrita Viva\) fica com a mesa\.<\/em>/);
+});
+
+test("Escriba Silvestre: Línguas Antigas 1×/sessão, Proteção Rúnica de reação, Estrela 1 PF, Reinscrição 1×/cena sem custo", () => {
+  const [linguas] = acoesDe("Línguas Antigas");
+  assert.deepEqual([linguas.uses.max, linguas.uses.recovery], ["1", "session"]);
+  const [protecao] = acoesDe("Proteção Rúnica");
+  assert.equal(protecao.actionType, "reaction");
+  assert.deepEqual(protecao.cost.map((c) => [c.key, c.value]), [["stress", 1]]);
+  const [estrela] = acoesDe("Runas Superiores");
+  assert.equal(estrela.name, "Runa Estrela");
+  assert.deepEqual(estrela.cost.map((c) => [c.key, c.value]), [["stress", 1]]);
+  const [reinscrever] = acoesDe("Reinscrição Rúnica");
+  assert.deepEqual(reinscrever.cost, []);
+  assert.deepEqual([reinscrever.uses.max, reinscrever.uses.recovery], ["1", "scene"]);
+});
+
 test("classe: números, domínios, Esperança, sugestões do módulo e inventário inicial", () => {
-  const classe = pacotes[PACKS.classes].itens.find((i) => i.type === "class");
+  const classe = classeDe("classe:pistoleiro");
   assert.equal(classe.system.hitPoints, 4);
   assert.equal(classe.system.evasion, 13);
   assert.deepEqual(classe.system.domains, ["bone", dominios[0].id]);
@@ -198,7 +286,7 @@ test("mecanica só em item com parte C ou E (Farol B2)", () => {
       Object.values(o).forEach(juntar);
     }
   };
-  juntar([dados.pistoleiro, dados.flagelo, dados.ancestralidades, dados.comunidades]);
+  juntar([dados.pistoleiro, dados.arqueologo, dados.flagelo, dados.ancestralidades, dados.comunidades]);
   for (const item of itens) {
     const { chave, mecanica } = item.flags["aqua-rpg"];
     const cat = porChave.get(chave)?.categoria ?? "";
@@ -209,7 +297,7 @@ test("mecanica só em item com parte C ou E (Farol B2)", () => {
 });
 
 test("classe: descrição traz a introdução das subclasses do PDF (Farol B5)", () => {
-  const classe = pacotes[PACKS.classes].itens.find((i) => i.type === "class");
+  const classe = classeDe("classe:pistoleiro");
   assert.match(classe.system.description, /Escolha como sua técnica transforma cada disparo em vantagem\./);
 });
 

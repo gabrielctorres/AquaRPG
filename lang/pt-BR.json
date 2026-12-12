@@ -57,6 +57,24 @@
         "Titulo": "Valsa de Balas",
         "Botao": "Mover em foco (teste de Agilidade)",
         "Armada": "Próximo ataque: +2d8 de dano físico."
+      },
+      "Artigos": {
+        "Titulo": "Artigos de Pesquisa",
+        "Artigo": "Artigo {n}",
+        "SemTema": "sem tema",
+        "Escrever": "Escrever tema",
+        "Trocar": "Trocar tema",
+        "Nota": "Um artigo por patamar (1 a 4). Escrever o tema de um artigo novo é livre; trocar um tema já escrito vale uma vez por sessão. Vantagem em testes relacionados aos temas: a mesa decide.",
+        "TrocaUsada": "A troca de tema desta sessão já foi usada."
+      },
+      "Runas": {
+        "Titulo": "Runas",
+        "Ativas": "Runas ativas: {ativas} de {limite} (runas diferentes).",
+        "Regra": "Troque as runas durante um descanso; com Reinscrição Rúnica, uma vez por cena, em foco. A mesa controla quando trocar. As ações de runa só funcionam com a runa ativa.",
+        "Elemental": "Runa Elemental: +1d8 no dano do próximo ataque que acertar.",
+        "Estrela": "Runa Estrela: +{n}d8 no próximo teste de Conjuração.",
+        "ReinscricaoTrocar": "Reinscrição Rúnica: ligue a runa nova neste bloco; a próxima ação dela sai sem o Ponto de Fadiga.",
+        "ReinscricaoRuna": "Reinscrição Rúnica: a próxima ação da runa {runa} sai sem o Ponto de Fadiga."
       }
     },
     "Impulso": {
@@ -104,6 +122,29 @@
         "Registrado": "Aqua RPG: ação de descanso curto Recarregar Carga Personalizada adicionada às configurações de Homebrew do Daggerheart.",
         "Falhou": "Aqua RPG: não foi possível adicionar a ação de descanso Recarregar Carga Personalizada. Veja o console."
       }
+    },
+    "Artigos": {
+      "Escrever": "Escrever tema do artigo",
+      "Trocar": "Trocar tema do artigo",
+      "TextoNovo": "Escreva uma palavra ou expressão curta para o tema estudado (por exemplo: Arquitetura Anã).",
+      "TextoTroca": "Atualize o artigo com um novo tema. Só uma troca por sessão.",
+      "Confirmar": "Gravar",
+      "Vazio": "Escreva um tema.",
+      "Indice": "Esse artigo ainda não foi ganho (um por patamar).",
+      "TrocaUsada": "A troca de tema de artigo já foi usada nesta sessão."
+    },
+    "Runas": {
+      "Fera": "Fera",
+      "Elemental": "Elemental",
+      "Natureza": "Natureza",
+      "Celestial": "Celestial",
+      "Lua": "Lua",
+      "Estrela": "Estrela",
+      "Indisponivel": "Essa runa não está disponível para este personagem.",
+      "Limite": "Limite de runas atingido: desligue uma runa antes de ligar outra.",
+      "Inativa": "A runa {runa} não está ativa (bloco Runas da aba Aqua).",
+      "ReinscricaoPronta": "Reinscrição Rúnica: troque a runa no bloco Runas da aba Aqua; a próxima ação da runa nova sai sem o Ponto de Fadiga.",
+      "ElementalArmada": "A Runa Elemental já está armada para o próximo ataque que acertar."
     }
   }
 }

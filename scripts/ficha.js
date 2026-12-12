@@ -2,6 +2,7 @@
 // sistema, sem cópia de template. Forma: sistema-formatos.md 9.1 (PARTS/TABS espalhados, _preparePartContext).
 import { MODULE_ID } from "./ids.js";
 import { CHAVES, armarValsa, chaveDoItem, valsaArmada } from "./pistoleiro.js";
+import { CHAVES as CHAVES_ARQ, alternarRunaDoAtor, contextoArtigos, contextoRunas, editarArtigo } from "./arqueologo.js";
 import { gerarOpcoes, impulsoResolvido, regraDeImpulso } from "./impulso.js";
 import { SETTINGS, lerSetting } from "./settings.js";
 
@@ -15,6 +16,8 @@ export function blocosDaAba(chaves) {
     carga: tem.has(CHAVES.carga) || tem.has(CHAVES.cargaAmpliada),
     mira: tem.has(CHAVES.mira),
     valsa: tem.has(CHAVES.valsa),
+    artigos: tem.has(CHAVES_ARQ.artigos),
+    runas: tem.has(CHAVES_ARQ.inscricao),
   };
 }
 
@@ -42,6 +45,8 @@ export function criarFichaAqua() {
         aquaRegraDeImpulso: AquaCharacterSheet.#regraDeImpulso,
         aquaImpulsoResolvido: AquaCharacterSheet.#impulsoResolvido,
         aquaValsa: AquaCharacterSheet.#valsa,
+        aquaArtigo: AquaCharacterSheet.#artigo,
+        aquaRuna: AquaCharacterSheet.#runa,
       },
     };
 
@@ -60,14 +65,17 @@ export function criarFichaAqua() {
       if (partId !== "aqua") return context;
       const ator = this.document;
       const impulso = ator.getFlag(MODULE_ID, "impulso") ?? {};
+      const blocos = blocosDaAba(ator.items.map(chaveDoItem));
       context.aqua = {
         editavel: this.isEditable,
         impulso: { texto: impulso.texto ?? "", usado: !!impulso.usadoNaSessao },
         impulsoResolvido: lerSetting(SETTINGS.impulsoResolvido),
-        blocos: blocosDaAba(ator.items.map(chaveDoItem)),
+        blocos,
         cargas: fichasDaCarga(ator),
         mira: !!ator.getFlag(MODULE_ID, "miraPaciente"),
         valsaArmada: valsaArmada(ator),
+        artigos: blocos.artigos ? contextoArtigos(ator) : null,
+        runas: blocos.runas ? contextoRunas(ator) : null,
       };
       return context;
     }
@@ -86,6 +94,16 @@ export function criarFichaAqua() {
 
     static async #valsa(event) {
       if (await armarValsa(this.document, event)) this.render();
+    }
+
+    static async #artigo(_event, alvo) {
+      if (await editarArtigo(this.document, Number(alvo.dataset.indice))) this.render();
+    }
+
+    static async #runa(_event, alvo) {
+      await alternarRunaDoAtor(this.document, alvo.dataset.runa);
+      // Redesenha também quando o limite recusa: o checkbox volta ao estado gravado.
+      this.render();
     }
   }
   return AquaCharacterSheet;

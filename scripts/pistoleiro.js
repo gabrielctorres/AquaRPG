@@ -4,6 +4,7 @@ import { MODULE_ID, stableId } from "./ids.js";
 import { quandoIniciarSessao } from "./sessao.js";
 import { SETTINGS, lerSetting } from "./settings.js";
 import { escapar } from "./content.js";
+import { armarEfeito, dadosEfeitoDeDano, destinoDoBonus, efeitoArmado, registrarBonus } from "./bonus-de-ataque.js";
 
 export const CHAVES = {
   brio: "classe:pistoleiro:recurso:brio-e-gloria",
@@ -51,37 +52,14 @@ export const pvMarcados = (updates = []) =>
   updates.filter((u) => u.key === "hitPoints").reduce((soma, u) => soma + (Number(u.value) || 0), 0);
 
 /**
- * Valsa de Balas: o que fazer com o bônus quando o personagem termina uma rolagem (DU3, "seu próximo ataque causa
- * +2d8"). O próximo ataque consome o bônus, acerte ou erre: errou -> sai já; acertou (ou sem alvo nem dificuldade)
- * -> fica até o dano desse ataque. Se um ataque já tinha consumido e o dano não veio, o ataque seguinte o tira.
- * @returns {"apagar"|"aguardarDano"|null}
+ * Valsa de Balas (DU3, "seu próximo ataque causa +2d8"): o próximo ataque consome o bônus, acerte ou erre. Regra comum
+ * dos bônus de um ataque só em bonus-de-ataque.js.
  */
-export function destinoDaValsa({ ehAtaque, sucesso, ataqueFeito }) {
-  if (!ehAtaque) return null;
-  if (ataqueFeito || sucesso === false) return "apagar";
-  return "aguardarDano";
-}
+export const destinoDaValsa = ({ ehAtaque, sucesso, ataqueFeito }) => destinoDoBonus({ ehAtaque, sucesso, ataqueFeito, mantemSeErrar: false });
 
 /** Efeito da Valsa de Balas: +2d8 físico no próximo ataque (molde Grindletooth Venom, 9.5). */
-export function dadosEfeitoValsa(nome, img, id = stableId) {
-  return {
-    _id: id(CHAVE_EFEITO_VALSA),
-    name: nome,
-    img,
-    type: "base",
-    transfer: false,
-    disabled: false,
-    system: {
-      changes: [{ key: "system.bonuses.damage.dice", type: "add", value: "2d8", priority: null, phase: "initial" }],
-      duration: { description: "" },
-      conditionals: [
-        { type: "damageType", damageType: "physical" },
-        { type: "actionType", actionTypes: ["attack"] },
-      ],
-    },
-    flags: { [MODULE_ID]: { chave: CHAVE_EFEITO_VALSA } },
-  };
-}
+export const dadosEfeitoValsa = (nome, img, id = stableId) =>
+  dadosEfeitoDeDano({ chave: CHAVE_EFEITO_VALSA, nome, img, dados: "2d8", condicionais: [{ type: "damageType", damageType: "physical" }] }, id);
 
 /** Ação de descanso curto "Recarregar Carga Personalizada" no formato restMoveField (9.3). */
 export const moveDescanso = ({ nome, descricao, img }) => ({
@@ -198,28 +176,18 @@ export async function armarValsa(ator, event) {
   resultado.resourceUpdates.addResources(custos);
   await resultado.resourceUpdates.updateResources();
   const item = itemDaChave(ator, CHAVES.valsa);
-  const dados = dadosEfeitoValsa(item?.name ?? "", item?.img);
   // Armar de novo antes de atacar não acumula: o efeito é um só (mesmo _id).
-  if (!ator.effects.get(dados._id)) await ator.createEmbeddedDocuments("ActiveEffect", [dados], { keepId: true });
+  await armarEfeito(ator, dadosEfeitoValsa(item?.name ?? "", item?.img));
   return true;
 }
 
-export const valsaArmada = (ator) => !!ator?.effects?.get(stableId(CHAVE_EFEITO_VALSA));
-
-// Efeitos da Valsa cujo ataque já aconteceu neste cliente. A flag ataqueFeito no efeito guarda o mesmo para depois
-// de recarregar; o conjunto cobre o dano rolado logo em seguida, antes de a atualização da flag voltar do servidor.
-const valsaComAtaque = new Set();
-const ataqueJaFeito = (efeito) => valsaComAtaque.has(efeito.uuid) || !!efeito.getFlag(MODULE_ID, "ataqueFeito");
-
-function apagarValsa(efeito) {
-  valsaComAtaque.delete(efeito.uuid);
-  efeito.delete().catch((erro) => console.error(`${MODULE_ID} |`, erro));
-}
+export const valsaArmada = (ator) => efeitoArmado(ator, CHAVE_EFEITO_VALSA);
 
 // ---------- Hooks ----------
 
 export function registrarPistoleiro() {
   quandoIniciarSessao((ator) => recarregarCarga(ator));
+  registrarBonus(CHAVE_EFEITO_VALSA);
 
   Hooks.on("createChatMessage", async (msg) => {
     if (!msg.isAuthor) return;
@@ -270,24 +238,16 @@ export function registrarPistoleiro() {
     botao.addEventListener("click", () => usarBrio(msg, ator, botao));
   });
 
+  // Mira Paciente (9.4): com "Imóvel em foco" ligado, Esperança = Medo − 1 em qualquer teste de dualidade vira
+  // Sucesso Crítico (o livro, p. 15, não restringe a ataques). Registrado antes dos bônus de ataque (main.js), que
+  // leem o sucesso já decidido.
   Hooks.on("daggerheart.postRollDuality", (config) => {
     try {
       if (!config.evaluated) return;
       const ator = config.source?.actor ? fromUuidSync(config.source.actor) : null;
       if (!ator) return;
-      // Mira Paciente (9.4): com "Imóvel em foco" ligado, Esperança = Medo − 1 em qualquer teste de dualidade
-      // vira Sucesso Crítico (o livro, p. 15, não restringe a ataques).
       if (!config.evaluated.isCritical && ator.getFlag(MODULE_ID, "miraPaciente") && itemDaChave(ator, CHAVES.mira)
         && esperancaUmAbaixoDoMedo(config.evaluated.dHope?.total, config.evaluated.dFear?.total)) tornarCritico(config);
-      // Valsa de Balas: depois da Mira, para o sucesso já estar decidido. Ataque = rolagem do tipo attack (9.4).
-      const efeito = ator.effects?.get(stableId(CHAVE_EFEITO_VALSA));
-      if (!efeito) return;
-      const destino = destinoDaValsa({ ehAtaque: config.roll?.type === "attack", sucesso: config.roll?.success, ataqueFeito: ataqueJaFeito(efeito) });
-      if (destino === "apagar") apagarValsa(efeito);
-      else if (destino === "aguardarDano") {
-        valsaComAtaque.add(efeito.uuid);
-        efeito.setFlag(MODULE_ID, "ataqueFeito", true).catch((erro) => console.error(`${MODULE_ID} |`, erro));
-      }
     } catch (erro) {
       console.error(`${MODULE_ID} |`, erro);
     }
@@ -298,15 +258,5 @@ export function registrarPistoleiro() {
     if (usuario?.id !== game.user.id) return;
     const ator = token.actor;
     if (ator?.getFlag(MODULE_ID, "miraPaciente")) ator.setFlag(MODULE_ID, "miraPaciente", false);
-  });
-
-  // Valsa de Balas (9.5): o dano do ataque que consumiu o bônus foi rolado -> o efeito sai. Se o jogador desmarcou
-  // o bônus no diálogo de dano desse ataque, sai igual (o ataque já o consumiu); sem ataque antes, só se usado.
-  Hooks.on("daggerheart.postRoll", (config) => {
-    const bonus = config?.bonusEffects?.[stableId(CHAVE_EFEITO_VALSA)];
-    if (!bonus) return;
-    const ator = bonus.origEffect?.parent ?? (config.source?.actor ? fromUuidSync(config.source.actor) : null);
-    const efeito = ator?.effects?.get(bonus.id);
-    if (efeito && (bonus.selected || ataqueJaFeito(efeito))) apagarValsa(efeito);
   });
 }

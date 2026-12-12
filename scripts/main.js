@@ -6,6 +6,8 @@ import { registrarCondicoes } from "./condicoes.js";
 import { registrarSessao } from "./sessao.js";
 import { registrarImpulso } from "./impulso.js";
 import { registrarDescansoNoReady, registrarPistoleiro } from "./pistoleiro.js";
+import { registrarArqueologo } from "./arqueologo.js";
+import { registrarBonusDeAtaque } from "./bonus-de-ataque.js";
 import { registrarFicha } from "./ficha.js";
 
 Hooks.once("init", () => {
@@ -17,6 +19,9 @@ Hooks.once("init", () => {
   registrarSessao();
   registrarImpulso();
   registrarPistoleiro();
+  registrarArqueologo();
+  // Por último: os bônus de ataque leem o sucesso já decidido pela Mira Paciente (hooks rodam na ordem de registro).
+  registrarBonusDeAtaque();
 });
 
 Hooks.once("ready", async () => {

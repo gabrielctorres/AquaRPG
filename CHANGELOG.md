@@ -3,6 +3,66 @@
 Versões no formato SemVer. Texto das regras: Codex Aqua v5 (Livro I), com as decisões registradas em
 `docs/referencias/aqua-pdf.md` (seção 0.4).
 
+## [0.3.0] - 2026-12-11
+
+Plano: `docs/plano-0.3.0.md`. Roteiro de conferência: `docs/verificacao/0.3.0.md`. Formas do sistema:
+`docs/referencias/sistema-formatos.md` seções 11 e 12.
+
+### Classe Arqueólogo (p. 10–11)
+- Classe **Arqueólogo** (Códice + Sabedoria, Evasão 10, PV 6) com Afinidade Desenterrada (ação de 3 Esperanças; o efeito
+  é narrativo), Avaliação Arcana (texto), Artigos de Pesquisa, os dois itens de classe, perguntas de origem e vínculos.
+  Sugestões de criação marcadas como sugestão do módulo (atributos, Cajado Grande e Armadura de Couro do Mago oficial).
+- **Caçador de Relíquias** (conjura com **Acuidade**, decisão 0.4): Especialista em Antiguidades e Ferramentas Expeditas
+  (texto); Sábio do Relicário (ação de 1 Esperança; maximizar o dado fica no texto); Mestre de Armadilhas (teste de
+  Reação de Agilidade, a mesa compara com a Dificuldade da armadilha); Busca Afortunada (ação que dá **2 Esperanças**,
+  decisão 0.4); Fugitivo de Templos (ação de 1 PF; evitar o dano e mover ficam no texto).
+- **Escriba Silvestre** (conjura com Conhecimento): Inscrição Rúnica, Línguas Antigas (1 PF, 1×/sessão), Escrita Viva,
+  Proteção Rúnica (1 PF; a Vantagem no teste do outro fica no texto), Runas Superiores (Estrela soma
+  **(Proficiência)d8**, decisão 0.4) e Reinscrição Rúnica.
+- Arte da classe e das subclasses do módulo; ícones das habilidades da biblioteca do Foundry.
+
+### Aba Aqua
+- **Artigos de Pesquisa**: um artigo por patamar do personagem (1 a 4). Escrever o tema de um artigo novo é livre;
+  trocar um tema já escrito vale uma vez por sessão e volta a valer na recarga de Sessão do mestre. A Vantagem nos
+  testes relacionados fica com a mesa.
+- **Runas**: liga e desliga as runas ativas. Limite 1; 2 com Escrita Viva; 3 com Runas Superiores, que também mostra Lua
+  e Estrela. Runas diferentes. A troca é livre no bloco (o livro diz durante um descanso; a mesa controla).
+
+### Runas
+- **Fera**: Vantagem marcada sozinha no diálogo dos testes de Agilidade, Acuidade ou Força do Escriba (o jogador ainda
+  pode desmarcar) e o texto aparece no tooltip de Vantagem. Manejo de Animais e runa em outra criatura (Escrita Viva)
+  ficam com a mesa; a descrição da Inscrição Rúnica diz isso.
+- **Elemental**: ação de 1 PF que arma +1d8 no dano do próximo ataque que acertar, com arma ou de magia (ação de ataque
+  com teste de Conjuração); o bônus sai depois desse dano. Já armada, a ação é recusada sem cobrar PF. O dado entra com o
+  tipo de dano do ataque; o "mágico" fica no texto (o sistema não dá tipo próprio a dado de bônus).
+- **Natureza**: duas ações de cura de 1d4 (PV e PF), 1 PF cada.
+- **Celestial**: ação de 1 PF; o refazer é o clique do sistema nos dados de Esperança e Medo da mensagem. O sistema não
+  recalcula o sucesso da mensagem: a mesa confere.
+- **Estrela**: ação de 1 PF que arma +(Proficiência)d8 no próximo teste de Conjuração (o número é o da Proficiência na
+  hora de armar).
+- **Lua**: texto.
+- Ação de runa com a runa desligada é recusada com aviso.
+- **Reinscrição Rúnica**: ação 1×/cena; depois dela, a runa ligada no bloco é a trocada e a próxima ação **dessa** runa
+  abre com o custo de PF desmarcado. Sem troca, as ações de runa cobram normalmente; a Reinscrição não usada se perde no
+  descanso (curto ou longo).
+
+### Por dentro
+- O bônus de um ataque só (Valsa de Balas e Runa Elemental) passou para `scripts/bonus-de-ataque.js`; a Valsa funciona
+  como antes.
+- `content.js` monta várias classes (lista `CLASSES`); pastas dos compêndios com uma subpasta por classe.
+
+- `npm run check` recusa nome de arquivo fora de ASCII nas pastas da release (o zip do tar.exe do Windows corrompe
+  acentos). Arte renomeada: `Cartografo.png` e `CacadorReliquiasCartas.jpg`.
+
+### Para o mestre
+- Depois de atualizar: rodar `buildPacks()` de novo (77 documentos).
+
+### Revisão e teste
+- Revisão do Farol: 87%, correções feitas (Elemental em ataque de magia, Reinscrição por runa, Elemental armada recusada,
+  check recusa nome de arquivo fora de ASCII), reconferência 96%.
+- Artes com acento renomeadas para ASCII (`Cartografo.png`, `CacadorReliquiasCartas.jpg`): o zip corrompia o nome.
+- Teste no Foundry 14.369: ver `docs/verificacao/0.3.0.md`.
+
 ## [0.2.0] - 2026-12-11
 
 Plano: `docs/plano-0.2.0.md` (decisões D1 a D4). Roteiro de conferência: `docs/verificacao/0.2.0.md`.

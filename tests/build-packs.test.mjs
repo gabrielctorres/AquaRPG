@@ -12,7 +12,8 @@ test("buildPacks (mestre) recria os 6 compêndios, registra o Flagelo antes das 
   try {
     assert.equal(await buildPacks(), true, JSON.stringify(stub.notificacoes));
     const contagem = Object.fromEntries(NOMES.map((n) => [n, stub.game.packs.get(`aqua-rpg.${n}`).itens.size]));
-    assert.deepEqual(contagem, { "aqua-classes": 6, "aqua-subclasses": 8, "aqua-dominios": 21, "aqua-ancestralidades": 15, "aqua-comunidades": 4, "aqua-tabelas": 3 });
+    // Classes: classe, Esperança, 2 recursos e 2 itens, em cada uma. Subclasses: Pistoleiro 2 + 6 habilidades, Arqueólogo 2 + 12.
+    assert.deepEqual(contagem, { "aqua-classes": 12, "aqua-subclasses": 22, "aqua-dominios": 21, "aqua-ancestralidades": 15, "aqua-comunidades": 4, "aqua-tabelas": 3 });
     // O pack de tabelas é criado como RollTable, com a pasta do tipo RollTable.
     assert.ok(stub.eventos.includes("RollTable.create:aqua-rpg.aqua-tabelas:3"));
     const pastaTabelas = [...stub.game.packs.get("aqua-rpg.aqua-tabelas").pastas.values()];

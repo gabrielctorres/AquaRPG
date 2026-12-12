@@ -1003,3 +1003,201 @@ está marcada.
 - **Ficha:** `DHBaseActorSheet.DEFAULT_OPTIONS.form.submitOnChange = true` [B:20813-20822] e as fichas de ator não
   sobrescrevem `_processFormData`/`_processSubmitData`: um campo `name="flags.aqua-rpg.…"` na aba é gravado no ator
   pelo formulário do core.
+
+## 11. Reconhecimento da 0.3.0
+
+Conferido em 2026-12-11 pelo Sonar, contra `docs/plano-0.3.0.md`. Só leitura no sistema 2.12.4, no core 14.369 e na
+tag 2.12.4 do repositório (clone raso no scratchpad). Mesmas siglas do topo: [B:n], [S:arquivo], [F:arquivo:n].
+**Resumo do que não tem forma oficial:** R2 (nenhuma chave de efeito dá Vantagem: `advantageSources` é só texto) e
+R5 (nada de "próxima ação sem custo" automático; o oficial é o jogador desmarcar o custo no diálogo). Em R1 o refazer é
+oficial mas manual e sem gatilho de "teste falho"; em R3 o +1d8 entra com o tipo de dano do ataque, não como mágico.
+Para cada um há uma alternativa sem patch abaixo.
+
+### 11.1 (R1) Refazer os Dados de Dualidade: **há forma oficial, manual (clique no dado da mensagem)**
+- Na mensagem de dualidade, os dados de Esperança e Medo têm a classe `reroll-button` (`data-die-index="0"`/`"1"`,
+  `data-type="hope"`/`"fear"`) [`templates/ui/chat/parts/roll-part.hbs:49, 56`]. O clique chama `rerollEvent`
+  [B:32014-32051]: confirmação (`DAGGERHEART.UI.Chat.reroll.confirmTitle/confirmText`; Shift pula) e depois
+  `message.system.roll.dice[idx].reroll('/r1=' + total, {liveRoll: {roll: message.system.roll, actor: message.system.actionActor, isReaction: message.system.roll.options.actionType === 'reaction'}})`,
+  marca `results[último].rerolled = true` e grava `message.update({rolls: [message.system.roll.toJSON()]})`.
+  O ícone "refeito" aparece por `roll.dHope.isRerolled` [roll-part.hbs:50, B:45100-45102].
+- `DualityDie.reroll` [B:45109-45132] reavalia a rolagem inteira (`liveRoll.roll._evaluate()`) e, fora de reação, corrige
+  Esperança/Estresse/Medo pela diferença com `updateResourcesForDualityReroll(old, new, actor)` [B:44471-44495].
+- Menu de contexto da mensagem: "Reroll Action" (`DAGGERHEART.UI.ChatLog.rerollActionRoll`), só mestre ou autor
+  [B:31884-31895]: `message.rolls[0].reroll({liveRoll: true})` → `message.update({rolls: [reroll]})`. Refaz **a rolagem
+  toda** (`DualityRoll.reroll` [B:44772-44789]), não só os dois dados.
+- **Não recalcula sucesso:** `rerollEvent` só grava `rolls`; `options.roll.success` e `targets[].hit` ficam os da rolagem
+  original (calculados só em `D20Roll.buildEvaluate` [B:10090-10102]). O rótulo "Dificuldade" do chat lê
+  `roll.options.roll.success` [roll-part.hbs:15].
+- Molde oficial de feature "refazer pagando": **Luckbender**
+  [S:ancestries/feature_Luckbender_U6iFjZgLYawlOlQZ.json] ("spend 3 Hope to reroll the Duality Dice"): uma ação
+  `{"type": "effect", "actionType": "action", "cost": [{"key": "hope", "value": 3, "scalable": false, "step": null, "itemId": null, "consumeOnSuccess": false}], "uses": {"value": null, "max": "1", "recovery": "session", "consumeOnSuccess": false}, "effects": [], "target": {"type": "friendly", "amount": null}, "range": "close"}`.
+  Nenhum efeito: o pagamento é a ação; o refazer é o clique no dado. Igual em Reassurance
+  [S:domains/domainCard_Reassurance_iYNVTB7uAD1FTCZu.json] e Not This Time
+  [S:classes/feature_Not_This_Time_h3VE0jhcM5xHKBs4.json].
+- **Forma para a runa Celestial (recomendada):** ação `type: "effect"` com `cost: [{"key": "stress", "value": 1, …}]`,
+  igual ao Luckbender; a descrição diz para clicar nos dados de Esperança e Medo da mensagem do teste falho. Não há
+  gatilho oficial de "teste falho de Conhecimento/Instinto/Presença": a mesa confere (`trait` da rolagem fica em
+  `message.system.roll.options.roll.trait`, ver 11.2).
+- Se o Construtor quiser um botão próprio (opcional, sem patch): repetir o caminho de `rerollEvent` para os índices 0 e 1
+  (mesmo `liveRoll`) e um só `message.update({rolls: [...]})`; só funciona para quem pode atualizar a mensagem (autor ou
+  mestre). O módulo teria de refazer `success` à mão se quiser o rótulo certo.
+
+### 11.2 (R2) Vantagem por efeito: **não há chave oficial**
+- `system.advantageSources` / `system.disadvantageSources` são listas de **texto** (`ArrayField(StringField)`
+  [B:35358-35365]). Os únicos usos: tooltip do botão "Vantagem" do diálogo de rolagem
+  (`rollSelection.hbs:137-139`, `data-tooltip="#advantage#<uuid do ator>"`) lido por `#activateAdvantageDisadvantage`
+  [B:43449-43462], e atributo rastreável [B:50253]. Não liga a Vantagem.
+  SRD: 43 efeitos com essa chave, todos texto. Ex. **Natural Climber**
+  [S:ancestries/feature_Natural_Climber_soQvPL0MrTLLcc31.json]:
+  `{"type": "base", "transfer": true, "system": {"changes": [{"key": "system.advantageSources", "type": "add", "value": "Agility Rolls that involve balancing and climbing", "priority": null, "phase": "initial"}], "conditionals": []}}`.
+- Vantagem automática oficial existe **só na ação com rolagem**: `roll.advState` (`advantage` | `neutral` |
+  `disadvantage`) [B:38589-38594], que vira `config.roll.advantage` (valores em `advantageState` [B:2950-…]: −1/0/1)
+  [B:38726-38730]. SRD: **Skeleton Key** [S:items/loot/loot_Skeleton_Key_edkNgwy4xghZreBa.json]
+  `"roll": {"type": "trait", "trait": "finesse", "difficulty": null, "advState": "advantage", …}`.
+- Como a Vantagem é decidida: `MoveContext.applyKeybindings` junta `roll.advantage`, Alt/Ctrl e `this.advantage`
+  [B:10293-10312]; o diálogo mostra `config.roll.advantage` [B:7153] e o jogador alterna (`updateIsAdvantage`
+  [B:7202-7215]); `D20Roll.hasAdvantage` lê `options.roll.advantage` [B:10018-10026] e `applyAdvantage` põe 2d20kh
+  [B:10066-10073]. Os hooks `daggerheart.preRoll<Duality>` / `daggerheart.preRoll` rodam **antes** de criar a rolagem e
+  de abrir o diálogo [B:9578-9592]; para dualidade os sufixos são `['Duality', '']` [B:44609-44611].
+- Atributo da rolagem: `config.roll.trait`. Rolagem pela ficha: `rollTrait` grava `roll: {type: 'trait', trait}`,
+  `actionType: 'action'` [B:25751-25766]. Ação: `trait: this.roll?.rollTrait` [B:38726], que resolve `spellcast` para o
+  atributo de conjuração e, no ataque/teste sem atributo, usa o da arma [B:38670-38689]. Reação:
+  `config.actionType === 'reaction'` [B:10170, 44733].
+- **Alternativa sem patch (recomendada) para a runa Fera:** `Hooks.on("daggerheart.preRollDuality", (config) => …)`;
+  se o ator (`config.actor` ou `fromUuidSync(config.source.actor)`) tem Fera ativa e
+  `["agility", "finesse", "strength"].includes(config.roll?.trait)`, somar um passo:
+  `config.roll.advantage = Math.min(1, (config.roll.advantage ?? 0) + 1)` (Desvantagem + Vantagem = normal). O diálogo
+  abre já marcado e o jogador ainda pode desmarcar. Junto, um efeito de texto `system.advantageSources`
+  "Runa Fera: Agilidade, Acuidade, Força" para o tooltip. Atenção: ataque com arma de Agilidade/Acuidade/Força também
+  cai aqui (o `trait` é o da arma); se a regra não quer ataque, filtrar `config.roll.type !== "attack"`.
+- **Proteção Rúnica:** a Vantagem é do teste de Reação **de outra criatura**; o mesmo hook serviria só se o alvo for
+  personagem com marca do módulo. Menor forma: texto + efeito `advantageSources` (como o SRD faz). Não há chave.
+
+### 11.3 (R3) Bônus de um teste só: **há forma oficial (efeito com dado de bônus + condicional)**
+- Chaves (`bonusField` = `{bonus: Number, dice: String[]}` [B:35266-35272]; no personagem `bonuses.roll`,
+  `bonuses.damage`, `bonuses.healing` [B:35584-35587]):
+  - teste: `system.bonuses.roll.dice` (dado) ou `system.bonuses.roll.bonus` (número). Lidos pela rolagem de dualidade
+    em `getRollBonuses` → `getBonus('system.bonuses.roll')` [B:10076-10087];
+  - dano: `system.bonuses.damage.dice` (seção 9.5); cura: `system.bonuses.healing.*`.
+- A rolagem pega os efeitos com essas chaves que passam nas condicionais e monta `options.bonusEffects[id] = {id, name,
+  description, changes, origEffect, selected: !disabled}` [B:9937-9967]; `getBonus` soma só os `selected` e aceita
+  valor de dado: `getChangeValue` devolve o texto quando não é número [B:41850-41870] e `formatModifier` faz
+  `parse` da fórmula [B:9787-9806]. O diálogo deixa desmarcar.
+- Condicional de conjuração: `{"type": "actionType", "actionTypes": ["spellcast"], "traits": []}`.
+  `ActionTypeConditional.test` [B:34190-34210] compara `rollData.action.roll.type` com `spellcast` (tipo de rolagem
+  [B:794-798]). SRD: **Arcana-Touched** [S:domains/domainCard_Arcana_Touched_5PvMQKCjrgSxzstn.json]
+  `{"changes": [{"key": "system.bonuses.roll.bonus", "type": "add", "value": "1", "priority": null, "phase": "initial"}], "conditionals": [{"type": "actionType", "actionTypes": ["spellcast"], "traits": []}]}`
+  e **Arcane Prism** [S:items/loot/loot_Arcane_Prism_Mn1eo2Mdtu1kzyxB.json]. O sistema usa o mesmo par na
+  propriedade de armadura Channeling [B:47483-47500]. Para ataque: `actionTypes: ["attack"]` [B:48538].
+  `ActionTypeConditional` também filtra por atributo (`traits`, comparando `rollData.action.roll.trait`) [B:34178-34182, 34191-34196].
+- **Runa Elemental (+1d8 mágico no ataque que acertou):** molde exato **Red Ooze Oil**
+  [S:items/consumables/consumable_Red_Ooze_Oil_3vr1v9tKLW2huI3H.json] ("the next successful attack … deals an extra
+  1d8 magic damage"): efeito `transfer: false`,
+  `{"changes": [{"key": "system.bonuses.damage.dice", "type": "add", "value": "1d8", "priority": null, "phase": "initial"}, …], "conditionals": [{"type": "weaponRestriction", "weaponType": "anyWeapon"}]}`
+  aplicado por ação `type: "effect"`. Com custo para armar: **Wings of Light**
+  [S:subclasses/feature_Wings_of_Light_KkQH0tYhagIqe2MT.json] (ação `effect` "Spend Hope", `cost: [{"key": "hope", "value": 1, …}]`,
+  `effects: [{"_id": "<id do efeito>", "onSave": false}]`, efeito `system.bonuses.damage.dice` `1d8`). Trocar o custo
+  por `{"key": "stress", "value": 1}`.
+  **"Mágico" não tem forma:** o dado entra na fórmula do dano principal e herda o tipo do ataque; `DamageTypeConditional`
+  só filtra [B:34214-34256]. O Red Ooze Oil oficial aceita o mesmo. Remover depois do uso: o mesmo caminho da Valsa
+  (seções 9.5 e 10, `daggerheart.postRoll` do dano).
+- **Runa Estrela (+(Proficiência)d8 no teste de Conjuração):** efeito
+  `{"type": "base", "transfer": false, "system": {"changes": [{"key": "system.bonuses.roll.dice", "type": "add", "value": "<N>d8", "priority": null, "phase": "initial"}], "conditionals": [{"type": "actionType", "actionTypes": ["spellcast"], "traits": []}]}}`
+  armado por ação `effect` de 1 PF. Remover no `daggerheart.postRollDuality` se `config.bonusEffects?.[id]?.selected`
+  (mesmo padrão da Valsa).
+- **`@prof` em dado de bônus:** o sistema troca o `Roll.replaceFormulaData` e substitui `@prof` (e `@cast`, `@scale`,
+  `@result`, `@flat`, `@tier`) **literalmente** antes do core, com padrão 1 se faltar o dado [B:50033-50045,
+  `multiplierTypes` B:675-682]; sem isso o core leria `@profd8` como um nome só (padrão `@[-.\w]+`
+  [F:client/dice/roll.mjs:724]). `rollData.prof = system.proficiency ?? 1` [B:25808]. `getChangeValue` resolve com os
+  dados do ator achado por `resolveNearestDocument` [B:41850-41870, 4291-4305]. Uso oficial: `@profd4` [B:35576],
+  `@prof` no efeito de Shell [S:ancestries/feature_Shell_A6a87OWA3tx16g9V.json]. Então `"@profd8"` funciona; porém, se o
+  ator não for achado, vira `1d8` em silêncio. **Recomendado:** o módulo grava o número ao armar
+  (`${actor.system.proficiency}d8`), já que cria o efeito na hora.
+
+### 11.4 (R4) Cura de 1d4 à escolha (PV ou PF): **há forma oficial: duas ações**
+- Não existe campo de escolha na ação `healing`: cada parte é `damage.resources.<tipo>` com `applyTo` (`hitPoints`,
+  `stress`, `hope`, `armor`, `fear` [B:182-…]). O SRD faz uma ação por escolha:
+  **Second Wind** [S:domains/domainCard_Second_Wind_ffPbSEvLuFrFsMxl.json] ("clear 3 Stress or a Hit Point": ações
+  "Clear Three Stress" e "Clear Hit Point"), **Mending Touch** [S:domains/domainCard_Mending_Touch_TGjR4vJVNbQRV8zr.json]
+  e **Healing Hands** [S:domains/domainCard_Healing_Hands_WTlhnQMajc1r8i50.json].
+- Molde (Mending Touch, "Heal One Stress"):
+  `{"type": "healing", "actionType": "action", "cost": [{"scalable": false, "key": "hope", "value": 2, "step": null, "consumeOnSuccess": false, "itemId": null}], "damage": {"main": null, "resources": {"stress": {"value": {"custom": {"enabled": true, "formula": "1"}, "multiplier": "prof", "flatMultiplier": 1, "dice": "d6", "bonus": null}, "applyTo": "stress", "base": false, "resultBased": false, "valueAlt": null, "fullRestore": false, "itemId": null}}}, "target": {"type": "any", "amount": null}, "roll": {"type": null, …}}`.
+  Para a runa Natureza: duas ações `healing` com `custom.formula: "1d4"`, `applyTo` `hitPoints` e `stress`, custo
+  `{"key": "stress", "value": 1}`, alvo à escolha do plano (`self` como no descanso [B:380-430]).
+- Se "+1d4" for **somado a outra cura**: `system.bonuses.healing.dice` existe, mas o dano/cura só soma os bônus na parte
+  `hitPoints` (`if (isDamage && formulaData.applyTo === hitPoints)` [B:13020-13026]): não serve para PF. Ficar nas duas
+  ações.
+
+### 11.5 (R5) Ação que usa o efeito de outra sem o custo: **não há automático; o oficial é desmarcar o custo**
+- Cada custo da ação vem com `enabled` (padrão `true`) [B:37592] e só os `enabled` são cobrados
+  (`getRealCosts` filtra [B:37716-37727]; `CostField.execute` [B:37513-37561]). O diálogo de custo tem um checkbox por
+  custo, `name="costs.{{index}}.enabled"` [`templates/dialogs/dice-roll/costSelection.hbs:19`], gravado em
+  `config.costs` [B:7184-7186]. É o caminho oficial para "desta vez sem PF": o jogador desmarca.
+- Ordem de `Action.use` [B:11037-11062]: `prepareConfig` (monta `config.costs`) → `Hooks.call("daggerheart.preUseAction", action, config)`
+  → diálogo (`requireConfigurationDialog`: sem rolagem e com custo, e sem Shift [B:11104-11106]) → workflow (o passo
+  `cost` tem os hooks `daggerheart.preCostAction` / `postCostAction` [B:11024-11030]) → `updateResources` →
+  `daggerheart.postUseAction`. Nenhum campo de "próxima ação grátis".
+- **Menor alternativa sem patch (recomendada):** a Reinscrição grava `flags["aqua-rpg"].reinscricao = {runa}` (ação
+  `effect` com `uses: {max: "1", recovery: "scene"}`; `scene` é recarga válida [B:702-706]). Em
+  `Hooks.on("daggerheart.preUseAction", (action, config) => …)`: se a ação é a da runa marcada, pôr
+  `c.enabled = false` no custo `stress` de `config.costs`; o diálogo já abre desmarcado. Em
+  `daggerheart.postUseAction`, apagar a flag. Sem ações gêmeas. Se a ação tiver rolagem (Estrela), o diálogo é o de
+  rolagem, que também mostra os custos; o hook vale igual.
+- Alternativa B (sem hook): só texto "desmarque o PF no diálogo".
+
+### 11.6 (R6) Patamar do personagem: **há forma oficial**
+- `actor.system.tier` é um getter (não fica salvo) [B:35766-35773]: nível 1 → 1; senão procura na setting
+  `daggerheart.LevelTiers` a faixa `levels.start..end`. Padrão `defaultLevelTiers` [B:15117-…]: patamar 2 = níveis 2–4
+  [B:15120-15125], 3 = 5–7 [B:15182-15187], 4 = 8–10 [B:15263-15268]. O mestre pode mudar as faixas.
+- Nível: `system.levelData.level.current` (`DhLevelData` [B:34843-34855]). Nos dados de rolagem do personagem:
+  `tier` e `level` [B:36238-36245] (`@tier` em fórmula).
+- Artigos de Pesquisa = `actor.system.tier` (1 a 4).
+
+### 11.7 (R7) Teste de Reação com Dificuldade dada pelo mestre: **há forma oficial**
+- Molde SRD: **Attack of Opportunity** [S:classes/feature_Attack_Of_Opportunity_3hNVqD1c0VIw2Nj5.json]
+  ("make a reaction roll … against their Difficulty"): ação
+  `{"type": "attack", "actionType": "action", "damage": {"main": null, "resources": {}}, "cost": [], "target": {"type": "any", "amount": null}, "effects": [], "roll": {"type": "reaction", "trait": null, "difficulty": null, "bonus": null, "advState": "neutral", "diceRolling": {"multiplier": "prof", "flatMultiplier": 1, "dice": "d6", "compare": null, "treshold": null}, "useDefault": false}, "save": {"trait": null, "difficulty": null, "damageMod": "none"}, "name": "Reaction Roll"}`.
+  Para Mestre de Armadilhas: `"trait": "agility"` (com `reaction` o atributo passa por `resolveTrait` [B:38679-38680]).
+- `roll.type: "reaction"` [B:804-807] **não** liga sozinho o modo reação: o que corta Esperança/Medo e muda o crítico é
+  `config.actionType === 'reaction'` (`addDualityResourceUpdates` [B:44728-44735]; crítico só no 20 em reação
+  [B:10012-10016]), e `config.actionType` vem do campo `actionType` da ação [B:10170]. O AoO oficial usa
+  `"actionType": "action"`; o diálogo tem o botão "Reaction Roll" que alterna (`toggleReaction` [B:7240-7246],
+  `header.hbs:5-7`). Para sair já como reação, usar `"actionType": "reaction"` (valor usado no SRD em 33 ações, ex.
+  Death Grip [S:domains/domainCard_Death_Grip_x0FVGE1YbfXalJiw.json]).
+- Dificuldade: com `difficulty: null` e sem alvo, a rolagem não calcula sucesso [B:10093-10101]; o total sai no chat e a
+  mesa compara com a Dificuldade dita pelo mestre. Com alvo, usa `target.difficulty ?? target.evasion` [B:10095].
+- Alternativa oficial do lado do mestre: o enricher `[[/dr trait=agility difficulty=15]]` [B:45685, 11756-11780] (SRD usa
+  `[[/dr trait=strength difficulty=13]]`); ele também lê `reaction` [B:11687, 11713, 11766], sem exemplo no SRD.
+
+## 12. Conferido pelo Forja na 0.3.0, 2026-12-11
+
+Só leitura no sistema 2.12.4 (`build/daggerheart.js`) e no core 14.369. Complementa a seção 11 com o que o código do
+módulo usa (`scripts/arqueologo.js`, `scripts/bonus-de-ataque.js`, `scripts/ficha.js`).
+- **`Action.use`** [B:11038-11062]: `daggerheart.preUseAction(action, config)` é `Hooks.call` e devolver `false` corta o
+  uso antes do diálogo e de qualquer custo [B:11044]; `postUseAction` só roda depois de `updateResources()` [B:11056-11058],
+  e não roda se o diálogo for cancelado [B:11049]. O módulo recusa ali a ação de runa com a runa desligada.
+- **Ação:** `action.id` é getter de `_id` [B:10911]; `action.actor` = ator mais próximo [B:10927]; `action.item` = item
+  dono [B:10935]. A ação de runa é achada por `action.id === stableId("<chave do item>:acao:<slug>")`.
+- **Custos no `config`:** `CostField.prepareConfig` põe `config.costs` com `enabled` (padrão `true`) antes do
+  `preUseAction` [B:37565-37573, 37592]; `getRealCosts` só cobra os `enabled` [B:37718], também no passo `cost`
+  [B:37536]. A Reinscrição põe `enabled = false` no custo `stress`; o diálogo abre com o checkbox já desmarcado.
+- **Vantagem antes do diálogo:** `MoveContext.initialize` chama `applyKeybindings` [B:10284] antes de `buildConfigure`,
+  que chama `daggerheart.preRoll<Duality>` [B:9579-9581]; um valor posto em `config.roll.advantage` no hook chega ao
+  diálogo (`D20Roll.ADV_MODE`: `NORMAL 0`, `ADVANTAGE 1`, `DISADVANTAGE -1` [B:9985-9989]). `config.actor` é o ator da
+  rolagem (`MoveContext.build` [B:10344]); sem ele, `config.source.actor` (uuid).
+- **Bônus de teste na dualidade:** o construtor da rolagem grava `options.bonusEffects` com `bonusEffectBuilder`
+  [B:9532-9534] e a `config` é a própria `options` (`createRollInstance` [B:9570-9571]); as chaves lidas na dualidade
+  são `system.bonuses.roll` [B:10087]. No `daggerheart.postRollDuality`, `config.bonusEffects[id].selected` diz se o
+  bônus da Estrela entrou no teste.
+- **Proficiência e patamar:** `DhCharacter.proficiency` é `NumberField` [B:35472, 35502]; `rollData.prof` usa o mesmo
+  [B:25808]. `actor.system.tier` [B:35766-35773] lança erro se o nível não cair em nenhuma faixa do setting
+  `LevelTiers` (`.find(...).tier`); o módulo trata como patamar 1.
+- **Core 14.369:** o helper `{{localize "CHAVE" n=valor}}` formata com o hash (`localize` →
+  `_loc(value, options.hash)` [F:client/applications/handlebars.mjs:265-268]); ação de ApplicationV2 recebe
+  `(event, target)` [F:client/applications/api/application.mjs:799]; `DialogV2.input` [F:…/applications/api/dialog.mjs:390].
+- **Ataque de magia (revisão do Farol):** `ActionTypeConditional.test` compara `rollData.action.roll.type` com a lista
+  [B:34199-34209]; as ações de ataque mágico das cartas usam `roll.type: "spellcast"`. A Runa Elemental usa
+  `actionTypes: ["attack", "spellcast"]` e, no `postRollDuality`, conta como ataque a rolagem `spellcast` de ação com
+  `config.action.type === "attack"` (`config.action` é a ação, `prepareBaseConfig` [B:11072-11081]).
+- **Descanso:** a Reinscrição não usada é limpa na mensagem de descanso (`system.moves[].movePath` começando por
+  `shortRest.` ou `longRest.` e `system.actor`, seção 9.3), no cliente do autor.

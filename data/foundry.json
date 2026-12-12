@@ -8,6 +8,9 @@
     "classe:pistoleiro": 14,
     "subclasse:duelista": 14,
     "subclasse:atirador-de-elite": 15,
+    "classe:arqueologo": 10,
+    "subclasse:cacador-de-reliquias": 10,
+    "subclasse:escriba-silvestre": 11,
     "ancestralidade:mer": 17,
     "ancestralidade:nous": 18,
     "ancestralidade:brinquedos": 19,
@@ -33,6 +36,21 @@
     "subclasse:atirador-de-elite:fundacao:mira-paciente": "icons/skills/targeting/crosshair-scope-sniper-green.webp",
     "subclasse:atirador-de-elite:especializacao:carga-ampliada": "icons/weapons/ammunition/ammunition-belt.webp",
     "subclasse:atirador-de-elite:maestria:tiro-perfeito": "icons/skills/ranged/rifle-scoped-firing-yellow-green.webp",
+    "classe:arqueologo:esperanca": "icons/magic/nature/elemental-plant-humanoid.webp",
+    "classe:arqueologo:recurso:avaliacao-arcana": "icons/tools/scribal/magnifying-glass.webp",
+    "classe:arqueologo:recurso:artigos-de-pesquisa": "icons/sundries/books/book-embossed-bound-brown.webp",
+    "subclasse:cacador-de-reliquias:fundacao:especialista-em-antiguidades": "icons/commodities/treasure/figurine-idol.webp",
+    "subclasse:cacador-de-reliquias:fundacao:ferramentas-expeditas": "icons/tools/hand/chisel-steel-brown.webp",
+    "subclasse:cacador-de-reliquias:especializacao:sabio-do-relicario": "icons/commodities/treasure/figurine-goddess.webp",
+    "subclasse:cacador-de-reliquias:especializacao:mestre-de-armadilhas": "icons/environment/traps/pressure-plate.webp",
+    "subclasse:cacador-de-reliquias:maestria:busca-afortunada": "icons/containers/chest/chest-reinforced-steel-green.webp",
+    "subclasse:cacador-de-reliquias:maestria:fugitivo-de-templos": "icons/skills/movement/feet-winged-sandals-tan.webp",
+    "subclasse:escriba-silvestre:fundacao:inscricao-runica": "icons/magic/symbols/runes-carved-stone-green.webp",
+    "subclasse:escriba-silvestre:especializacao:linguas-antigas": "icons/sundries/scrolls/scroll-bound-sealed-brown.webp",
+    "subclasse:escriba-silvestre:especializacao:escrita-viva": "icons/magic/symbols/rune-sigil-green-purple.webp",
+    "subclasse:escriba-silvestre:especializacao:protecao-runica": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
+    "subclasse:escriba-silvestre:maestria:runas-superiores": "icons/magic/symbols/runes-star-pentagon-blue.webp",
+    "subclasse:escriba-silvestre:maestria:reinscricao-runica": "icons/magic/symbols/runes-carved-stone-purple.webp",
     "ancestralidade:mer:habitante-do-oceano": "icons/magic/water/bubbles-air-water-blue.webp",
     "ancestralidade:mer:linguagem-das-ondas": "icons/creatures/fish/fish-bluefin-yellow-blue.webp",
     "ancestralidade:nous:glamour": "icons/magic/perception/silhouette-stealth-shadow.webp",
@@ -93,6 +111,34 @@
         },
         "armaPrimaria": "Compendium.daggerheart.weapons.Item.cw7HG1Z7hp7OOLD0",
         "armaSecundaria": "Compendium.daggerheart.weapons.Item.zxKt6qXe7uZB6ljm",
+        "armadura": "Compendium.daggerheart.armors.Item.nibfdNtp2PtxvbVz"
+      },
+      "inventario": {
+        "take": [
+          "Compendium.daggerheart.classes.Item.hMST9iizQP1yz0MG",
+          "Compendium.daggerheart.classes.Item.uoG5iq09mxJPXfmk",
+          "Compendium.daggerheart.classes.Item.zqeXrJTd1geX73Pw"
+        ],
+        "choiceA": [
+          "Compendium.daggerheart.consumables.Item.tPfKtKRRjv8qdSqy",
+          "Compendium.daggerheart.consumables.Item.b6vGSPFWOlzZZDLO"
+        ]
+      }
+    },
+    "classe:arqueologo": {
+      "sugestoes": {
+        "nota": "Sugestões de criação (atributos, armas e armadura): sugestão do módulo, não do livro.",
+        "molde": "Mago oficial (Códice, Conhecimento): mesmos atributos, Cajado Grande e Armadura de Couro",
+        "atributos": {
+          "agility": -1,
+          "strength": 0,
+          "finesse": 0,
+          "instinct": 1,
+          "presence": 1,
+          "knowledge": 2
+        },
+        "armaPrimaria": "Compendium.daggerheart.weapons.Item.Yk8pTEmyLLi4095S",
+        "armaSecundaria": null,
         "armadura": "Compendium.daggerheart.armors.Item.nibfdNtp2PtxvbVz"
       },
       "inventario": {
@@ -730,6 +776,287 @@
               "value": -1
             }
           ]
+        }
+      ]
+    },
+    "classe:arqueologo:esperanca": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 3
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "melee"
+        }
+      ]
+    },
+    "subclasse:cacador-de-reliquias:especializacao:sabio-do-relicario": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "subclasse:cacador-de-reliquias:especializacao:mestre-de-armadilhas": {
+      "nota": "Molde Attack of Opportunity (sistema-formatos 11.7) com actionType reaction: sai como teste de Reação. Sem Dificuldade: a mesa compara com a da armadilha.",
+      "acoes": [
+        {
+          "slug": "teste-de-reacao",
+          "nome": "Teste de Reação",
+          "tipo": "attack",
+          "momento": "reaction",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": null
+          },
+          "rolagem": {
+            "tipo": "reaction",
+            "atributo": "agility"
+          },
+          "dano": {},
+          "descricao": "Teste de Reação de Agilidade. Compare o resultado com a Dificuldade da armadilha dita pelo mestre."
+        }
+      ]
+    },
+    "subclasse:cacador-de-reliquias:maestria:busca-afortunada": {
+      "nota": "Molde Fluxo da Batalha (Receber Esperança). 2 Esperanças: decisão 0.4.",
+      "acoes": [
+        {
+          "slug": "ganhar-esperanca",
+          "nome": "Ganhar Esperança",
+          "tipo": "healing",
+          "momento": "action",
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "dano": {
+            "recursos": {
+              "hope": "2"
+            }
+          }
+        }
+      ]
+    },
+    "subclasse:cacador-de-reliquias:maestria:fugitivo-de-templos": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        }
+      ]
+    },
+    "subclasse:escriba-silvestre:fundacao:inscricao-runica": {
+      "nota": "Ações de runa: o módulo (scripts/arqueologo.js) recusa a ação se a runa não estiver ativa, arma o +1d8 da Elemental e tira o PF da próxima ação da runa trocada depois da Reinscrição. Efeito Fera: só texto de Vantagem (advantageSources); ligado pelo módulo quando a runa Fera está ativa.",
+      "acoes": [
+        {
+          "slug": "runa-elemental",
+          "nome": "Runa Elemental",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "descricao": "Só com a runa Elemental ativa no bloco Runas da aba Aqua. Ao acertar um ataque (com arma ou de magia), use esta ação: o dano desse ataque recebe +1d8. O dado entra com o tipo de dano do ataque; o dano mágico fica com a mesa. Já armada, a ação é recusada (não acumula)."
+        },
+        {
+          "slug": "runa-natureza-pv",
+          "nome": "Runa Natureza: PV",
+          "tipo": "healing",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "dano": {
+            "recursos": {
+              "hitPoints": "1d4"
+            }
+          },
+          "descricao": "Só com a runa Natureza ativa no bloco Runas da aba Aqua. Ao recuperar PV, use esta ação para recuperar +1d4 PV."
+        },
+        {
+          "slug": "runa-natureza-pf",
+          "nome": "Runa Natureza: PF",
+          "tipo": "healing",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "dano": {
+            "recursos": {
+              "stress": "1d4"
+            }
+          },
+          "descricao": "Só com a runa Natureza ativa no bloco Runas da aba Aqua. Ao recuperar PF, use esta ação para recuperar +1d4 PF."
+        },
+        {
+          "slug": "runa-celestial",
+          "nome": "Runa Celestial",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "descricao": "Só com a runa Celestial ativa no bloco Runas da aba Aqua. Ao falhar em teste de Conhecimento, Instinto ou Presença, use esta ação e depois clique nos dados de Esperança e de Medo da mensagem do teste para refazê-los; vale o resultado novo. A mensagem não recalcula o sucesso: a mesa confere."
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "fera",
+          "nome": "Runa Fera",
+          "transfer": true,
+          "desativado": true,
+          "mudancas": [
+            {
+              "key": "system.advantageSources",
+              "type": "add",
+              "value": "Runa Fera: testes de Agilidade, Acuidade ou Força, ou Manejo de Animais"
+            }
+          ]
+        }
+      ]
+    },
+    "subclasse:escriba-silvestre:especializacao:linguas-antigas": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "usos": {
+            "max": "1",
+            "recovery": "session"
+          },
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        }
+      ]
+    },
+    "subclasse:escriba-silvestre:especializacao:protecao-runica": {
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "descricao": "Quando uma criatura com runas fizer um teste de Reação, use esta ação. A Vantagem é marcada à mão no diálogo do teste dela."
+        }
+      ]
+    },
+    "subclasse:escriba-silvestre:maestria:runas-superiores": {
+      "acoes": [
+        {
+          "slug": "runa-estrela",
+          "nome": "Runa Estrela",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "descricao": "Só com a runa Estrela ativa no bloco Runas da aba Aqua. Use antes do teste de Conjuração: o próximo teste de Conjuração recebe +(Proficiência)d8."
+        }
+      ]
+    },
+    "subclasse:escriba-silvestre:maestria:reinscricao-runica": {
+      "acoes": [
+        {
+          "slug": "reinscrever",
+          "nome": "Reinscrever Runa",
+          "tipo": "effect",
+          "momento": "action",
+          "usos": {
+            "max": "1",
+            "recovery": "scene"
+          },
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "descricao": "Uma vez por cena, em foco: use esta ação e depois troque a runa no bloco Runas da aba Aqua (desligue uma e ligue a nova). A próxima ação da runa nova sai sem o Ponto de Fadiga. Sem troca, as ações de runa cobram normalmente; a Reinscrição não usada se perde no descanso."
         }
       ]
     }

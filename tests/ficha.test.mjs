@@ -4,16 +4,22 @@ import assert from "node:assert/strict";
 import { idDaChave } from "../scripts/ids.js";
 import { TEMPLATE_ABA, blocosDaAba, criarFichaAqua } from "../scripts/ficha.js";
 import { CHAVES } from "../scripts/pistoleiro.js";
+import { CHAVES as CHAVES_ARQ } from "../scripts/arqueologo.js";
 import { CHAVE_SENTINELA, dadosSentinela, reacaoAoApagar } from "../scripts/sessao.js";
 import { instalarFoundryStub } from "./helpers/foundry-stub.mjs";
 
-test("blocos da aba: Impulso sempre; os do Pistoleiro só com os itens (pela chave)", () => {
-  assert.deepEqual(blocosDaAba([]), { impulso: true, carga: false, mira: false, valsa: false });
-  assert.deepEqual(blocosDaAba([null, "outra:chave"]), { impulso: true, carga: false, mira: false, valsa: false });
+const NENHUM = { impulso: true, carga: false, mira: false, valsa: false, artigos: false, runas: false };
+
+test("blocos da aba: Impulso sempre; os das classes só com os itens (pela chave)", () => {
+  assert.deepEqual(blocosDaAba([]), NENHUM);
+  assert.deepEqual(blocosDaAba([null, "outra:chave"]), NENHUM);
   assert.equal(blocosDaAba([CHAVES.carga]).carga, true);
   assert.equal(blocosDaAba([CHAVES.cargaAmpliada]).carga, true);
-  assert.deepEqual(blocosDaAba([CHAVES.carga, CHAVES.mira, CHAVES.cargaAmpliada]), { impulso: true, carga: true, mira: true, valsa: false });
-  assert.deepEqual(blocosDaAba([CHAVES.carga, CHAVES.valsa]), { impulso: true, carga: true, mira: false, valsa: true });
+  assert.deepEqual(blocosDaAba([CHAVES.carga, CHAVES.mira, CHAVES.cargaAmpliada]), { ...NENHUM, carga: true, mira: true });
+  assert.deepEqual(blocosDaAba([CHAVES.carga, CHAVES.valsa]), { ...NENHUM, carga: true, valsa: true });
+  assert.deepEqual(blocosDaAba([CHAVES_ARQ.artigos]), { ...NENHUM, artigos: true });
+  assert.deepEqual(blocosDaAba([CHAVES_ARQ.artigos, CHAVES_ARQ.inscricao]), { ...NENHUM, artigos: true, runas: true });
+  assert.equal(blocosDaAba([CHAVES_ARQ.escritaViva]).runas, false, "sem a Inscrição Rúnica não há bloco de runas");
   assert.equal(blocosDaAba([CHAVES.brio]).carga, false, "Brio e Glória fica no chat, sem bloco");
 });
 
@@ -29,7 +35,7 @@ test("a ficha herda a do sistema: mantém PARTS e TABS e acrescenta a aba Aqua p
     assert.equal(Ficha.TABS.primary.tabs.at(-1).label, "AQUA.Ficha.Aba");
     assert.equal(Ficha.TABS.primary.initial, Base.TABS.primary.initial);
     assert.equal(Base.PARTS.aqua, undefined, "não altera a ficha do sistema");
-    assert.deepEqual(Object.keys(Ficha.DEFAULT_OPTIONS.actions).sort(), ["aquaGerarOpcoes", "aquaImpulsoResolvido", "aquaRegraDeImpulso", "aquaValsa"]);
+    assert.deepEqual(Object.keys(Ficha.DEFAULT_OPTIONS.actions).sort(), ["aquaArtigo", "aquaGerarOpcoes", "aquaImpulsoResolvido", "aquaRegraDeImpulso", "aquaRuna", "aquaValsa"]);
   } finally {
     stub.remover();
   }

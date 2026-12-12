@@ -115,6 +115,12 @@ if (fs.existsSync(path.join(RAIZ, "module.json")) && /\.pdf\b/i.test(fs.readFile
 }
 for (const d of PASTAS_DO_ZIP) for (const f of listar(d, (f) => /\.pdf$/i.test(f))) erros.push(`PDF em pasta do zip: ${rel(f)}`);
 
+// 6. Nomes de arquivo só em ASCII no que vai para o zip: o tar.exe do Windows grava acentos fora de UTF-8 e o nome
+// chega corrompido no servidor.
+for (const d of PASTAS_DO_ZIP) {
+  for (const f of listar(d)) if (/[^\x20-\x7e]/.test(rel(f))) erros.push(`nome de arquivo fora de ASCII em pasta do zip: ${rel(f)}`);
+}
+
 for (const a of avisos) console.warn(`aviso: ${a}`);
 if (erros.length) {
   for (const e of erros) console.error(`ERRO: ${e}`);

@@ -6,22 +6,25 @@ import { MODULE_ID, stableId } from "./ids.js";
 
 export const CHAVE_SENTINELA = "sessao";
 
-/** Dados do efeito-sentinela (puro). _id = stableId da chave gravada na flag. */
-export function dadosSentinela(nome, id = stableId) {
+/**
+ * Dados de um efeito-sentinela (puro). _id = stableId da chave gravada na flag. O padrão é a sentinela de sessão; outra
+ * chave e duração servem a outras recargas do sistema (Mapas Arcanos: "longRest", sistema-formatos 13.5).
+ */
+export function dadosSentinela(nome, id = stableId, { chave = CHAVE_SENTINELA, duracao = "session" } = {}) {
   return {
-    _id: id(CHAVE_SENTINELA),
+    _id: id(chave),
     name: nome,
     type: "base",
     img: "icons/svg/clockwork.svg",
     transfer: false,
     disabled: false,
     showIcon: 0, // CONST.ACTIVE_EFFECT_SHOW_ICON.NEVER: não aparece no token
-    system: { changes: [], duration: { type: "session", description: "" } },
-    flags: { [MODULE_ID]: { chave: CHAVE_SENTINELA } },
+    system: { changes: [], duration: { type: duracao, description: "" } },
+    flags: { [MODULE_ID]: { chave } },
   };
 }
 
-export const ehSentinela = (efeito) => efeito?.getFlag?.(MODULE_ID, "chave") === CHAVE_SENTINELA;
+export const ehSentinela = (efeito, chave = CHAVE_SENTINELA) => efeito?.getFlag?.(MODULE_ID, "chave") === chave;
 
 /**
  * Sentinela apagada (puro). Só um mestre apagando conta como início de sessão (a recarga de Sessão é do mestre), e
@@ -38,7 +41,7 @@ const souOMestreAtivo = () => game.user.isGM && game.users.activeGM?.id === game
 const precisaDeSentinela = (ator) => ator?.type === "character" && ator.prototypeToken?.actorLink;
 
 async function garantirSentinela(ator) {
-  if (!precisaDeSentinela(ator) || ator.effects.some(ehSentinela)) return;
+  if (!precisaDeSentinela(ator) || ator.effects.some((e) => ehSentinela(e))) return;
   const dados = dadosSentinela(game.i18n.localize("AQUA.Sessao.Sentinela"));
   await ator.createEmbeddedDocuments("ActiveEffect", [dados], { keepId: true });
 }

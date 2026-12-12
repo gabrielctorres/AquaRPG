@@ -3,7 +3,7 @@
 // docs/referencias/foundry-core.md.
 import { MODULE_ID } from "./ids.js";
 import { ErroAqua } from "./erros.js";
-import { ARQUIVOS_DE_DADOS, PACKS, construirPacotes, dominioHomebrew, tipoDoPack } from "./content.js";
+import { ARQUIVOS_DE_DADOS, PACKS, construirPacotes, dominiosDoModulo, tipoDoPack } from "./content.js";
 
 const SISTEMA = "daggerheart";
 const SETTING_HOMEBREW = "Homebrew";
@@ -45,8 +45,7 @@ export async function registrarDominios(dominios) {
 export async function registrarDominiosNoReady() {
   if (!game.user.isGM) return;
   try {
-    const { flagelo, foundry: cfg } = await carregarDados();
-    const ids = await registrarDominios([dominioHomebrew(flagelo, cfg)]);
+    const ids = await registrarDominios(dominiosDoModulo(await carregarDados()));
     if (ids.length) ui.notifications.info(game.i18n.format("AQUA.Dominio.Registrado", { ids: ids.join(", ") }));
   } catch (erro) {
     console.error(`${MODULE_ID} |`, erro);

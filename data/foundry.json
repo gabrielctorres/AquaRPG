@@ -11,6 +11,9 @@
     "classe:arqueologo": 10,
     "subclasse:cacador-de-reliquias": 10,
     "subclasse:escriba-silvestre": 11,
+    "classe:cartografo": 12,
+    "subclasse:corredor-de-linhas-ley": 12,
+    "subclasse:construtor-de-mundos": 13,
     "ancestralidade:mer": 17,
     "ancestralidade:nous": 18,
     "ancestralidade:brinquedos": 19,
@@ -23,7 +26,18 @@
     "carta:flagelo:troca-tatica": 31,
     "carta:flagelo:estratagema-do-grao-mestre": 31,
     "carta:flagelo:ancora-tatica": 31,
-    "carta:flagelo:*": 30
+    "carta:flagelo:*": 30,
+    "carta:inovacao:teoria-aplicada": 33,
+    "carta:inovacao:aprimoramento-magitecnologico": 33,
+    "carta:inovacao:conjunto-modular-de-ferramentas": 33,
+    "carta:inovacao:posicionamento-calculado": 33,
+    "carta:inovacao:poder-arcano": 35,
+    "carta:inovacao:gerador-de-forca-gravitacional": 35,
+    "carta:inovacao:fabricacao-arcana": 35,
+    "carta:inovacao:libertacao-mental": 35,
+    "carta:inovacao:grande-projeto": 35,
+    "carta:inovacao:singularidade-magitecnologica": 35,
+    "carta:inovacao:*": 34
   },
   "icones": {
     "nota": "Ícone de cada habilidade (feature), da biblioteca do Foundry (icons/...), escolhido pelo tema como no SRD. As ações e efeitos da habilidade usam o mesmo ícone. Arte do módulo só nos itens-pai e nas cartas.",
@@ -51,6 +65,20 @@
     "subclasse:escriba-silvestre:especializacao:protecao-runica": "icons/magic/defensive/shield-barrier-deflect-teal.webp",
     "subclasse:escriba-silvestre:maestria:runas-superiores": "icons/magic/symbols/runes-star-pentagon-blue.webp",
     "subclasse:escriba-silvestre:maestria:reinscricao-runica": "icons/magic/symbols/runes-carved-stone-purple.webp",
+    "classe:cartografo:esperanca": "icons/magic/movement/portal-vortex-orange.webp",
+    "classe:cartografo:recurso:mapas-arcanos": "icons/tools/navigation/map-marked-blue.webp",
+    "subclasse:corredor-de-linhas-ley:fundacao:vetor-de-emboscada": "icons/magic/movement/trail-streak-impact-blue.webp",
+    "subclasse:corredor-de-linhas-ley:fundacao:deslize-ley": "icons/magic/movement/trail-streak-zigzag-teal.webp",
+    "subclasse:corredor-de-linhas-ley:especializacao:transito-vinculado": "icons/magic/movement/pinwheel-turning-blue.webp",
+    "subclasse:corredor-de-linhas-ley:especializacao:rastro-de-tinta": "icons/tools/scribal/ink-quill-pink.webp",
+    "subclasse:corredor-de-linhas-ley:maestria:cascata-de-tinta": "icons/tools/scribal/ink-quill-red.webp",
+    "subclasse:corredor-de-linhas-ley:maestria:salvaguarda-ley": "icons/magic/defensive/shield-barrier-glowing-blue.webp",
+    "subclasse:construtor-de-mundos:fundacao:cartografia-viva": "icons/tools/navigation/map-simple-tree.webp",
+    "subclasse:construtor-de-mundos:fundacao:redesenho-topografico": "icons/environment/wilderness/terrain-rocky-ground.webp",
+    "subclasse:construtor-de-mundos:especializacao:terreno-hostil": "icons/environment/wilderness/terrain-rocks-brown.webp",
+    "subclasse:construtor-de-mundos:especializacao:coordenadas-ancoradas": "icons/tools/navigation/compass-brass-blue-red.webp",
+    "subclasse:construtor-de-mundos:maestria:redesenho-zonal": "icons/environment/wilderness/terrain-forest-gray.webp",
+    "subclasse:construtor-de-mundos:maestria:redesenho-maior": "icons/magic/earth/barrier-stone-pillar-purple.webp",
     "ancestralidade:mer:habitante-do-oceano": "icons/magic/water/bubbles-air-water-blue.webp",
     "ancestralidade:mer:linguagem-das-ondas": "icons/creatures/fish/fish-bluefin-yellow-blue.webp",
     "ancestralidade:nous:glamour": "icons/magic/perception/silhouette-stealth-shadow.webp",
@@ -71,6 +99,13 @@
       "color": "#2b2b2b",
       "invertText": false,
       "corPasta": "#2b2b2b"
+    },
+    "inovacao": {
+      "id": "aqua-inovacao",
+      "src": "modules/aqua-rpg/assets/dominios/invencaoicon.png",
+      "color": "#4a6a2c",
+      "invertText": false,
+      "corPasta": "#4a6a2c"
     }
   },
   "pastas": {
@@ -139,6 +174,34 @@
         },
         "armaPrimaria": "Compendium.daggerheart.weapons.Item.Yk8pTEmyLLi4095S",
         "armaSecundaria": null,
+        "armadura": "Compendium.daggerheart.armors.Item.nibfdNtp2PtxvbVz"
+      },
+      "inventario": {
+        "take": [
+          "Compendium.daggerheart.classes.Item.hMST9iizQP1yz0MG",
+          "Compendium.daggerheart.classes.Item.uoG5iq09mxJPXfmk",
+          "Compendium.daggerheart.classes.Item.zqeXrJTd1geX73Pw"
+        ],
+        "choiceA": [
+          "Compendium.daggerheart.consumables.Item.tPfKtKRRjv8qdSqy",
+          "Compendium.daggerheart.consumables.Item.b6vGSPFWOlzZZDLO"
+        ]
+      }
+    },
+    "classe:cartografo": {
+      "sugestoes": {
+        "nota": "Sugestões de criação (atributos, armas e armadura): sugestão do módulo, não do livro.",
+        "molde": "Druida oficial (conjuração Instinto, como as duas subclasses do Cartógrafo): mesmos atributos, Cajado Curto (Shortstaff), Escudo Redondo e a mesma armadura. As classes oficiais de Valor (Guardião, Serafim, Lutador) não conjuram com Instinto",
+        "atributos": {
+          "agility": 1,
+          "strength": 0,
+          "finesse": 1,
+          "instinct": 2,
+          "presence": -1,
+          "knowledge": 0
+        },
+        "armaPrimaria": "Compendium.daggerheart.weapons.Item.vHDHG3STcxTEfYAM",
+        "armaSecundaria": "Compendium.daggerheart.weapons.Item.mxwWKDujgsRcZWPT",
         "armadura": "Compendium.daggerheart.armors.Item.nibfdNtp2PtxvbVz"
       },
       "inventario": {
@@ -1057,6 +1120,951 @@
             "quantidade": null
           },
           "descricao": "Uma vez por cena, em foco: use esta ação e depois troque a runa no bloco Runas da aba Aqua (desligue uma e ligue a nova). A próxima ação da runa nova sai sem o Ponto de Fadiga. Sem troca, as ações de runa cobram normalmente; a Reinscrição não usada se perde no descanso."
+        }
+      ]
+    },
+    "classe:cartografo:esperanca": {
+      "acoes": [
+        {
+          "slug": "gastar-esperanca",
+          "nome": "Gastar Esperança",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 3
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          }
+        }
+      ]
+    },
+    "subclasse:corredor-de-linhas-ley:especializacao:rastro-de-tinta": {
+      "nota": "R1 (sistema-formatos 13.1): molde Night Terror. O alvo rola a Reação (13); com falha recebe o status do módulo até o fim da cena.",
+      "acoes": [
+        {
+          "slug": "marcar-por-tinta",
+          "nome": "Marcar por Tinta",
+          "tipo": "attack",
+          "momento": "action",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "resistencia": {
+            "atributo": null,
+            "dificuldade": 13,
+            "dano": "none"
+          },
+          "efeitos": [
+            "marcado-por-tinta"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "marcado-por-tinta",
+          "nome": "Marcado por Tinta",
+          "transfer": false,
+          "status": [
+            "aqua-marcado-por-tinta"
+          ],
+          "duracao": "scene"
+        }
+      ]
+    },
+    "subclasse:corredor-de-linhas-ley:maestria:cascata-de-tinta": {
+      "nota": "Mesma ação do Rastro de Tinta, com vários alvos (o save roda por alvo).",
+      "acoes": [
+        {
+          "slug": "marcar-por-tinta",
+          "nome": "Marcar por Tinta",
+          "tipo": "attack",
+          "momento": "action",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": null
+          },
+          "resistencia": {
+            "atributo": null,
+            "dificuldade": 13,
+            "dano": "none"
+          },
+          "efeitos": [
+            "marcado-por-tinta"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "marcado-por-tinta",
+          "nome": "Marcado por Tinta",
+          "transfer": false,
+          "status": [
+            "aqua-marcado-por-tinta"
+          ],
+          "duracao": "scene"
+        }
+      ]
+    },
+    "subclasse:construtor-de-mundos:fundacao:redesenho-topografico": {
+      "nota": "A ação não rola nada no sistema: o módulo (scripts/cartografo.js) rola 1d6 + Conjuração (1d12 com Redesenho Maior) no daggerheart.postUseAction e mostra no chat (R2).",
+      "acoes": [
+        {
+          "slug": "criar-zonas",
+          "nome": "Criar Zonas",
+          "tipo": "effect",
+          "momento": "action",
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        }
+      ]
+    },
+    "carta:inovacao:aprimoramento-magitecnologico": {
+      "nota": "R3 (sistema-formatos 13.3): uma ação e um efeito por atributo e duração (molde Sage-Touched; chave system.traits.<x>.value).",
+      "acoes": [
+        {
+          "slug": "agilidade-turno",
+          "nome": "Agilidade +2 (próximo turno)",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "agilidade-turno"
+          ]
+        },
+        {
+          "slug": "agilidade-cena",
+          "nome": "Agilidade +2 (cena)",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "agilidade-cena"
+          ]
+        },
+        {
+          "slug": "acuidade-turno",
+          "nome": "Acuidade +2 (próximo turno)",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "acuidade-turno"
+          ]
+        },
+        {
+          "slug": "acuidade-cena",
+          "nome": "Acuidade +2 (cena)",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "acuidade-cena"
+          ]
+        },
+        {
+          "slug": "conhecimento-turno",
+          "nome": "Conhecimento +2 (próximo turno)",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "conhecimento-turno"
+          ]
+        },
+        {
+          "slug": "conhecimento-cena",
+          "nome": "Conhecimento +2 (cena)",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "conhecimento-cena"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "agilidade-turno",
+          "nome": "Aprimoramento Magitecnológico: Agilidade +2 (até o fim do próximo turno do alvo)",
+          "transfer": false,
+          "duracao": "temporary",
+          "mudancas": [
+            {
+              "key": "system.traits.agility.value",
+              "type": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "slug": "agilidade-cena",
+          "nome": "Aprimoramento Magitecnológico: Agilidade +2 (até o fim da cena)",
+          "transfer": false,
+          "duracao": "scene",
+          "mudancas": [
+            {
+              "key": "system.traits.agility.value",
+              "type": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "slug": "acuidade-turno",
+          "nome": "Aprimoramento Magitecnológico: Acuidade +2 (até o fim do próximo turno do alvo)",
+          "transfer": false,
+          "duracao": "temporary",
+          "mudancas": [
+            {
+              "key": "system.traits.finesse.value",
+              "type": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "slug": "acuidade-cena",
+          "nome": "Aprimoramento Magitecnológico: Acuidade +2 (até o fim da cena)",
+          "transfer": false,
+          "duracao": "scene",
+          "mudancas": [
+            {
+              "key": "system.traits.finesse.value",
+              "type": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "slug": "conhecimento-turno",
+          "nome": "Aprimoramento Magitecnológico: Conhecimento +2 (até o fim do próximo turno do alvo)",
+          "transfer": false,
+          "duracao": "temporary",
+          "mudancas": [
+            {
+              "key": "system.traits.knowledge.value",
+              "type": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "slug": "conhecimento-cena",
+          "nome": "Aprimoramento Magitecnológico: Conhecimento +2 (até o fim da cena)",
+          "transfer": false,
+          "duracao": "scene",
+          "mudancas": [
+            {
+              "key": "system.traits.knowledge.value",
+              "type": "add",
+              "value": 2
+            }
+          ]
+        }
+      ]
+    },
+    "carta:inovacao:conjunto-modular-de-ferramentas": {
+      "recurso": {
+        "max": "@cast",
+        "recovery": "shortRest",
+        "icon": "fa-solid fa-toolbox"
+      },
+      "notaRecurso": "Cargas = atributo de Conjuração (@cast, como Restoration e Spellcharge no SRD); recuperadas no descanso (shortRest vale nos dois).",
+      "acoes": [
+        {
+          "slug": "modulo-de-escudo",
+          "nome": "Módulo de Escudo",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            },
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "efeitos": [
+            "escudo"
+          ]
+        },
+        {
+          "slug": "modulo-de-contencao",
+          "nome": "Módulo de Contenção",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            },
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "contencao"
+          ]
+        },
+        {
+          "slug": "modulo-de-varredura",
+          "nome": "Módulo de Varredura",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "resource",
+              "valor": 1
+            },
+            {
+              "chave": "hope",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "far"
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "escudo",
+          "nome": "Módulo de Escudo (até a próxima vez em foco)",
+          "transfer": false,
+          "duracao": "act",
+          "mudancas": [
+            {
+              "key": "system.evasion",
+              "type": "add",
+              "value": 2
+            }
+          ]
+        },
+        {
+          "slug": "contencao",
+          "nome": "Módulo de Contenção",
+          "transfer": false,
+          "status": [
+            "restrained"
+          ],
+          "duracao": "temporary"
+        }
+      ]
+    },
+    "carta:inovacao:posicionamento-calculado": {
+      "acoes": [
+        {
+          "slug": "mover-o-alvo",
+          "nome": "Mover o Alvo",
+          "tipo": "effect",
+          "momento": "reaction",
+          "usos": {
+            "max": "1",
+            "recovery": "scene"
+          },
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "escondido"
+          ]
+        },
+        {
+          "slug": "usar-de-novo",
+          "nome": "Usar de Novo (2 PF)",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "escondido"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "escondido",
+          "nome": "Posicionamento Calculado",
+          "transfer": false,
+          "status": [
+            "hidden"
+          ],
+          "duracao": "temporary"
+        }
+      ]
+    },
+    "carta:inovacao:varredura-de-analise-de-campo": {
+      "nota": "Teste de Conjuração (13) como Mysterious Mist (Book of Tyfar); a Esperança dos esquemas é outra ação.",
+      "acoes": [
+        {
+          "slug": "analisar",
+          "nome": "Analisar",
+          "tipo": "attack",
+          "momento": "action",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "far",
+          "rolagem": {
+            "tipo": "spellcast",
+            "atributo": null,
+            "dificuldade": 13
+          }
+        },
+        {
+          "slug": "esquemas",
+          "nome": "Esquemas",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 1
+            }
+          ]
+        }
+      ]
+    },
+    "carta:inovacao:vestimenta-adaptativa": {
+      "nota": "R6 (sistema-formatos 13.6): teste de reação com a Conjuração (molde Counterspell); com o atacante como alvo, a Dificuldade é a dele. Redução pela mudança damageReduction (molde Rune Ward).",
+      "acoes": [
+        {
+          "slug": "teste-de-reacao",
+          "nome": "Teste de Reação",
+          "tipo": "attack",
+          "momento": "reaction",
+          "rolagem": {
+            "tipo": "reaction",
+            "atributo": "spellcast"
+          }
+        },
+        {
+          "slug": "reduzir-dano",
+          "nome": "Reduzir 1d10 de Dano",
+          "tipo": "effect",
+          "momento": "reaction",
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "efeitos": [
+            "reducao"
+          ]
+        },
+        {
+          "slug": "ficar-camuflado",
+          "nome": "Ficar Camuflado",
+          "tipo": "effect",
+          "momento": "reaction",
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "efeitos": [
+            "camuflado"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "reducao",
+          "nome": "Vestimenta Adaptativa: −1d10 de dano",
+          "transfer": false,
+          "duracao": "temporary",
+          "mudancas": [
+            {
+              "type": "damageReduction",
+              "value": {
+                "label": "Vestimenta Adaptativa",
+                "value": "1d10",
+                "costs": []
+              }
+            }
+          ]
+        },
+        {
+          "slug": "camuflado",
+          "nome": "Vestimenta Adaptativa: Camuflado",
+          "transfer": false,
+          "status": [
+            "aqua-camuflado"
+          ],
+          "duracao": "temporary"
+        }
+      ]
+    },
+    "carta:inovacao:matriz-magitecnologica": {
+      "acoes": [
+        {
+          "slug": "sintonizar",
+          "nome": "Sintonizar",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 2
+            },
+            {
+              "chave": "stress",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        }
+      ]
+    },
+    "carta:inovacao:malha-cognitiva": {
+      "nota": "Custo escalável como Steal Fear (Night Terror): o jogador escolhe quantos PF; o +N em Conhecimento fica à mão (efeito não escala com o custo).",
+      "acoes": [
+        {
+          "slug": "marcar-fadiga",
+          "nome": "Marcar Fadiga",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 1,
+              "escalavel": true
+            }
+          ],
+          "usos": {
+            "max": "1",
+            "recovery": "scene"
+          },
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        },
+        {
+          "slug": "esquema",
+          "nome": "Esquema",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 2
+            }
+          ]
+        }
+      ]
+    },
+    "carta:inovacao:emissor-reativo": {
+      "nota": "R6 (sistema-formatos 13.6): Adaptativo = resistência física e mágica (Ring of Resistance); Espelhado = dano flat 1d10 sem tipo (o livro não dá tipo; Steal Fear tem type []).",
+      "acoes": [
+        {
+          "slug": "emissor-adaptativo",
+          "nome": "Emissor Adaptativo",
+          "tipo": "effect",
+          "momento": "reaction",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "alcance": "close",
+          "efeitos": [
+            "resistencia"
+          ]
+        },
+        {
+          "slug": "emissor-luminoso",
+          "nome": "Emissor Luminoso",
+          "tipo": "effect",
+          "momento": "reaction",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          }
+        },
+        {
+          "slug": "emissor-espelhado",
+          "nome": "Emissor Espelhado",
+          "tipo": "damage",
+          "momento": "reaction",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "dano": {
+            "principal": {
+              "dados": "d10",
+              "multiplicador": "flat",
+              "quantidade": 1,
+              "tipo": []
+            }
+          }
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "resistencia",
+          "nome": "Emissor Adaptativo: resistência",
+          "transfer": false,
+          "duracao": "temporary",
+          "mudancas": [
+            {
+              "key": "system.resistance.magical.resistance",
+              "type": "override",
+              "value": 1
+            },
+            {
+              "key": "system.resistance.physical.resistance",
+              "type": "override",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    "carta:inovacao:construto-autonomo": {
+      "acoes": [
+        {
+          "slug": "colocar-construto",
+          "nome": "Colocar Construto",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ],
+          "alcance": "close"
+        },
+        {
+          "slug": "obstruir",
+          "nome": "Obstruir",
+          "tipo": "damage",
+          "momento": "action",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": null
+          },
+          "dano": {
+            "principal": {
+              "dados": "d4",
+              "tipo": []
+            }
+          }
+        },
+        {
+          "slug": "assediar",
+          "nome": "Assediar",
+          "tipo": "damage",
+          "momento": "action",
+          "alvo": {
+            "tipo": "any",
+            "quantidade": null
+          },
+          "alcance": "close",
+          "dano": {
+            "principal": {
+              "dados": "d10",
+              "multiplicador": "flat",
+              "quantidade": 1,
+              "tipo": []
+            }
+          }
+        }
+      ]
+    },
+    "carta:inovacao:toque-da-inovacao": {
+      "domainTouched": 4,
+      "nota": "R4 (sistema-formatos 13.4): domainTouched 4 (Bone-Touched). Sem efeito passivo: a carta não dá bônus fixo; as duas partes são ações, que o sistema bloqueia com menos de 4 cartas da Inovação na mão. Uma vez por dia = descanso longo (Q14).",
+      "acoes": [
+        {
+          "slug": "recuperar-fadiga",
+          "nome": "Recuperar Fadiga",
+          "tipo": "healing",
+          "momento": "action",
+          "usos": {
+            "max": "1",
+            "recovery": "longRest"
+          },
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          },
+          "dano": {
+            "recursos": {
+              "stress": "@prof"
+            }
+          }
+        },
+        {
+          "slug": "atenuar-defeito",
+          "nome": "Atenuar Defeito",
+          "tipo": "effect",
+          "momento": "reaction",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 1
+            }
+          ],
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        }
+      ]
+    },
+    "carta:inovacao:poder-arcano": {
+      "nota": "Reação de Agilidade (13) do alvo pelo campo save (molde Night Terror); damageMod none zera o dano em quem passa (CONFIG.DH.ACTIONS.damageOnSave). 3d10 mágico direto.",
+      "acoes": [
+        {
+          "slug": "exigir-reacao",
+          "nome": "Exigir Reação",
+          "tipo": "attack",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "hope",
+              "valor": 3
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "resistencia": {
+            "atributo": "agility",
+            "dificuldade": 13,
+            "dano": "none"
+          },
+          "dano": {
+            "principal": {
+              "dados": "d10",
+              "multiplicador": "flat",
+              "quantidade": 3,
+              "tipo": [
+                "magical"
+              ],
+              "direto": true
+            }
+          }
+        },
+        {
+          "slug": "divisao-vetorial",
+          "nome": "Esquema: Divisão Vetorial",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ]
+        },
+        {
+          "slug": "contencao",
+          "nome": "Esquema: Contenção",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ],
+          "alvo": {
+            "tipo": "any",
+            "quantidade": 1
+          },
+          "efeitos": [
+            "contencao"
+          ]
+        },
+        {
+          "slug": "sobrecarga",
+          "nome": "Esquema: Sobrecarga",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "contencao",
+          "nome": "Poder Arcano: Contenção",
+          "transfer": false,
+          "status": [
+            "restrained"
+          ],
+          "duracao": "temporary"
+        }
+      ]
+    },
+    "carta:inovacao:gerador-de-forca-gravitacional": {
+      "acoes": [
+        {
+          "slug": "criar-zona",
+          "nome": "Criar Zona",
+          "tipo": "effect",
+          "momento": "action",
+          "custo": [
+            {
+              "chave": "stress",
+              "valor": 2
+            }
+          ],
+          "usos": {
+            "max": "1",
+            "recovery": "scene"
+          },
+          "alvo": {
+            "tipo": "self",
+            "quantidade": null
+          }
+        },
+        {
+          "slug": "evasao-dos-aliados",
+          "nome": "Aliados: +3 na Evasão",
+          "tipo": "effect",
+          "momento": "action",
+          "alvo": {
+            "tipo": "friendly",
+            "quantidade": null
+          },
+          "alcance": "close",
+          "efeitos": [
+            "evasao"
+          ]
+        }
+      ],
+      "efeitos": [
+        {
+          "slug": "evasao",
+          "nome": "Gerador de Força Gravitacional: +3 na Evasão",
+          "transfer": false,
+          "duracao": "temporary",
+          "mudancas": [
+            {
+              "key": "system.evasion",
+              "type": "add",
+              "value": 3
+            }
+          ]
+        }
+      ]
+    },
+    "carta:inovacao:singularidade-magitecnologica": {
+      "acoes": [
+        {
+          "slug": "teste-de-conjuracao",
+          "nome": "Teste de Conjuração",
+          "tipo": "attack",
+          "momento": "action",
+          "rolagem": {
+            "tipo": "spellcast",
+            "atributo": null,
+            "dificuldade": 18
+          }
         }
       ]
     }

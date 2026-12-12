@@ -303,7 +303,7 @@ interceptar rolagem, custo ou dano do sistema).
 | Teoria Aplicada | 1 | Talento | Manuscrito | 2 | C | **alto** | 1 Esperança: refaz um dado; esquemas (Algoritmo de Segurança = E) |
 | Aprimoramento Magitecnológico | 1 | Feitiço | — | 1 | B | baixo | 1 PF: +2 em Agi./Acu./Conh. até o fim do próximo turno do alvo; +1 PF: até o fim da cena |
 | Conjunto Modular de Ferramentas | 1 | Talento | Engenhoca | 0 | B + C | médio | Cargas = Conjuração; módulos Escudo, Contenção, Varredura |
-| Posicionamento Calculado | 2 | Talento | — | 1 | B + E | baixo | 1×/cena; Oculto; 2 PF para repetir |
+| Posicionamento Calculado | 2 | Talento | — | 1 | B + E | baixo | 1×/cena; Escondido; 2 PF para repetir |
 | Varredura de Análise de Campo | 2 | Feitiço | Manuscrito | 2 | B + E | baixo | Conjuração (13); 1 Esperança; 2 dos 3 esquemas |
 | Vestimenta Adaptativa | 3 | Talento | Engenhoca | 0 | B + C | médio | Reação com Conjuração vs Dificuldade; −1d10 dano / empurrar / Camuflado |
 | Matriz Magitecnológica | 3 | Feitiço | — | 2 | B + E | baixo | 2 Esperança + 1 PF; 3 aprimoramentos |
@@ -535,3 +535,16 @@ e `domains/engenho-2` tem outras 21 cartas. Para eles, o PDF é a única fonte.
 - **Runa Fera** (ES2): Vantagem automática em Agilidade, Acuidade e Força (inclusive ataques, decisão 0.4) por hook de rolagem, só para o Escriba; Manejo de Animais e runa em outra criatura (Escrita Viva) ficam com a mesa.
 - **Proteção Rúnica** (ES5): só o custo; a Vantagem no teste de Reação do outro fica no texto (não há efeito oficial de Vantagem).
 - **Reinscrição Rúnica** (ES7): usar a ação e ligar a runa nova no bloco; a próxima ação **dessa runa** sai sem o PF (hook). Sem troca, cobra normalmente; o descanso limpa.
+
+### Desvios de automação na 0.4.0 (Cartógrafo e Inovação)
+- **Mapas Arcanos** (CA3) e **Redesenho Topográfico** (CM3): a quantidade é rolada pelo módulo (`1d4/1d6/1d12 + Conjuração`) e mostrada no chat; o sistema não soma a Conjuração numa rolagem só de dados. Mapas: 1× por descanso longo (Q14), por marcador apagado no descanso.
+- **Rastro de Tinta** e **Cascata de Tinta** (CL3, CL4): Reação (13) e o status "Marcado por Tinta" pela forma oficial de teste de resistência; a duração "até o fim da cena" depende do botão de recarga de Cena do mestre. O ícone pode não acender no HUD quando vem da ação (sistema).
+- **Aprimoramento Magitecnológico**: "até o fim do próximo turno do alvo" vira efeito temporário removido à mão; a versão com +1 PF dura a cena.
+- **Salvaguarda Ley** (CL5), **Estrutura Integrada**, **Teoria da Repetição**, **Risco Calculado**, **Libertação Mental**, **Grande Projeto**: texto com `mecanica`. Regras gerais de Engenhoca e Manuscrito ficam para a 0.5.0.
+- **Toque da Inovação**: as duas partes são ações travadas pelo `domainTouched` (4 cartas da Inovação na mão), sem efeito passivo (a carta não tem bônus fixo). A trava vale no uso pela carta; uma ação chamada direto por macro não passa por ela.
+- **Mapas Arcanos** (CA3): "usado neste descanso longo" é a própria sentinela no ator (sem campo `usadoNoDescanso` na flag); com `autoExpireActiveEffects` desligado, ela não cai sozinha. Portadores = atores visíveis para o jogador.
+- **Toque da Inovação**: sem efeito passivo (a carta não dá bônus fixo); as duas partes são ações, travadas pelo `domainTouched` 4.
+- **Malha Cognitiva**: o custo de PF é escalável; o +1 em Conhecimento por PF é aplicado à mão.
+- **Emissor Reativo**: resistência física e mágica (o livro diz "a esse dano"); Luminoso e a redução do Espelhado ficam com a mesa. Reflexo e dano do Construto sem tipo (o livro não dá).
+- **Gerador de Força Gravitacional**: só o +3 na Evasão dos aliados vira efeito (temporário); os outros módulos ficam com a mesa.
+- **Teoria Aplicada**, **Recordação Cerebral** e **Fabricação Arcana** (C/E): só texto, como as cartas C/E do Flagelo.

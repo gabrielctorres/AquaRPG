@@ -1,0 +1,229 @@
+{
+  "chave": "classe:cartografo",
+  "nome": "Cartógrafo",
+  "fonte": "Codex Aqua v5, p. 12–13",
+  "arte": "modules/aqua-rpg/assets/Classes/Cartografo.png",
+  "descricao": "Controle posições, coordene deslocamentos e vença confrontos com planejamento. Cartógrafos transformam o conhecimento do espaço em domínio tático.",
+  "dominios": [
+    {
+      "nome": "Valor",
+      "dominio": "valor",
+      "decisao": "Q3: Valor = Valor"
+    },
+    {
+      "nome": "Inovação",
+      "dominio": "inovacao"
+    }
+  ],
+  "evasao": 9,
+  "pontosDeVida": 6,
+  "conjuracao": {
+    "atributo": null,
+    "nota": "A classe não tem atributo de conjuração; cada subclasse dá o seu"
+  },
+  "itensDeClasse": {
+    "texto": "Estojo reforçado com cartas encantadas, diagramas mutáveis e ferramentas espaciais; bússolas magitécnicas, giz, marcadores e instrumentos de medição.",
+    "mecanica": "CA1",
+    "categoria": "A",
+    "decisoes": [
+      "O ponto e vírgula do PDF separa as duas opções de item de classe (choiceB), como nas classes oficiais"
+    ],
+    "opcoes": [
+      {
+        "chave": "classe:cartografo:item:estojo-reforcado-com-cartas-encantadas-diagramas-mutaveis-e-ferramentas-espaciais",
+        "nome": "Estojo reforçado com cartas encantadas, diagramas mutáveis e ferramentas espaciais"
+      },
+      {
+        "chave": "classe:cartografo:item:bussolas-magitecnicas-giz-marcadores-e-instrumentos-de-medicao",
+        "nome": "Bússolas magitécnicas, giz, marcadores e instrumentos de medição"
+      }
+    ]
+  },
+  "esperanca": {
+    "chave": "classe:cartografo:esperanca",
+    "nome": "Deslocamento Coordenado",
+    "texto": "Gaste 3 Esperanças para teleportar você ou um aliado que segure um Mapa Arcano para alcance Próximo de outra pessoa que também segure um mapa.",
+    "custo": {
+      "esperanca": 3
+    },
+    "mecanica": "CA2",
+    "categoria": "B + E",
+    "decisoes": [
+      "Plano 0.4.0: ação de 3 Esperanças; o teleporte fica com a mesa (portadores na lista do bloco Mapas Arcanos)"
+    ]
+  },
+  "recursos": [
+    {
+      "chave": "classe:cartografo:recurso:mapas-arcanos",
+      "nome": "Mapas Arcanos",
+      "texto": "No início do dia, crie 1d4 + seu modificador de Conjuração Mapas Arcanos. Cada mapa atualiza continuamente a posição relativa de todos os demais portadores. Os mapas são ilegíveis para outras pessoas. Duram até sua morte ou até você usar este recurso novamente; nesse momento, os mapas anteriores desaparecem.\nBenefício dos portadores. Enquanto carrega um Mapa Arcano, a criatura conhece a localização de todos os outros portadores no mesmo plano. Ao conjurar uma magia ou criar um efeito que exija ver o alvo, pode escolher outro portador independentemente de visão ou cobertura, desde que esteja ao alcance.",
+      "notaDoModulo": "Nota do módulo: crie os mapas e entregue-os no bloco Mapas Arcanos da aba Aqua. “No início do dia” vale uma vez por descanso longo (decisão Q14).",
+      "mecanica": "CA3",
+      "categoria": "C",
+      "mapas": {
+        "formula": "1d4 + @cast",
+        "recarga": "longRest"
+      },
+      "decisoes": [
+        "Q14: no início do dia = uma vez por descanso longo",
+        "Plano 0.4.0 e R5 (sistema-formatos 13.5): o botão Criar mapas rola 1d4 + Conjuração (Roll do core, R2) e guarda o total; fica travado por um efeito-sentinela de duração longRest, apagado pelo descanso longo. Criar de novo apaga os portadores anteriores. Portadores = atores escolhidos, até o total"
+      ]
+    }
+  ],
+  "subclassesIntro": "Escolha como suas cartas alteram o campo de batalha.",
+  "subclasses": [
+    {
+      "chave": "subclasse:corredor-de-linhas-ley",
+      "nome": "Corredor de Linhas Ley",
+      "arte": "modules/aqua-rpg/assets/cartas/CorredorLinhasLeysCarta.jpg",
+      "descricao": "Dobre distâncias, controle ângulos de confronto e transforme teleporte em pressão tática.",
+      "conjuracao": {
+        "atributo": "instinct",
+        "atributoPdf": "finesse",
+        "decisao": "0.4 Cartógrafo: seguir o original, o Corredor de Linhas Ley conjura com Instinto (o PDF imprime Acuidade)"
+      },
+      "fundacao": [
+        {
+          "chave": "subclasse:corredor-de-linhas-ley:fundacao:vetor-de-emboscada",
+          "nome": "Vetor de Emboscada",
+          "texto": "Quando você ou um aliado teleportar com Deslocamento Coordenado, a criatura pode fazer imediatamente um ataque contra um adversário a alcance Próximo do destino.",
+          "mecanica": "CL2",
+          "categoria": "E"
+        },
+        {
+          "chave": "subclasse:corredor-de-linhas-ley:fundacao:deslize-ley",
+          "nome": "Deslize Ley",
+          "texto": "Após usar Deslocamento Coordenado, a criatura teleportada pode se mover até alcance Muito Próximo.",
+          "mecanica": "CL2",
+          "categoria": "E"
+        }
+      ],
+      "especializacao": [
+        {
+          "chave": "subclasse:corredor-de-linhas-ley:especializacao:transito-vinculado",
+          "nome": "Trânsito Vinculado",
+          "texto": "Ao usar Deslocamento Coordenado, a criatura pode levar consigo um aliado que segure um Mapa Arcano. Ambos chegam a alcance Próximo do destino.",
+          "mecanica": "CL2",
+          "categoria": "E"
+        },
+        {
+          "chave": "subclasse:corredor-de-linhas-ley:especializacao:rastro-de-tinta",
+          "nome": "Rastro de Tinta",
+          "texto": "Ao acertar uma criatura com ataque ou magia, ela faz um teste de Reação (13) ou fica Marcada por Tinta até o fim da cena ou ser removida por magia. Criaturas marcadas não podem ficar Ocultas, Camufladas ou Invisíveis e deixam um rastro visível nos mapas no mesmo plano. Deslocamento Coordenado pode ter uma criatura marcada como alvo.",
+          "notaDoModulo": "Nota do módulo: a ação pede ao alvo o teste de Reação (13); com falha, ele recebe a condição Marcado por Tinta até o fim da cena (sai com a recarga de Cena do mestre; em adversário de token não vinculado, à mão). O ícone pode não acender no HUD do token; tire a condição pela ficha.",
+          "mecanica": "CL3",
+          "categoria": "C",
+          "decisoes": [
+            "R1 (sistema-formatos 13.1): ação attack sem rolagem, save {difficulty: 13} e efeito onSave false com o status aqua-marcado-por-tinta, duração scene (molde Night Terror)"
+          ]
+        }
+      ],
+      "maestria": [
+        {
+          "chave": "subclasse:corredor-de-linhas-ley:maestria:cascata-de-tinta",
+          "nome": "Cascata de Tinta",
+          "texto": "Ao usar Deslocamento Coordenado, adversários a alcance Próximo do destino fazem teste de Reação (13) ou ficam Marcados por Tinta.",
+          "notaDoModulo": "Nota do módulo: a mesma ação do Rastro de Tinta, para todos os adversários escolhidos.",
+          "mecanica": "CL4",
+          "categoria": "B + C",
+          "decisoes": [
+            "R1 (sistema-formatos 13.1): a ação do Rastro de Tinta com vários alvos; o save roda por alvo"
+          ]
+        },
+        {
+          "chave": "subclasse:corredor-de-linhas-ley:maestria:salvaguarda-ley",
+          "nome": "Salvaguarda Ley",
+          "texto": "Quando um portador de Mapa Arcano marcaria seu último PV, outro portador pode marcar até 3 PV. A criatura caída recupera essa quantidade de PV e é teleportada até quem marcou os pontos; o mapa dela desaparece imediatamente.",
+          "notaDoModulo": "Nota do módulo: a troca de PV entre os portadores é feita à mão; tire o portador caído da lista no bloco Mapas Arcanos.",
+          "mecanica": "CL5",
+          "categoria": "C"
+        }
+      ]
+    },
+    {
+      "chave": "subclasse:construtor-de-mundos",
+      "nome": "Construtor de Mundos",
+      "arte": "modules/aqua-rpg/assets/cartas/construtorDeMundosCarta.jpg",
+      "descricao": "Redesenhe o campo de batalha, controle o movimento inimigo e fortaleça aliados com terreno e posicionamento.",
+      "conjuracao": {
+        "atributo": "instinct",
+        "atributoPdf": "knowledge",
+        "decisao": "0.4 Cartógrafo: seguir o original, o Construtor de Mundos conjura com Instinto (o PDF imprime Conhecimento)"
+      },
+      "fundacao": [
+        {
+          "chave": "subclasse:construtor-de-mundos:fundacao:cartografia-viva",
+          "nome": "Cartografia Viva",
+          "texto": "Portadores de Mapa Arcano ignoram Terreno Difícil.",
+          "mecanica": "CM2",
+          "categoria": "E"
+        },
+        {
+          "chave": "subclasse:construtor-de-mundos:fundacao:redesenho-topografico",
+          "nome": "Redesenho Topográfico",
+          "texto": "No início do combate, coloque no campo de batalha visível 1d6 + seu modificador de Conjuração zonas de 1,5 m. Descreva as mudanças; as zonas são Terreno Difícil. Elas podem ser adjacentes e duram até o fim da cena.",
+          "notaDoModulo": "Nota do módulo: a ação rola a quantidade de zonas (1d6 + Conjuração; 1d12 + Conjuração com Redesenho Maior) e mostra no chat. As zonas ficam com a mesa.",
+          "mecanica": "CM3",
+          "categoria": "B + E",
+          "zonas": {
+            "formula": "1d6 + @cast",
+            "formulaMaior": "1d12 + @cast"
+          },
+          "decisoes": [
+            "R2 (sistema-formatos 13.2): o módulo rola com o Roll do core ao usar a ação, sem hook na rolagem do sistema; Redesenho Maior (achado pela chave) troca o d6 por d12"
+          ]
+        }
+      ],
+      "especializacao": [
+        {
+          "chave": "subclasse:construtor-de-mundos:especializacao:terreno-hostil",
+          "nome": "Terreno Hostil",
+          "texto": "Adversários nas zonas criadas têm Desvantagem em ataques. Se errarem um ataque enquanto afetados, ficam Imobilizados até o fim do próximo turno.",
+          "mecanica": "CM4",
+          "categoria": "E"
+        },
+        {
+          "chave": "subclasse:construtor-de-mundos:especializacao:coordenadas-ancoradas",
+          "nome": "Coordenadas Ancoradas",
+          "texto": "Deslocamento Coordenado pode ter como destino qualquer zona criada por você; a criatura chega a alcance Próximo dela.",
+          "mecanica": "CM4",
+          "categoria": "E"
+        }
+      ],
+      "maestria": [
+        {
+          "chave": "subclasse:construtor-de-mundos:maestria:redesenho-zonal",
+          "nome": "Redesenho Zonal",
+          "texto": "Aliados nas suas zonas têm Vantagem em ataques. Ao usar Deslocamento Coordenado, a criatura teleportada pode criar duas zonas de 1,5 m a alcance Próximo do destino.",
+          "mecanica": "CM4",
+          "categoria": "E"
+        },
+        {
+          "chave": "subclasse:construtor-de-mundos:maestria:redesenho-maior",
+          "nome": "Redesenho Maior",
+          "texto": "Redesenho Topográfico cria 1d12 zonas em vez de 1d6. Quando o seu foco terminar, se segurar um Mapa Arcano, teleporte-se livremente para uma zona criada a alcance Próximo.",
+          "notaDoModulo": "Nota do módulo: a ação do Redesenho Topográfico passa a rolar 1d12 + Conjuração. O teleporte fica com a mesa.",
+          "mecanica": "CM4",
+          "categoria": "B + E"
+        }
+      ],
+      "nota": "O mapa conecta o grupo e permite transformar distância em uma escolha tática."
+    }
+  ],
+  "perguntasDeOrigem": {
+    "instrucao": "Responda a qualquer das perguntas a seguir. Você também pode criar suas próprias perguntas.",
+    "perguntas": [
+      "Que lugar você desenhou num mapa antes de saber que ele existia?",
+      "Quem se perdeu por causa de um erro seu, e como isso mudou o seu trabalho?",
+      "Que território você se recusa a cartografar?"
+    ]
+  },
+  "vinculos": {
+    "instrucao": "Faça uma das perguntas a seguir, ou invente as suas, para os personagens dos outros jogadores responderem.",
+    "perguntas": [
+      "Por que você é a primeira pessoa a quem eu entrego um Mapa Arcano?",
+      "Em que viagem você desobedeceu à minha rota, e o que encontramos por causa disso?",
+      "Que lugar eu prometi mostrar a você quando tudo isso acabar?"
+    ]
+  }
+}

@@ -1201,3 +1201,219 @@ módulo usa (`scripts/arqueologo.js`, `scripts/bonus-de-ataque.js`, `scripts/fic
   `config.action.type === "attack"` (`config.action` é a ação, `prepareBaseConfig` [B:11072-11081]).
 - **Descanso:** a Reinscrição não usada é limpa na mensagem de descanso (`system.moves[].movePath` começando por
   `shortRest.` ou `longRest.` e `system.actor`, seção 9.3), no cliente do autor.
+
+## 13. Reconhecimento da 0.4.0
+
+Conferido em 2026-12-11 pelo Sonar, contra `docs/plano-0.4.0.md`. Só leitura no sistema 2.12.4, no core 14.369 e na
+tag 2.12.4 do repositório (clone raso no scratchpad). Mesmas siglas do topo: [B:n], [S:arquivo], [F:arquivo:n].
+**Resumo do que não tem forma oficial:** R2 ("+ Conjuração" somado a um `diceSet` e troca de dado por outra
+habilidade), R3 ("até o fim do próximo turno" e "escolha do alvo" numa ação só), R5 (nenhum hook de "fim do descanso
+longo"). Em R1 a forma é oficial, mas o status do módulo com `_id` fixo não acende no HUD quando vem de ação, e "fim da
+cena" só expira pelo botão do mestre e só em ator com `actorLink`. Em R6, a "−1d10 de dano" tem forma oficial
+(`damageReduction`), mas o diálogo que a oferece nem sempre abre. Para cada um há uma alternativa sem patch abaixo.
+
+### 13.1 (R1) Ação que aplica status do módulo: **há forma oficial (a mesma do Golpe Imobilizante)**
+- A ação copia o efeito inteiro para o alvo: `EffectsField.applyEffect` faz `toObject()` + `disabled: false,
+  transfer: false, origin: effect.uuid` e `ActiveEffect.implementation.create(effectData, {parent: actor})`
+  [B:38187-38195]. Nada no caminho confere `statuses` contra as condições do sistema: `applyEffects` [B:38118-38180]
+  só usa `CONFIG.DH.GENERAL.conditions()` para o texto de imunidade. No core, `statuses` é `SetField(StringField)` sem
+  lista de valores [F:common/documents/active-effect.mjs:72]. Logo `statuses: ["aqua-marcado-por-tinta"]` é aceito.
+- O status do módulo aparece porque tudo que mostra status lê `CONFIG.statusEffects` (onde a 0.2.0 o registrou, 9.6):
+  etiquetas do efeito [B:41903-41906], lista de condições da ficha (`statusMap` de `CONFIG.statusEffects`
+  [B:26258], entrada sintética com nome/ícone/descrição do status [B:26277-26293]) e HUD [B:15982-16027].
+- `DhActiveEffect._preCreate` [B:41783-41830]: se o alvo já tem efeito com o mesmo `origin`, não cria outro (só soma
+  `stacking` se houver) [B:41789-41799]: aplicar o Rastro duas vezes não duplica. A checagem de imunidade usa
+  `Object.keys(data.statuses)` [B:41803], que num array dá índices: não afeta status de módulo.
+- **Atenção (HUD):** o módulo registra os status com `_id` fixo (`scripts/condicoes.js`, `montarStatus`). Para status
+  com `_id`, o HUD só marca ativo o efeito **com esse mesmo id** (`if (status._id) { if (status._id !== effect.id)
+  continue; }` [B:16014-16016]); e `toggleStatusEffect` procura só pelo `_id` [B:25775-25778]. O efeito vindo da ação tem
+  id novo (`applyEffect` não usa `keepId`): o ícone aparece no token e na ficha, mas no HUD o status fica apagado e um
+  clique cria um segundo efeito em vez de tirar o da ação. O `restrained` do Golpe não tem `_id`, por isso funciona.
+  Menor saída sem patch: aceitar (remover pela ficha) ou tirar o `_id` só deste status em `data/condicoes.json`/
+  `montarStatus` (aí o HUD casa por `statuses` [B:25779-25782]); a escolha é do Construtor/Maestro.
+- **"Até o fim da cena":** `system.duration.type: "scene"` (valores em [B:2655-2684]; no módulo, `duracao: "scene"` em
+  `efeitoDoSrd`). Quem apaga: **só** o botão "Recarregar" do mestre na aba Daggerheart com "Cena" marcada
+  (`defaultRefreshSelections` [B:24519-24526] → `RefreshFeatures` → `expireActiveEffects` [B:4640-4649, 4373-4399]), e
+  só para atores do mundo com `prototypeToken.actorLink` [B:4648]. Adversário de token não vinculado **não** perde o
+  status: a mesa remove. Nenhum efeito oficial com `statuses` usa `scene` (todo `src/packs`: 23 `temporary`,
+  1 `shortRest`, 25 sem tipo); `scene` aparece em efeitos sem status (ex. Spectral Mist
+  [S:domains/domainCard_Spectral_Mist_h2AmRjGVtVGOMsB4.json]).
+- **A "Reação (13)" do alvo tem forma oficial:** campo `save` da ação. O alvo rola Reação contra
+  `save.difficulty` [B:38243-38266] (o dono do alvo recebe a query `reactionRoll` [B:38280-38300]); `SaveField.order = 50`
+  [B:38215] roda antes de `EffectsField.order = 100` [B:38077], e com sucesso no save só entram os efeitos `onSave: true`
+  [B:38125-38127]. Molde SRD: **Night Terror** [S:domains/domainCard_Night_Terror_zcldCuqOg3dphUVI.json] (ação
+  `attack`, `roll.type: null`, `save: {"trait": "instinct", "difficulty": 16, "damageMod": "none"}`, efeito com
+  `statuses: ["vulnerable"]`, `onSave: false`) e **Webslinger** [S:beastforms/feature_Webslinger_D73fS1iM4SZPFimu.json]
+  (`save: {"trait": null, "difficulty": 10, …}`). Para o Rastro: ação `"type": "attack"`, `"roll": {"type": null, …}`,
+  `"damage": {"main": null, "resources": {}}`, `"save": {"trait": null, "difficulty": 13, "damageMod": "none"}`,
+  `"effects": [{"_id": <efeito>, "onSave": false}]`. **Só o tipo `attack` tem `save`** (e `roll`): `DHAttackAction.extraSchemas`
+  = `…, 'roll', 'save'` [B:11240]; `effect` tem só `effects, target` [B:11391]. Hoje `acaoDoSrd` (`scripts/content.js`)
+  grava `save` com tudo `null` e `onSave: false` fixo: o Construtor precisa ler `difficulty` dos dados.
+  Cascata de Tinta: a mesma ação com `target: {"type": "any", "amount": null}` (vários alvos; `save` roda por alvo).
+
+### 13.2 (R2) Ação que só rola uma quantidade: **há forma oficial para "NdX"; "+ Conjuração" e troca de dado não**
+- Tipo de rolagem `diceSet` [B:808-811]. `DHActionRollData.diceRolling` = `{multiplier, flatMultiplier, dice, compare,
+  treshold}` [B:38595-38627]; `multiplier` ∈ `prof, cast, scale, flat` (`diceSetNumbers` [B:684-689]).
+  `getFormula` monta **só** `${multiplicador}${dado}` (com `cs` se houver `compare`) [B:38636-38646]: `flat` → `1d4`;
+  `cast` → `@castd4` = (Conjuração)d4, **não** 1d4 + Conjuração. `roll.bonus` só vale para ataque de adversário/
+  companheiro (`getModifier` [B:38654-38667]).
+- Fluxo: `diceSet` liga `roll.lite = true` [B:38731] → `MoveContext.initialize` escolhe `DHRoll` [B:10266-10271] →
+  mensagem `adversaryRoll` (`DHRoll.messageType` [B:9547]) com o total no chat. Hooks: `DHRoll.getHooks` devolve `[]`
+  [B:9783-9785], então só os genéricos `daggerheart.preRoll` / `daggerheart.postRoll` [B:9579-9582, 9657-9659].
+- Moldes SRD (todos `"type": "attack"`, `damage.main: null`): **I See It Coming**
+  [S:domains/domainCard_I_See_It_Coming_Kp6RejHGimnuoBom.json] (`"roll": {"type": "diceSet", "trait": null,
+  "difficulty": null, "bonus": null, "advState": "neutral", "diceRolling": {"multiplier": "flat", "flatMultiplier": 1,
+  "dice": "d4", "compare": null, "treshold": null}, "useDefault": false}`, alvo `self`, custo 1 PF) e **Box of Many
+  Goods** [S:items/loot/loot_Box_of_Many_Goods_bZyT7Qw7iafswlTY.json] (d12, `"uses": {"value": null, "max": "1",
+  "recovery": "longRest", "consumeOnSuccess": false}`: o molde de "1× por descanso longo"). 18 ações `diceSet` no SRD;
+  nenhuma soma atributo. Hoje `rolagemDoSrd` (`scripts/content.js`) fixa `diceRolling` em `prof`/`d6`: o Construtor
+  precisa ler `diceRolling` dos dados.
+- **"+ Conjuração": não há campo.** Menor forma sem patch (recomendada): `Hooks.on("daggerheart.preRoll", (config) => …)`;
+  se `config.roll?.type === "diceSet"` e `config.action?.id` é a ação do Redesenho, trocar
+  `config.roll.formula = "1d6 + @cast"` antes de `createRollInstance` [B:9586]. `@cast` é trocado pelo sistema
+  (`Roll.replaceFormulaData` com padrão 1 se faltar [B:50035-50046]); no personagem `rollData.cast =
+  system.spellcastModifier ?? 1` [B:25809] = valor do maior atributo de conjuração das subclasses [B:35818-35828]
+  (0 se não houver subclasse; Instinto no Cartógrafo). A ação passa os dados do item, que vêm do ator
+  (`Action.getRollData` [B:11005-11019]).
+- **Redesenho Maior (d6 → d12): não há chave de efeito para o dado de um `diceSet`.** No mesmo hook:
+  `"1d" + (ator tem Redesenho Maior ? 12 : 6) + " + @cast"`. Alternativa só com dados (sem hook para o dado): uma
+  segunda ação d12 no item do Redesenho Maior, como o SRD faz uma ação por variante (Never Upstaged, Mending Touch);
+  o "+ Conjuração" continua precisando do hook.
+- **Mapas Arcanos** (botão na aba, número guardado): não precisa de ação. Core: `const r = await new Roll("1d4 + @cast",
+  actor.getRollData()).evaluate(); await r.toMessage({speaker: ChatMessage.getSpeaker({actor})})` e gravar `r.total`.
+  Se preferir ação do sistema (custo/usos oficiais), o total sai em `daggerheart.postRoll` como `config.evaluated.total`
+  (`config.evaluated = roll` [B:9616]).
+
+### 13.3 (R3) +2 num atributo à escolha: **a chave é oficial; "escolha" = uma ação por opção; "fim do próximo turno" não há**
+- Chave: `system.traits.<atributo>.value`, `type: "add"`. Moldes SRD aplicados por ação: **Full Surge**
+  [S:domains/domainCard_Full_Surge_SgvjJfMyubZowPxS.json] (`transfer: false`, `"duration": {"type": "shortRest"}`, `+2`
+  nos 6 atributos), **Growing Potion** [S:items/consumables/consumable_Growing_Potion_fl2f3ees8RFMze9t.json]
+  (`system.traits.strength.value` `add` `2`, `shortRest`), **Bolster Potion** (`+1`, sem tipo de duração).
+- **Escolha:** não existe campo de escolha de atributo no efeito nem na ação (busca por `traitChoice`/`selectTrait` no
+  build: nada). O SRD faz **uma ação por opção, cada uma com seu efeito**: **Sage-Touched**
+  [S:domains/domainCard_Sage_Touched_VOSFaQHZbmhMyXwi.json] (ações "Double Agility" e "Double Instinct", cada uma com
+  `effects: [{"_id": <efeito próprio>}]`). Para o Aprimoramento: 3 atributos × 2 durações = 6 ações `effect` com alvo
+  `any`/1 e 6 efeitos `transfer: false` (`agility`, `finesse`, `knowledge`), custo `stress` 1 ou 2. A ação aplica
+  **todos** os efeitos listados nela [B:38148-38153]: não pôr dois atributos na mesma ação.
+- **"Até o fim da cena":** `"duration": {"type": "scene"}` (mesmos limites da 13.1: só o botão do mestre, só `actorLink`).
+- **"Até o fim do próximo turno do alvo": não há.** O mais próximo, `act` ("Next Spotlight", [B:2660-2663],
+  `lang/en.json:1010`), é apagado quando o combatente **recebe** o holofote (`setCombatantSpotlight` →
+  `expireActiveEffects(combatant.actor, ['act'])` [B:32322-32353]): o +2 sumiria **no início** do turno em que seria
+  usado. O core 14 tem expiração por `duration: {value, units: "turns", expiry: "turnEnd"}`
+  [F:common/constants.mjs:73-94, F:client/documents/active-effect.mjs:917-950], mas o `CONFIG.ActiveEffect.expiryAction`
+  padrão é `"update"` (marca, não apaga) [F:client/config.mjs:2057], o sistema não o configura, nenhum item do SRD usa
+  e o holofote do sistema mexe em `turn` e `round` juntos [B:32355-32358]: não recomendo.
+  **Menor forma (recomendada):** `"type": "temporary"` (o sistema nunca apaga `temporary` [B:4390-4392]; a mesa remove,
+  como Impacto Destruidor e os moldes SRD com status) e "até o fim do próximo turno do alvo" no nome/descrição do efeito.
+
+### 13.4 (R4) Toque da Inovação: **há forma oficial (`domainTouched`)**
+- Campo `system.domainTouched` (Number) da carta de domínio [B:39926-39929]. `isDomainTouchedSuppressed`
+  [B:39942-39949]: conta os itens do ator com `system.domain` igual ao da carta e `!inVault` (a própria carta conta;
+  "na mão" = loadout) e suprime se `< domainTouched`. Efeitos da carta suprimidos [B:41698-41703]; `DhItem.use` recusa
+  [B:41381-41389]. A comparação é texto puro: vale para o domínio de homebrew do módulo (`aqua-inovacao` ou o id que for
+  para o Homebrew).
+- Molde **Bone-Touched** [S:domains/domainCard_Bone_Touched_ON5bvnoQBy0SYc9Y.json]:
+  `"domainTouched": 4`, efeito permanente `{"name": "Bone Touched", "type": "base", "transfer": true, "disabled": false,
+  "system": {"changes": [{"key": "system.traits.agility.value", "type": "add", "value": 1, "priority": null,
+  "phase": "initial"}], "duration": {"description": ""}, "rangeDependence": null, "stacking": null,
+  "targetDispositions": [], "conditionals": []}}` e ação `effect` "Spend Hope" com `cost` hope 3 e
+  `"uses": {"value": null, "max": "1", "recovery": "shortRest", "consumeOnSuccess": false}` ("once per rest").
+  **Sage-Touched** (mesmo arquivo da 13.3): efeito permanente `transfer: true` com condicional `spellcast` e efeitos
+  `disabled: true` ligados por ação. **Codex-Touched** [S:domains/domainCard_Codex_Touched_7Pu83ABdMukTxu3e.json]:
+  efeito `transfer: true, disabled: true` ligado por ação de 1 PF.
+- "Uma vez por dia" (Q14 = descanso longo): `"uses": {"max": "1", "recovery": "longRest"}` (molde Box of Many Goods, 13.2).
+- O módulo já suporta: `domainTouched` em `data/foundry.json` (ex. `carta:flagelo:toque-do-flagelo`) → `automatizar`/
+  `system.domainTouched` em `scripts/content.js`.
+- **Defeito do sistema (igual nas oficiais):** o aviso de `DhItem.use` com a carta suprimida lê `this.domainTouched` e
+  `allDomains()[this.domain]` no **Item** (deveria ser `this.system.…`) [B:41383-41389]; `this.domain` é `undefined`, o
+  `.label` lança erro no console e a carta não é usada. Não corrigir no módulo.
+
+### 13.5 (R5) Recarga por descanso longo de um botão do módulo: **não há hook de "fim do descanso"; há dois rastros**
+- **Mensagem do descanso (o da 0.3.0):** `takeDowntime` cria, a cada clique em "Descansar", uma ChatMessage sem tipo com
+  `system: {moves: [{…, movePath: "<categoria>.moves.<id>"}], actor: <uuid>}` [B:12181-12236]. Num descanso longo as
+  ações são `longRest.moves.*` (o máximo de escolhas de `shortRest` é 0 no longo, salvo bônus
+  `system.bonuses.rest.longRest.shortMoves` [B:12014-12028]). `ehDescanso` (`scripts/arqueologo.js`) aceita curto **e**
+  longo: para Mapas Arcanos, testar só `/^longRest\./`. Limites: pode haver **mais de uma** mensagem no mesmo descanso
+  (o jogador escolhe em partes; a janela só fecha quando todas foram tomadas [B:12244-12270]), então a recarga tem de ser
+  idempotente; e a recarga do mestre (13.1) não cria essa mensagem.
+- **Efeito-sentinela `longRest` (mais fiel, recomendado se der):** o mesmo molde da sentinela de sessão (9.2). No fim real
+  do descanso longo (todas as escolhas tomadas) o sistema zera usos/recursos e chama
+  `expireActiveEffects(actor, ['longRest'])` [B:12251-12268]; o botão "Descanso longo" do mestre também
+  (`RefreshFeatures` [B:4649]). `refreshIsAllowed` [B:4354-4371]: um efeito `longRest` **não** cai no descanso curto;
+  um `shortRest` cai nos dois. O módulo cria no ator, ao usar "Criar mapas", um efeito `type: "base"`,
+  `system.duration.type: "longRest"`, `system.changes: []`, `flags["aqua-rpg"].chave = "mapas"`; em
+  `deleteActiveEffect` (só no cliente de quem apagou, como na 0.2.0) zera `usadoNoDescanso`. Limites herdados:
+  `autoExpireActiveEffects` ligado e, no botão do mestre, `actorLink`.
+- **Forma 100% oficial (alternativa):** "Criar mapas" como ação `diceSet` no item Mapas Arcanos com
+  `uses: {max: "1", recovery: "longRest"}` (Box of Many Goods): o sistema bloqueia e recarrega sozinho
+  (`getRefreshables` [B:12097-12130] → `uses.value = 0` [B:12251-12254]). O módulo só leria o total no
+  `daggerheart.postRoll` (13.2) e o "+ Conjuração" exige o hook da 13.2.
+
+### 13.6 (R6) Cartas com várias ações à escolha e reação: **o formato do Flagelo serve; faltam dois campos nos dados**
+- Várias ações num item: `system.actions` é objeto por id; o SRD faz uma ação por opção (Second Wind, Mending Touch,
+  Never Upstaged, Champion's Edge, Forager; 4–5 ações). Ao usar a carta, o sistema pergunta qual ação quando há mais de
+  uma (`DhItem.use`, `actions.size > 1 && !event?.shiftKey` [B:41392-41396]). O Flagelo já faz isso
+  (`carta:flagelo:estratagema-do-grao-mestre`, 2 ações `effect`/`reaction`).
+- **Reação com Conjuração contra a Dificuldade do ataque (Vestimenta Adaptativa):** molde **Counterspell**
+  [S:domains/domainCard_Counterspell_6dhqo1kzGxejCjHa.json]: ação `"type": "attack"`, `"actionType": "action"`,
+  `"roll": {"type": "reaction", "trait": "spellcast", "difficulty": null, …}`, `damage.main: null`. `trait: "spellcast"`
+  é válido para `reaction` (`rollTypeTraits` [B:2880-2887]) e resolvido para o atributo de conjuração
+  (`resolveTrait` [B:35949-35958]). Para sair já como reação (sem Esperança/Medo, crítico só no 20): `"actionType":
+  "reaction"` (11.7). Dificuldade = total do ataque inimigo: `difficulty: null` e a mesa compara (11.7). No módulo:
+  `rolagemDoSrd` grava `trait: r.atributo` sem filtro, então `"rolagem": {"tipo": "reaction", "atributo": "spellcast"}`
+  já sai certo (o molde de Mestre de Armadilhas, `data/foundry.json`, usa `"tipo": "reaction"`).
+- **Opções da Vestimenta:**
+  - "−1d10 de dano": tipo de mudança oficial `damageReduction` (`DamageReductionChange` [B:33947-34021], registrado em
+    `changeEffects` [B:34024-34028]). Molde **Rune Ward** [S:domains/domainCard_Rune_Ward_GEhBUmv9Bj7oJfHk.json]:
+    efeito `transfer: false` com `"changes": [{"type": "damageReduction", "phase": "initial", "priority": 0,
+    "value": {"label": "Rune Ward", "value": "1d8", "costs": [{"type": "hope", "value": 1}]}}]`. O valor entra no
+    diálogo de redução de dano do personagem [B:7610-7623, 7735-7752]. **Limite:** o diálogo só abre se
+    `#canReduceDamage` for verdadeiro (armadura livre, regra de PF, gravidade ou imunidade de limiar [B:25895-25921,
+    25950]); a lista `reductions` não entra nessa conta. Sem armadura livre, a mesa reduz à mão. **Campo que falta (1):**
+    `mudancasDoSrd` hoje só copia `key/type/value` com `priority: null`: `damageReduction` não tem `key`, pede
+    `priority: 0` e o `value` é objeto; o Construtor precisa aceitar esse formato.
+  - "empurrar": texto (como Forceful Push no SRD, sem forma).
+  - "Camuflado": não há condição oficial "Camuflado" (as do sistema: `CONFIG.DH.GENERAL.conditions` [B:248-269]); o módulo já
+    tem o status `aqua-camuflado` (`data/condicoes.json`, 0.2.0): mesma forma e mesmos limites da 13.1 (HUD com `_id`).
+- **Emissor Reativo:**
+  - "Resistência": `system.resistance.physical.resistance` (ou `magical`), `type: "override"`, `value: 1` (Ring of
+    Resistance [S:items/loot/loot_Ring_of_Resistance_aUqRifqR5JXXa1dN.json], Retract
+    [S:ancestries/feature_Retract_UFR67BUOhNGLFyg9.json]).
+  - "Desvantagem": só texto em `system.disadvantageSources` (11.2; Goad Them On
+    [S:domains/domainCard_Goad_Them_On_HufF5KzuNfEb9RTi.json]).
+  - "refletir 1d10": ação `damage`/`attack` com `damage.main.value` `"multiplier": "flat", "flatMultiplier": 1,
+    "dice": "d10"` (Wild Flame [S:domains/domainCard_Book_of_Tyfar_1VXzwRbvbBj5bd5V.json] usa `flat` 2d6).
+    **Campo que falta (2):** `danoDoSrd` fixa `multiplier: "prof"` (seria (Proficiência)d10): o Construtor precisa ler
+    `multiplier`/`flatMultiplier` dos dados.
+- Cada opção = uma ação `"actionType": "reaction"` (33 ações assim no SRD, 11.7) com seu efeito, como no Flagelo.
+
+## 14. Conferido pelo Forja na 0.4.0, 2026-12-11
+
+Só leitura no sistema 2.12.4 (`build/daggerheart.js`) e nos packs da tag 2.12.4 (`src/packs`). Complementa a seção 13
+com o que o código e os dados do módulo usam (`scripts/cartografo.js`, `scripts/content.js`, `data/foundry.json`).
+- **`save.damageMod`** = chave de `CONFIG.DH.ACTIONS.damageOnSave` [B:2895-…]: `none` (`mod: 0, onSuccess: true`),
+  `half` (0,5), `full` (1), `doubleOnFail`. Aplicado por alvo em [B:8155-8162]: com o save bem-sucedido, o dano principal
+  é multiplicado por `mod`, então `none` **zera** o dano de quem passa. Poder Arcano: `save {trait: "agility",
+  difficulty: 13, damageMod: "none"}` + dano. Nos packs: 20 ações com `none`, 5 com `half` (Earthquake, Darkfire…).
+- **Dano direto:** `damage.main.direct` (BooleanField [B:8398]) vira `config.isDirect` [B:10224] e `takeDamage(…, {isDirect})`
+  pula a redução por armadura [B:25950]. Nenhuma ação dos packs da tag usa `direct: true`; o campo é do esquema.
+- **Teste de Conjuração com Dificuldade fixa:** molde **Mysterious Mist** [S:domains/domainCard_Book_of_Tyfar_1VXzwRbvbBj5bd5V.json]
+  (`"roll": {"type": "spellcast", "trait": null, "difficulty": 13, …}`, ação `attack` sem dano). Varredura (13) e
+  Singularidade (18).
+- **Dano sem tipo:** Steal Fear (Night Terror) usa `damage.main.type: []`; o livro não dá tipo ao reflexo do Emissor
+  Espelhado nem ao dano do Construto, que ficam assim.
+- **Custo escalável:** `cost[].scalable: true, step: 1` (Steal Fear: `{"key": "resource", "value": 1, "scalable": true,
+  "step": 1}`); `maxStep` calculado em [B:37599]. O total escolhido só entra nos dados de rolagem como `@scale`
+  (`actorData.scale` [B:11008-11009]); um efeito aplicado não escala com ele, por isso o +N em Conhecimento da Malha
+  Cognitiva fica à mão.
+- **`resource.max: "@cast"`:** usado em 5 itens dos packs (Restoration com `recovery: "longRest"`, `progression:
+  "decreasing"`; Invisibility, Spellcharge, Uncanny Disguise, Unleash Chaos). Conjunto Modular usa o mesmo, com
+  `recovery: "shortRest"` (vale nos dois descansos, 13.5).
+- **Duração `act`** (`activeEffectDurations` [B:2655-2668]): `expireActiveEffectIsAllowed` devolve `true` para `act` em
+  qualquer recarga [B:4373-4376] e o holofote apaga `act` do ator que o recebe (13.3). Módulo de Escudo ("até a próxima
+  vez que você estiver em foco"). Fora de combate só cai em descanso ou recarga do mestre.
+- **`new Roll(formula, actor.getRollData())` do core com `@cast`:** o sistema troca `Roll.replaceFormulaData` no próprio
+  `Roll` [B:50035-50046] (vale para todo `Roll` do core) e põe `rollData.cast = system.spellcastModifier ?? 1` [B:25809].
+  Mapas Arcanos e Redesenho Topográfico rolam assim e mostram com `roll.toMessage({speaker, flavor})`.
+- **Ressalva do HUD (13.1):** mantida. O status `aqua-marcado-por-tinta` continua com `_id` fixo (0.2.0); o efeito vindo da
+  ação aparece no token e na ficha, mas o HUD pode não acender. A descrição do Rastro de Tinta avisa para tirar pela ficha.

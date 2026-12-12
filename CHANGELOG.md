@@ -3,6 +3,67 @@
 Versões no formato SemVer. Texto das regras: Codex Aqua v5 (Livro I), com as decisões registradas em
 `docs/referencias/aqua-pdf.md` (seção 0.4).
 
+## [0.4.0] - 2026-12-11
+
+Plano: `docs/plano-0.4.0.md`. Roteiro de conferência: `docs/verificacao/0.4.0.md`. Formas do sistema:
+`docs/referencias/sistema-formatos.md` seções 13 e 14.
+
+### Classe Cartógrafo (p. 12–13)
+- Classe **Cartógrafo** (Valor + Inovação, Evasão 9, PV 6) com Deslocamento Coordenado (ação de 3 Esperanças; o
+  teleporte fica com a mesa), Mapas Arcanos, os dois itens de classe, perguntas de origem e vínculos. Sugestões de criação
+  marcadas como sugestão do módulo (atributos, Cajado Curto, Escudo Redondo e armadura do Druida oficial, que conjura com
+  Instinto).
+- **Corredor de Linhas Ley** (conjura com **Instinto**, decisão 0.4): Vetor de Emboscada, Deslize Ley e Trânsito
+  Vinculado (texto); **Rastro de Tinta** e **Cascata de Tinta**: ação que pede ao alvo (ou a vários alvos) um teste de
+  Reação (13) e, na falha, aplica a condição **Marcado por Tinta** até o fim da cena; Salvaguarda Ley (texto; a troca de
+  PV entre os portadores é feita à mão).
+- **Construtor de Mundos** (conjura com **Instinto**, decisão 0.4): Cartografia Viva, Terreno Hostil, Coordenadas
+  Ancoradas e Redesenho Zonal (texto); **Redesenho Topográfico**: a ação "Criar Zonas" rola 1d6 + Conjuração zonas e
+  mostra no chat; com **Redesenho Maior**, 1d12 + Conjuração.
+- Arte da classe e das subclasses do módulo; ícones das habilidades da biblioteca do Foundry.
+
+### Aba Aqua
+- **Mapas Arcanos**: "Criar mapas" rola 1d4 + Conjuração e guarda o número; vale uma vez por descanso longo ("no início
+  do dia", decisão Q14) e criar de novo faz os mapas anteriores e seus portadores desaparecerem. "Entregar mapa" escolhe
+  um ator do mundo como portador, um mapa por portador, até o total; "Tirar mapa" devolve o mapa.
+
+### Domínio Inovação (p. 33–35)
+- As **21 cartas** da Inovação, com o domínio registrado no Homebrew do sistema (ícone e cor próprios). A descrição do
+  domínio traz as regras de Engenhoca e Manuscrito do livro.
+- O subtipo **Engenhoca** ou **Manuscrito** fica na carta (o tipo continua Talento ou Feitiço, como o PDF imprime). A regra
+  geral de Engenhoca e de Manuscrito ainda não é automatizada; a nota da carta avisa.
+- Automação no nível do Flagelo: custos, usos, recurso, efeitos simples e condições.
+  - **Aprimoramento Magitecnológico**: uma ação por atributo (Agilidade, Acuidade, Conhecimento) e duração: +2 com 1 PF
+    até o fim do próximo turno do alvo (efeito temporário, removido à mão) ou com 2 PF até o fim da cena.
+  - **Conjunto Modular de Ferramentas**: cargas = atributo de Conjuração, recuperadas no descanso; Escudo (+2 Evasão até a
+    próxima vez em foco), Contenção (Imobilizado) e Varredura, cada um com 1 carga e o próprio custo.
+  - **Posicionamento Calculado** (1×/cena e de novo por 2 PF, Escondido), **Varredura de Análise de Campo** (Conjuração
+    13 e 1 Esperança), **Matriz Magitecnológica** (2 Esperanças e 1 PF), **Malha Cognitiva** (PF escalável 1×/cena; o
+    +1 em Conhecimento por PF é à mão), **Construto Autônomo** (2 PF; dano de Obstruir e Assediar), **Gerador de Força
+    Gravitacional** (2 PF 1×/cena; +3 na Evasão dos aliados), **Singularidade Magitecnológica** (Conjuração 18).
+  - **Vestimenta Adaptativa**: teste de reação com a Conjuração; redução de 1d10 no diálogo de redução de dano; Camuflado.
+  - **Emissor Reativo**: resistência física e mágica no alvo; reflexo de 1d10 contra o atacante.
+  - **Poder Arcano**: 3 Esperanças; o alvo rola Reação de Agilidade (13) e, se falhar, sofre 3d10 de dano mágico direto;
+    esquemas de 2 PF (Contenção imobiliza).
+  - **Toque da Inovação**: vale com 4 cartas da Inovação na mão; recupera PF igual à Proficiência 1× por descanso longo
+    ("uma vez por dia", decisão Q14) e atenua o defeito de Engenhoca por 1 Esperança.
+  - Teoria Aplicada, Estrutura Integrada, Teoria da Repetição, Risco Calculado, Recordação Cerebral (custo 3, o PDF),
+    Fabricação Arcana, Libertação Mental e Grande Projeto: texto.
+
+### Por dentro
+- `content.js` monta vários domínios (lista `DOMINIOS`) e lê dos dados: Dificuldade do teste, teste de Reação do alvo
+  (`save`), dano de dado fixo e direto, custo escalável e redução de dano (`damageReduction`).
+- A sentinela de sessão virou genérica (chave e duração); Mapas Arcanos usa uma de descanso longo.
+- Atributo `disabled` duplicado na aba Aqua (Artigos de Pesquisa) corrigido: com os dois juntos o botão não desligava.
+
+### Para o mestre
+- Depois de atualizar: rodar `buildPacks()` de novo (117 documentos). O domínio Inovação entra no Homebrew sozinho no
+  primeiro `ready` do mestre.
+
+### Revisão e teste
+- Revisão do Farol: 96%. Corrigido: dois cliques rápidos em "Criar mapas" rolavam duas vezes (trava antes da rolagem).
+- Teste no Foundry 14.369: ver `docs/verificacao/0.4.0.md`.
+
 ## [0.3.0] - 2026-12-11
 
 Plano: `docs/plano-0.3.0.md`. Roteiro de conferência: `docs/verificacao/0.3.0.md`. Formas do sistema:

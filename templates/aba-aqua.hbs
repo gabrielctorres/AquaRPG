@@ -61,7 +61,7 @@
                     {{#if artigo.vazio}}
                     <button type="button" data-action="aquaArtigo" data-indice="{{artigo.indice}}" {{#unless @root.aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Artigos.Escrever"}}</button>
                     {{else}}
-                    <button type="button" data-action="aquaArtigo" data-indice="{{artigo.indice}}" {{#if @root.aqua.artigos.trocaUsada}}disabled{{/if}}{{#unless @root.aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Artigos.Trocar"}}</button>
+                    <button type="button" data-action="aquaArtigo" data-indice="{{artigo.indice}}" {{#if @root.aqua.artigos.trocaUsada}}disabled{{/if}} {{#unless @root.aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Artigos.Trocar"}}</button>
                     {{/if}}
                 </li>
                 {{/each}}
@@ -88,6 +88,31 @@
             {{#if aqua.runas.reinscricaoRuna}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Runas.ReinscricaoRuna" runa=(localize aqua.runas.reinscricaoRuna)}}</p>{{/if}}
             {{#if aqua.runas.elemental}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Runas.Elemental"}}</p>{{/if}}
             {{#if aqua.runas.estrela}}<p class="aqua-destaque">{{localize "AQUA.Ficha.Runas.Estrela" n=aqua.runas.estrela}}</p>{{/if}}
+        </fieldset>
+        {{/if}}
+
+        {{#if aqua.blocos.mapas}}
+        <fieldset class="glassy aqua-bloco">
+            <legend>{{localize "AQUA.Ficha.Mapas.Titulo"}}</legend>
+            {{#if aqua.mapas.total}}
+            <p>{{localize "AQUA.Ficha.Mapas.Total" total=aqua.mapas.total livres=aqua.mapas.livres}}</p>
+            {{else}}
+            <p class="aqua-nota">{{localize "AQUA.Ficha.Mapas.Nenhum"}}</p>
+            {{/if}}
+            <ul class="aqua-lista">
+                {{#each aqua.mapas.portadores as |portador|}}
+                <li>
+                    <span class="aqua-valor">{{portador.nome}}</span>
+                    <button type="button" data-action="aquaTirarMapa" data-ator="{{portador.id}}" {{#unless @root.aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Mapas.Tirar"}}</button>
+                </li>
+                {{/each}}
+            </ul>
+            <div class="aqua-botoes">
+                <button type="button" data-action="aquaCriarMapas" {{#if aqua.mapas.usados}}disabled{{/if}} {{#unless aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Mapas.Criar"}}</button>
+                <button type="button" data-action="aquaEntregarMapa" {{#unless aqua.mapas.livres}}disabled{{/unless}} {{#unless aqua.editavel}}disabled{{/unless}}>{{localize "AQUA.Ficha.Mapas.Entregar"}}</button>
+            </div>
+            <p class="aqua-nota">{{localize "AQUA.Ficha.Mapas.Regra"}}</p>
+            {{#if aqua.mapas.usados}}<p class="aqua-nota">{{localize "AQUA.Ficha.Mapas.Usados"}}</p>{{/if}}
         </fieldset>
         {{/if}}
     </div>

@@ -7,7 +7,9 @@ import { criarRegistro, slug } from "../scripts/ids.js";
 const ler = (rel) => JSON.parse(fs.readFileSync(new URL(`../${rel}`, import.meta.url), "utf8"));
 const pistoleiro = ler("data/classes/pistoleiro.json");
 const arqueologo = ler("data/classes/arqueologo.json");
+const cartografo = ler("data/classes/cartografo.json");
 const flagelo = ler("data/dominios/flagelo.json");
+const inovacao = ler("data/dominios/inovacao.json");
 const { ancestralidades } = ler("data/ancestralidades.json");
 const { comunidades } = ler("data/comunidades.json");
 const inventario = fs.readFileSync(new URL("../docs/referencias/aqua-pdf.md", import.meta.url), "utf8");
@@ -21,7 +23,7 @@ function entradas(obj, out = []) {
   }
   return out;
 }
-const todas = [pistoleiro, arqueologo, flagelo, ancestralidades, comunidades].flatMap((d) => entradas(d));
+const todas = [pistoleiro, arqueologo, cartografo, flagelo, inovacao, ancestralidades, comunidades].flatMap((d) => entradas(d));
 
 const S = "[a-z0-9]+(?:-[a-z0-9]+)*";
 const FORMATOS = [
@@ -57,7 +59,7 @@ test("cartas: mecanica = chave só nas de categoria C ou E", () => {
 
 test("todo id de mecânica existe no inventário", () => {
   const ids = todas.filter((e) => !e.chave.startsWith("carta:")).map((e) => e.mecanica).filter(Boolean);
-  ids.push(pistoleiro.itensDeClasse.mecanica, arqueologo.itensDeClasse.mecanica, ...comunidades.map((c) => c.adjetivosMecanica));
+  ids.push(pistoleiro.itensDeClasse.mecanica, arqueologo.itensDeClasse.mecanica, cartografo.itensDeClasse.mecanica, ...comunidades.map((c) => c.adjetivosMecanica));
   for (const id of ids) assert.match(inventario, new RegExp(`^\\| ${id} \\|`, "m"), `mecânica ${id} não está no inventário`);
 });
 
@@ -121,7 +123,7 @@ test("comunidades: Além do Véu e Cria de Piratas com 6 adjetivos e 1 habilidad
 });
 
 test("nenhum texto tem resto de quebra de linha do PDF", () => {
-  const textos = JSON.stringify([pistoleiro, arqueologo, ancestralidades, comunidades]);
+  const textos = JSON.stringify([pistoleiro, arqueologo, cartografo, inovacao, ancestralidades, comunidades]);
   assert.doesNotMatch(textos, /­/);
   assert.doesNotMatch(textos, /[a-zà-ú]- [a-zà-ú]/, "hífen de quebra sobrando");
 });

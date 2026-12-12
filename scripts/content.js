@@ -20,7 +20,9 @@ export const tipoDoPack = (pack) => TIPO_DO_PACK[pack] ?? "Item";
 export const ARQUIVOS_DE_DADOS = {
   pistoleiro: "data/classes/pistoleiro.json",
   arqueologo: "data/classes/arqueologo.json",
+  cartografo: "data/classes/cartografo.json",
   flagelo: "data/dominios/flagelo.json",
+  inovacao: "data/dominios/inovacao.json",
   ancestralidades: "data/ancestralidades.json",
   comunidades: "data/comunidades.json",
   foundry: "data/foundry.json",
@@ -28,7 +30,10 @@ export const ARQUIVOS_DE_DADOS = {
 };
 
 /** Classes do módulo, na ordem dos compêndios (chaves de ARQUIVOS_DE_DADOS). */
-export const CLASSES = ["pistoleiro", "arqueologo"];
+export const CLASSES = ["pistoleiro", "arqueologo", "cartografo"];
+
+/** Domínios do módulo, na ordem dos compêndios e do Homebrew (chaves de ARQUIVOS_DE_DADOS). */
+export const DOMINIOS = ["flagelo", "inovacao"];
 
 export const uuidNoPack = (pack, id) => `Compendium.${MODULE_ID}.${pack}.Item.${id}`;
 
@@ -57,6 +62,9 @@ export function html(texto) {
   return out;
 }
 
+/** Entradas do Homebrew de todos os domínios do módulo, na ordem de DOMINIOS. */
+export const dominiosDoModulo = (dados) => DOMINIOS.map((d) => dominioHomebrew(dados[d], dados.foundry));
+
 /** Entrada do setting daggerheart.Homebrew (campo domains) para um domínio do módulo. */
 export function dominioHomebrew(dominio, foundry) {
   const cfg = foundry.dominios[dominio.slug];
@@ -75,17 +83,19 @@ export function dominioHomebrew(dominio, foundry) {
 const usosVazios = () => ({ value: null, max: "", recovery: null, consumeOnSuccess: false });
 
 // Dano principal (Elemental Breath / Throw Target, 7.1) e recursos com quantia fixa (Enrapture 7.2, Gore and Glory 7.5).
+// Dado fixo (NdX sem Proficiência): multiplicador "flat" e quantidade N (Wild Flame, 13.6). Dano direto: direct.
 function danoDoSrd(dano) {
-  const main = dano.principal
+  const p = dano.principal;
+  const main = p
     ? {
         resultBased: false,
-        value: { custom: { enabled: false, formula: "" }, multiplier: "prof", dice: dano.principal.dados, bonus: dano.principal.bonus ?? null, flatMultiplier: 1 },
+        value: { custom: { enabled: false, formula: "" }, multiplier: p.multiplicador ?? "prof", dice: p.dados, bonus: p.bonus ?? null, flatMultiplier: p.quantidade ?? 1 },
         applyTo: "hitPoints",
         type: dano.principal.tipo ?? [],
         base: false,
         valueAlt: null,
         includeBase: false,
-        direct: false,
+        direct: !!p.direto,
         fullRestore: false,
         itemId: null,
       }
@@ -107,10 +117,11 @@ function danoDoSrd(dano) {
   return { main, resources };
 }
 
+// Teste com Dificuldade fixa: Mysterious Mist (Book of Tyfar), spellcast 13 (13.6).
 const rolagemDoSrd = (r) => ({
   type: r?.tipo ?? null,
   trait: r?.atributo ?? null,
-  difficulty: null,
+  difficulty: r?.dificuldade ?? null,
   bonus: null,
   advState: "neutral",
   diceRolling: { multiplier: "prof", flatMultiplier: 1, dice: "d6", compare: null, treshold: null },
@@ -125,7 +136,11 @@ function acaoDoSrd(id, ac, { itemId, img, efeitoPorSlug, chave, nomeItem }) {
   const porTipo = {};
   if (["attack", "damage", "healing"].includes(ac.tipo)) porTipo.damage = danoDoSrd(ac.dano ?? {});
   if (ac.tipo === "attack" || ac.tipo === "healing") porTipo.roll = rolagemDoSrd(ac.rolagem);
-  if (ac.tipo === "attack") porTipo.save = { trait: null, difficulty: null, damageMod: "none" };
+  // Teste de Reação do alvo (Night Terror, 13.1): damageMod "none" zera o dano em quem passa.
+  if (ac.tipo === "attack") {
+    const r = ac.resistencia;
+    porTipo.save = { trait: r?.atributo ?? null, difficulty: r?.dificuldade ?? null, damageMod: r?.dano ?? "none" };
+  }
   // Emanação a partir de você (Shadowbind, Conjure Swarm, 7.3).
   const areas = ac.area ? [{ name: nomeItem, type: "placed", shape: "emanation", size: ac.area, effects: [], hasHole: false }] : [];
   return {
@@ -137,11 +152,12 @@ function acaoDoSrd(id, ac, { itemId, img, efeitoPorSlug, chave, nomeItem }) {
     description: ac.descricao ? html(ac.descricao) : "",
     chatDisplay: true,
     actionType: ac.momento,
+    // Custo escalável (o jogador escolhe quantos): Steal Fear, passo 1.
     cost: (ac.custo ?? []).map((c) => ({
-      scalable: false,
+      scalable: !!c.escalavel,
       key: c.chave,
       value: c.valor,
-      step: null,
+      step: c.escalavel ? 1 : null,
       itemId: c.chave === "resource" ? itemId : null,
       consumeOnSuccess: false,
     })),
@@ -158,8 +174,13 @@ function acaoDoSrd(id, ac, { itemId, img, efeitoPorSlug, chave, nomeItem }) {
   };
 }
 
+// damageReduction (Rune Ward, 13.6) não tem key, pede priority 0 e o valor é objeto {label, value, costs}.
 const mudancasDoSrd = (e) =>
-  (e.mudancas ?? []).map((m) => ({ key: m.key, type: m.type, value: m.value, priority: null, phase: "initial" }));
+  (e.mudancas ?? []).map((m) =>
+    m.type === "damageReduction"
+      ? { type: m.type, phase: "initial", priority: 0, value: m.value }
+      : { key: m.key, type: m.type, value: m.value, priority: null, phase: "initial" },
+  );
 
 function efeitoDoSrd(id, e, img) {
   const base = {
@@ -212,11 +233,11 @@ function efeitoDoSrd(id, e, img) {
 
 /**
  * Monta pastas e documentos dos compêndios (5 de itens e o de tabelas).
- * @param {{pistoleiro, arqueologo, flagelo, ancestralidades, comunidades, foundry, impulso}} dados conteúdo de ARQUIVOS_DE_DADOS
+ * @param {{pistoleiro, arqueologo, cartografo, flagelo, inovacao, ancestralidades, comunidades, foundry, impulso}} dados conteúdo de ARQUIVOS_DE_DADOS
  * @returns {{pacotes: Object<string, {pastas: object[], itens: object[]}>, dominios: object[]}}
  */
 export function construirPacotes(dados) {
-  const { flagelo, foundry } = dados;
+  const { foundry } = dados;
   // Os arquivos de ancestralidades e comunidades guardam a lista dentro de um objeto com a fonte.
   const { ancestralidades } = dados.ancestralidades;
   const { comunidades } = dados.comunidades;
@@ -413,43 +434,49 @@ export function construirPacotes(dados) {
     }
   });
 
-  // ---------- Domínio ----------
+  // ---------- Domínios (uma pasta por domínio, subpastas por nível) ----------
   const pd = PACKS.dominios;
-  const dom = dominioHomebrew(flagelo, foundry);
-  const cfgDom = foundry.dominios[flagelo.slug];
-  const pDom = pasta(pd, flagelo.slug, flagelo.nome, { sorting: "m", color: cfgDom.corPasta ?? cfgDom.color, sort: 100 });
-  const pastaNivelDom = {};
-  for (let n = 1; n <= 10; n++) {
-    pastaNivelDom[n] = pasta(pd, `${flagelo.slug}/nivel-${n}`, nomesPastas.dominios.nivel.replace("{n}", n), { pai: pDom, sort: n * 100 });
-  }
-  for (const c of flagelo.cartas) {
-    const _id = id(c.chave);
-    const auto = automatizar(c.chave, _id, cfgDom.src, c.nome);
-    adicionar(pd, {
-      name: c.nome,
-      type: "domainCard",
-      _id,
-      img: cfgDom.src,
-      folder: pastaNivelDom[c.nivel],
-      system: {
-        description: html(c.texto),
-        domain: dom.id,
-        recallCost: c.custoTroca,
-        level: c.nivel,
-        type: c.tipo,
-        resource: auto.resource,
-        actions: auto.actions,
-        attribution: atribuicao(c.chave),
-        gmNotes: "",
-        inVault: false,
-        vaultActive: false,
-        loadoutIgnore: false,
-        domainTouched: auto.domainTouched ?? null,
-      },
-      effects: auto.effects,
-      flags: bandeiras(c, c.subtipo ? { subtipo: c.subtipo } : {}),
-    });
-  }
+  const dominios = [];
+  DOMINIOS.map((d) => dados[d]).forEach((dominio, indice) => {
+    const dom = dominioHomebrew(dominio, foundry);
+    dominios.push(dom);
+    const cfgDom = foundry.dominios[dominio.slug];
+    const pDom = pasta(pd, dominio.slug, dominio.nome, { sorting: "m", color: cfgDom.corPasta ?? cfgDom.color, sort: (indice + 1) * 100 });
+    const pastaNivelDom = {};
+    for (let n = 1; n <= 10; n++) {
+      pastaNivelDom[n] = pasta(pd, `${dominio.slug}/nivel-${n}`, nomesPastas.dominios.nivel.replace("{n}", n), { pai: pDom, sort: n * 100 });
+    }
+    for (const c of dominio.cartas) {
+      const _id = id(c.chave);
+      const auto = automatizar(c.chave, _id, cfgDom.src, c.nome);
+      // Notas do módulo em itálico depois do texto do livro: a da carta e a do subtipo (Engenhoca/Manuscrito, CF2).
+      const notas = [c.notaDoModulo, c.subtipo ? dominio.notasSubtipo?.[c.subtipo] : null].filter(Boolean);
+      adicionar(pd, {
+        name: c.nome,
+        type: "domainCard",
+        _id,
+        img: cfgDom.src,
+        folder: pastaNivelDom[c.nivel],
+        system: {
+          description: html(c.texto) + notas.map((n) => `<p><em>${escapar(n)}</em></p>`).join(""),
+          domain: dom.id,
+          recallCost: c.custoTroca,
+          level: c.nivel,
+          type: c.tipo,
+          resource: auto.resource,
+          actions: auto.actions,
+          attribution: atribuicao(c.chave),
+          gmNotes: "",
+          inVault: false,
+          vaultActive: false,
+          loadoutIgnore: false,
+          domainTouched: auto.domainTouched ?? null,
+        },
+        effects: auto.effects,
+        flags: bandeiras(c, c.subtipo ? { subtipo: c.subtipo } : {}),
+      });
+    }
+  });
 
   // ---------- Ancestralidades ----------
   const pa = PACKS.ancestralidades;
@@ -501,7 +528,7 @@ export function construirPacotes(dados) {
   const iconeSobrou = Object.keys(icones).filter((k) => k !== "nota" && !iconesUsados.has(k));
   if (iconeSobrou.length) throw new ErroAqua("AQUA.Erro.IconeSemHabilidade", { chaves: iconeSobrou.join(", ") });
 
-  return { pacotes, dominios: [dom] };
+  return { pacotes, dominios };
 }
 
 /**

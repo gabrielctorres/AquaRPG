@@ -9,7 +9,7 @@
     },
     "Dominio": {
       "Registrado": "Aqua RPG: domínio registrado nas configurações de Homebrew do Daggerheart ({ids}).",
-      "Falhou": "Aqua RPG: não foi possível registrar o domínio Flagelo. Veja o console."
+      "Falhou": "Aqua RPG: não foi possível registrar os domínios do módulo. Veja o console."
     },
     "Erro": {
       "ChaveInvalida": "Chave de documento vazia ou inválida: {chave}.",
@@ -75,6 +75,16 @@
         "Estrela": "Runa Estrela: +{n}d8 no próximo teste de Conjuração.",
         "ReinscricaoTrocar": "Reinscrição Rúnica: ligue a runa nova neste bloco; a próxima ação dela sai sem o Ponto de Fadiga.",
         "ReinscricaoRuna": "Reinscrição Rúnica: a próxima ação da runa {runa} sai sem o Ponto de Fadiga."
+      },
+      "Mapas": {
+        "Titulo": "Mapas Arcanos",
+        "Total": "Mapas: {total} ({livres} sem portador).",
+        "Nenhum": "Nenhum mapa criado.",
+        "Tirar": "Tirar mapa",
+        "Criar": "Criar mapas (1d4 + Conjuração)",
+        "Entregar": "Entregar mapa",
+        "Regra": "Crie os mapas uma vez por descanso longo (o livro diz “no início do dia”). Criar de novo faz os mapas anteriores desaparecerem. Um mapa por portador, até o total.",
+        "Usados": "Os mapas deste descanso longo já foram criados."
       }
     },
     "Impulso": {
@@ -145,6 +155,25 @@
       "Inativa": "A runa {runa} não está ativa (bloco Runas da aba Aqua).",
       "ReinscricaoPronta": "Reinscrição Rúnica: troque a runa no bloco Runas da aba Aqua; a próxima ação da runa nova sai sem o Ponto de Fadiga.",
       "ElementalArmada": "A Runa Elemental já está armada para o próximo ataque que acertar."
+    },
+    "Mapas": {
+      "Titulo": "Mapas Arcanos",
+      "Chat": "Mapas criados (1d4 + Conjuração). Os mapas anteriores desaparecem.",
+      "Sentinela": "Aqua RPG: Mapas Arcanos criados (libera no descanso longo)",
+      "JaCriados": "Os Mapas Arcanos deste descanso longo já foram criados.",
+      "Entregar": "Entregar Mapa Arcano",
+      "EscolhaPortador": "Quem recebe o mapa?",
+      "Confirmar": "Entregar",
+      "SemAtor": "Escolha quem recebe o mapa.",
+      "SemMapas": "Crie os mapas antes de entregar.",
+      "JaPortador": "Esse personagem já tem um Mapa Arcano.",
+      "Limite": "Todos os mapas já têm portador.",
+      "SemCandidatos": "Não há outro ator para receber um mapa.",
+      "AtorAusente": "(ator apagado)"
+    },
+    "Redesenho": {
+      "Titulo": "Redesenho Topográfico",
+      "Chat": "Zonas de 1,5 m no campo de batalha visível: Terreno Difícil até o fim da cena."
     }
   }
 }

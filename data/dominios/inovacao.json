@@ -1,0 +1,288 @@
+{
+  "slug": "inovacao",
+  "nome": "Inovação",
+  "fonte": "Codex Aqua v5, p. 05 e 33–35",
+  "icone": "modules/aqua-rpg/assets/dominios/invencaoicon.png",
+  "carta": "modules/aqua-rpg/assets/cartas/InovacaoCarta.jpg",
+  "descricao": [
+    "Um domínio dedicado a unir magia e ciência, com novos tipos de cartas de domínio: Engenhocas e Manuscritos. Classes desse domínio refinam a natureza mágica inata dos reinos e a transformam em grandes invenções.",
+    "Engenhocas: o primeiro uso de uma Engenhoca é gratuito. Para continuar usando-a em diferentes momentos em foco, faça um teste de Acuidade (12). Em caso de sucesso, continue usando-a sem consequências. Em caso de sucesso crítico, receba 1 Ponto de Esperança adicional ou recupere 1 Ponto de Fadiga adicional. Em caso de falha com Medo, a Engenhoca apresenta um defeito: marque 1 Ponto de Fadiga; ela fica desativada até seu próximo descanso.",
+    "Manuscritos: pergaminhos de feitiços semelhantes a projetos, que definem leis fundamentais da magia e aplicam esquemas para aprimorá-las. Ao conjurar um conceito mágico ou teórico dominado por meio do pergaminho, você pode gastar um recurso (Esperança ou Pontos de Fadiga) para acrescentar um esquema aprimorado à conjuração."
+  ],
+  "notaCartas": "Cartas sem id próprio no inventário: nas de categoria C ou E, mecanica = chave da carta. Subtipo (CF2) em flags[\"aqua-rpg\"].subtipo; a regra geral de Engenhoca e Manuscrito (C1, C2) fica para a 0.5.0 e a nota do subtipo avisa na carta.",
+  "notasSubtipo": {
+    "engenhoca": "Nota do módulo: Engenhoca. A regra geral das Engenhocas (teste de Acuidade (12) em outro momento em foco, sucesso crítico e defeito) ainda não é automatizada: fica com a mesa.",
+    "manuscrito": "Nota do módulo: Manuscrito. A regra geral dos Manuscritos ainda não é automatizada; os esquemas ficam com a mesa, pelo preço que a carta dá."
+  },
+  "cartas": [
+    {
+      "chave": "carta:inovacao:teoria-aplicada",
+      "nome": "Teoria Aplicada",
+      "nivel": 1,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "subtipo": "manuscrito",
+      "custoTroca": 2,
+      "texto": "Você domina a matemática das probabilidades e usa os cálculos para orientar a magia. Gaste 1 Ponto de Esperança para rolar novamente um dos seus dados em qualquer rolagem e ficar com o novo resultado. Aplique um dos seguintes esquemas à nova rolagem:\n• Projeção Arcana: marque 1 Ponto de Fadiga; se a rolagem for bem-sucedida, receba 1 Ponto de Esperança adicional.\n• Resultado Estabilizado: marque 1 Ponto de Fadiga para rolar novamente os dois dados em vez de apenas um.\n• Algoritmo de Segurança: gaste 1 Ponto de Esperança em uma falha para tratá-la como um sucesso parcial com consequências.",
+      "categoria": "C",
+      "mecanica": "carta:inovacao:teoria-aplicada"
+    },
+    {
+      "chave": "carta:inovacao:aprimoramento-magitecnologico",
+      "nome": "Aprimoramento Magitecnológico",
+      "nivel": 1,
+      "tipo": "spell",
+      "tipoPdf": "Feitiço",
+      "custoTroca": 1,
+      "texto": "Escolha um alvo em distância próxima. Marque 1 Ponto de Fadiga: o alvo recebe +2 em Agilidade, Acuidade ou Conhecimento até o fim do próximo turno dele. Descreva o aprimoramento temporário aplicado ao alvo. Se marcar 1 Ponto de Fadiga adicional, o efeito dura até o fim da cena.",
+      "notaDoModulo": "Nota do módulo: uma ação por atributo e duração. Com 1 Ponto de Fadiga, o efeito é temporário: remova-o à mão no fim do próximo turno do alvo. Com 2, dura até o fim da cena (sai com a recarga de Cena do mestre).",
+      "categoria": "B",
+      "decisoes": [
+        "R3 (sistema-formatos 13.3): uma ação e um efeito por atributo e duração, como Sage-Touched; 'até o fim do próximo turno' = duração temporary com remoção à mão; a versão de 2 PF = scene"
+      ]
+    },
+    {
+      "chave": "carta:inovacao:conjunto-modular-de-ferramentas",
+      "nome": "Conjunto Modular de Ferramentas",
+      "nivel": 1,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "subtipo": "engenhoca",
+      "custoTroca": 0,
+      "texto": "Você usa um dispositivo portátil com módulos intercambiáveis. A Engenhoca tem um número de cargas igual ao seu atributo de Conjuração. Coloque esse número de marcadores de carga nesta carta. As cargas são recuperadas no próximo descanso. Você pode identificar um item como movimento de repouso gratuito, sem gastar uma carga. Escolha um módulo e remova um marcador de carga:\n• Módulo de Escudo: marque 1 Ponto de Fadiga para receber +2 na Evasão até a próxima vez que você estiver em foco.\n• Módulo de Contenção: marque 1 Ponto de Fadiga para deixar um alvo em distância próxima Imobilizado até o fim da próxima vez que você estiver em foco.\n• Módulo de Varredura: gaste 1 Ponto de Esperança para descobrir a Dificuldade, os limiares ou os PV e PF atuais de uma criatura em distância distante.",
+      "notaDoModulo": "Nota do módulo: as cargas são o recurso da carta (máximo igual à Conjuração), recuperadas no descanso. Cada módulo gasta 1 carga e o próprio custo. O Imobilizado da Contenção sai à mão.",
+      "categoria": "B + C",
+      "mecanica": "carta:inovacao:conjunto-modular-de-ferramentas"
+    },
+    {
+      "chave": "carta:inovacao:posicionamento-calculado",
+      "nome": "Posicionamento Calculado",
+      "nivel": 2,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 1,
+      "texto": "Uma vez por cena, quando você ou um aliado em distância próxima for alvo de um teste de Conjuração, mova o alvo 4,5 metros em qualquer direção; ele fica Escondido até sua próxima rolagem de ação. Marque 2 Pontos de Fadiga para usar esta habilidade novamente na mesma cena.",
+      "notaDoModulo": "Nota do módulo: a primeira ação vale uma vez por cena; a segunda custa 2 Pontos de Fadiga para usar de novo na mesma cena. O Escondido sai à mão na próxima rolagem de ação do alvo.",
+      "categoria": "B + E",
+      "mecanica": "carta:inovacao:posicionamento-calculado"
+    },
+    {
+      "chave": "carta:inovacao:varredura-de-analise-de-campo",
+      "nome": "Varredura de Análise de Campo",
+      "nivel": 2,
+      "tipo": "spell",
+      "tipoPdf": "Feitiço",
+      "subtipo": "manuscrito",
+      "custoTroca": 2,
+      "texto": "Você aplica ciência de campo de batalha e percepção mágica. Faça um teste de Conjuração (13) para analisar uma criatura e os arredores dela em distância distante e descobrir detalhes importantes. Em caso de sucesso, gaste 1 Ponto de Esperança e escolha 2 esquemas:\n• Sobreposição Taúmica: o próximo feitiço contra o alvo causa +1d8 de dano.\n• Modelagem Preditiva: um aliado recebe vantagem na próxima rolagem contra o alvo.\n• Projeto de Contramedida: reduza em 1d10 o próximo dano causado pelo alvo.",
+      "categoria": "B + E",
+      "mecanica": "carta:inovacao:varredura-de-analise-de-campo"
+    },
+    {
+      "chave": "carta:inovacao:vestimenta-adaptativa",
+      "nome": "Vestimenta Adaptativa",
+      "nivel": 3,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "subtipo": "engenhoca",
+      "custoTroca": 0,
+      "texto": "Quando uma criatura obtiver sucesso em um ataque contra você, use um dispositivo de pulso reconfigurável para se defender. Faça um teste de reação usando seu atributo de Conjuração contra a Dificuldade da criatura. Em caso de sucesso, escolha um efeito:\n• Reduza em 1d10 o dano que você sofre.\n• Empurre o atacante 4,5 metros dentro da distância próxima.\n• Fique Camuflado. Enquanto estiver Camuflado, você permanece invisível se estiver parado quando um adversário se mover para uma posição da qual normalmente poderia vê-lo. Você deixa de estar Camuflado quando se mover para dentro da linha de visão de um adversário, se mover dentro dela ou realizar um ataque.",
+      "notaDoModulo": "Nota do módulo: compare o teste de reação com a Dificuldade da criatura. A redução de 1d10 aparece no diálogo de redução de dano quando ele abre (remova o efeito depois do dano); sem esse diálogo, reduza à mão. Empurrar fica com a mesa; o Camuflado sai à mão.",
+      "categoria": "B + C",
+      "mecanica": "carta:inovacao:vestimenta-adaptativa",
+      "decisoes": [
+        "R6 (sistema-formatos 13.6): teste de reação com Conjuração (molde Counterspell), redução de 1d10 pela mudança damageReduction (molde Rune Ward) e status aqua-camuflado"
+      ]
+    },
+    {
+      "chave": "carta:inovacao:matriz-magitecnologica",
+      "nome": "Matriz Magitecnológica",
+      "nivel": 3,
+      "tipo": "spell",
+      "tipoPdf": "Feitiço",
+      "custoTroca": 2,
+      "texto": "Você sintoniza sua mente e suas ferramentas com o fluxo visível da magia, percebendo feitiços como sistemas e vetores interligados que pode manipular. Gaste 2 Pontos de Esperança e marque 1 Ponto de Fadiga. Até o fim da cena, ao usar um feitiço, você pode aplicar a ele um dos seguintes aprimoramentos da Matriz (um por feitiço):\n• Otimização de Vetor: aumente o alcance do feitiço em um patamar (Corpo a Corpo → Muito Próximo → Próximo → Distante).\n• Difusão Espacial: o feitiço ganha uma pequena área de efeito, afetando todas as criaturas em distância próxima do alvo original.\n• Extensão Direta: o feitiço ignora coberturas e obstáculos criados por efeitos mundanos ou mágicos.",
+      "categoria": "B + E",
+      "mecanica": "carta:inovacao:matriz-magitecnologica"
+    },
+    {
+      "chave": "carta:inovacao:malha-cognitiva",
+      "nome": "Malha Cognitiva",
+      "nivel": 4,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "subtipo": "manuscrito",
+      "custoTroca": 2,
+      "texto": "Uma vez por cena, seus pensamentos são reforçados por padrões arcanos. Marque qualquer número de Pontos de Fadiga; receba +1 em Conhecimento para cada Ponto de Fadiga marcado dessa forma até seu próximo descanso. Gaste 2 Pontos de Esperança para acrescentar um esquema a esta conjuração:\n• Foco Paralelo: realize uma ação adicional junto com esta, no mesmo momento em foco.\n• Ancoragem Mnemônica: recupere 4 Pontos de Fadiga no fim da cena.\n• Árvore de Decisão: transforme seu próximo sucesso com Medo em um sucesso com Esperança.",
+      "notaDoModulo": "Nota do módulo: a ação de Pontos de Fadiga é escalável (escolha quantos marcar no diálogo); o +1 em Conhecimento por ponto é aplicado à mão até o próximo descanso.",
+      "categoria": "B + C",
+      "mecanica": "carta:inovacao:malha-cognitiva"
+    },
+    {
+      "chave": "carta:inovacao:estrutura-integrada",
+      "nome": "Estrutura Integrada",
+      "nivel": 4,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Fortaleça suas ações aprimorando a estrutura. Marque 3 Pontos de Fadiga para reduzir em 1 todos os custos em Pontos de Fadiga das cartas da sua mão pelo restante da cena. Sempre que obtiver um sucesso com Esperança em ações das cartas da sua mão, recupere 1 Ponto de Fadiga.",
+      "categoria": "C",
+      "mecanica": "carta:inovacao:estrutura-integrada"
+    },
+    {
+      "chave": "carta:inovacao:emissor-reativo",
+      "nome": "Emissor Reativo",
+      "nivel": 5,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "subtipo": "engenhoca",
+      "custoTroca": 0,
+      "texto": "Quando você ou um aliado em distância próxima for sofrer dano, use um módulo emissor:\n• Emissor Adaptativo: conceda resistência a esse dano.\n• Emissor Luminoso: imponha desvantagem à próxima rolagem do atacante.\n• Emissor Espelhado: reflita 1d10 de dano ao atacante e reduza o dano recebido pelo mesmo valor.",
+      "notaDoModulo": "Nota do módulo: o Adaptativo dá resistência a dano físico e mágico no alvo; remova o efeito à mão depois do dano. A desvantagem do Luminoso e a redução do Espelhado ficam com a mesa; o Espelhado rola o 1d10 contra o atacante.",
+      "categoria": "B",
+      "decisoes": [
+        "R6 (sistema-formatos 13.6): uma ação de reação por módulo; resistência como Ring of Resistance; reflexo como dano flat 1d10 (molde Wild Flame), sem tipo porque o livro não dá (molde Steal Fear)"
+      ]
+    },
+    {
+      "chave": "carta:inovacao:teoria-da-repeticao",
+      "nome": "Teoria da Repetição",
+      "nivel": 5,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "subtipo": "manuscrito",
+      "custoTroca": 2,
+      "texto": "Você transforma a compreensão adquirida por tentativa e erro em poder ampliado. Acrescente 1d8 a qualquer habilidade que usar mais de uma vez na mesma cena. Gaste um recurso ao usar a habilidade para também acrescentar a ela um esquema:\n• Iteração Rápida: marque 1 Ponto de Fadiga para atingir mais um adversário ao alcance.\n• Etapa de Estabilização: gaste 1 Ponto de Esperança para remover qualquer custo da habilidade.\n• Adaptação de Campo: marque 1 Ponto de Fadiga para mudar o tipo de dano da habilidade.",
+      "categoria": "C",
+      "mecanica": "carta:inovacao:teoria-da-repeticao"
+    },
+    {
+      "chave": "carta:inovacao:construto-autonomo",
+      "nome": "Construto Autônomo",
+      "nivel": 6,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 0,
+      "texto": "Marque 2 Pontos de Fadiga e coloque um pequeno construto em distância próxima. Ele tem 6 Pontos de Fadiga e uma das seguintes funções ativas:\n• Aura de Auxílio: conceda vantagem aos aliados em distância próxima.\n• Obstruir: inimigos em distância próxima consideram a área um terreno difícil. Cause dano de d4 igual à sua Proficiência a inimigos que saírem da área.\n• Assediar: cause 1d10 de dano a todos os inimigos em distância próxima cada vez que você estiver em foco.\nSempre que sofre dano, o construto marca 1 Ponto de Fadiga. Ao atingir o máximo de Pontos de Fadiga, ele é destruído.",
+      "notaDoModulo": "Nota do módulo: o construto e os Pontos de Fadiga dele ficam com a mesa; Obstruir e Assediar rolam o dano pelas ações da carta.",
+      "categoria": "B + C",
+      "mecanica": "carta:inovacao:construto-autonomo"
+    },
+    {
+      "chave": "carta:inovacao:risco-calculado",
+      "nome": "Risco Calculado",
+      "nivel": 6,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 1,
+      "texto": "Antes de qualquer rolagem, você pode declarar que está assumindo um risco calculado para melhorar o resultado. Em qualquer sucesso, acrescente 2d10 de dano, deixe o alvo temporariamente Vulnerável ou receba 1 Ponto de Esperança adicional. Em caso de falha, marque 2 Pontos de Fadiga e perca 1 Ponto de Esperança.",
+      "categoria": "C",
+      "mecanica": "carta:inovacao:risco-calculado"
+    },
+    {
+      "chave": "carta:inovacao:recordacao-cerebral",
+      "nome": "Recordação Cerebral",
+      "nivel": 7,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "subtipo": "manuscrito",
+      "custoTroca": 3,
+      "texto": "Uma vez por cena, use o efeito de uma carta do domínio da Inovação na sua reserva sem pagar o Custo de Troca dela. Coloque esta carta na sua reserva depois de marcar 1 Ponto de Fadiga para acrescentar à carta de domínio um dos seguintes esquemas:\n• Ciclo de Otimização: o efeito recebe 1d10 de dano adicional.\n• Compressão de Memória: use o efeito duas vezes, marcando 1 Ponto de Fadiga a cada vez.\n• Protocolo de Restauração: recupere 2 Pontos de Fadiga ao usá-lo.",
+      "categoria": "C",
+      "mecanica": "carta:inovacao:recordacao-cerebral",
+      "decisoes": [
+        "Observação 0.4: o original diz custo 3 no card e 2 no índice; o PDF diz 3 e vale 3"
+      ]
+    },
+    {
+      "chave": "carta:inovacao:toque-da-inovacao",
+      "nome": "Toque da Inovação",
+      "nivel": 7,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 2,
+      "texto": "Se 4 ou mais cartas de domínio na sua mão forem da Inovação, receba os seguintes benefícios:\n• Uma vez por dia, você pode realizar uma ação para recuperar um número de Pontos de Fadiga igual à sua Proficiência.\n• Quando uma Engenhoca apresentar um defeito, você pode atenuar a consequência. Você pode gastar 1 Ponto de Esperança e continuar usando a Engenhoca.",
+      "notaDoModulo": "Nota do módulo: “uma vez por dia” vale uma vez por descanso longo (decisão Q14).",
+      "categoria": "B + C",
+      "mecanica": "carta:inovacao:toque-da-inovacao",
+      "modelo": "Cartas *-Touched* oficiais (domainTouched)",
+      "decisoes": [
+        "Q14: uma vez por dia = uma vez por descanso longo",
+        "R4 (sistema-formatos 13.4): domainTouched 4; as duas partes viram ações, bloqueadas pelo sistema com menos de 4 cartas da Inovação na mão"
+      ]
+    },
+    {
+      "chave": "carta:inovacao:poder-arcano",
+      "nome": "Poder Arcano",
+      "nivel": 8,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "subtipo": "manuscrito",
+      "custoTroca": 2,
+      "texto": "Use projetos refinados de magia de força arcana. Gaste 3 Pontos de Esperança para exigir que um alvo faça um teste de reação de Agilidade (13). Em caso de falha, cause 3d10 de dano direto por meio de força mágica. Marque 2 Pontos de Fadiga para cada esquema que desejar acrescentar à conjuração:\n• Divisão Vetorial: atinja um alvo adicional para cada Ponto de Fadiga marcado nesta carta.\n• Contenção: o alvo fica temporariamente Imobilizado.\n• Sobrecarga: cause o dano integral a inimigos em distância próxima do alvo.",
+      "notaDoModulo": "Nota do módulo: o alvo rola a reação de Agilidade (13) e só sofre o dano se falhar. Cada esquema é uma ação de 2 Pontos de Fadiga; o Imobilizado da Contenção sai à mão.",
+      "categoria": "B",
+      "decisoes": [
+        "Teste de reação do alvo pelo campo save da ação (molde Night Terror); damageMod none zera o dano no sucesso"
+      ]
+    },
+    {
+      "chave": "carta:inovacao:gerador-de-forca-gravitacional",
+      "nome": "Gerador de Força Gravitacional",
+      "nivel": 8,
+      "tipo": "ability",
+      "tipoPdf": "Talento",
+      "custoTroca": 0,
+      "texto": "Uma vez por cena, marque 2 Pontos de Fadiga para criar uma zona gravitacional magitecnológica que emana de você até uma distância próxima. Escolha 2 efeitos de módulo para a aura:\n• A área é terreno difícil para todos os inimigos em distância próxima. Inimigos que encerrarem seu turno na aura ficam Imobilizados.\n• Aliados em distância próxima recebem +3 na Evasão.\n• Testes de Conjuração de inimigos contra alvos dentro da aura sofrem desvantagem.\n• Aliados dentro da aura recebem vantagem em testes de reação.",
+      "notaDoModulo": "Nota do módulo: o +3 na Evasão é uma ação à parte que aplica o efeito nos aliados; remova-o à mão quando a aura acabar. Os outros módulos ficam com a mesa.",
+      "categoria": "B + E",
+      "mecanica": "carta:inovacao:gerador-de-forca-gravitacional"
+    },
+    {
+      "chave": "carta:inovacao:fabricacao-arcana",
+      "nome": "Fabricação Arcana",
+      "nivel": 9,
+      "tipo": "spell",
+      "tipoPdf": "Feitiço",
+      "custoTroca": 1,
+      "texto": "Você impõe lógica arcana e encantamentos projetados à matéria física, transformando objetos em receptáculos de funções mágicas. Faça um teste de Conjuração (17). Uma vez por sessão, transforme permanentemente um objeto que possa tocar em um item ou equipamento semelhante, do mesmo patamar ou inferior. A lista de itens disponíveis na tabela de tesouros é fornecida pelo mestre.",
+      "categoria": "E",
+      "mecanica": "carta:inovacao:fabricacao-arcana"
+    },
+    {
+      "chave": "carta:inovacao:libertacao-mental",
+      "nome": "Libertação Mental",
+      "nivel": 9,
+      "tipo": "spell",
+      "tipoPdf": "Feitiço",
+      "custoTroca": 4,
+      "texto": "Você acelera à força o pensamento e o processamento de feitiços, fazendo sua mente superar a velocidade da realidade. Uma vez por cena, faça um teste de Conjuração (17). Em caso de sucesso, até o fim da cena:\n• Receba vantagem em todos os testes de Conhecimento, Instinto e Acuidade.\n• Na primeira vez que usar uma carta da Inovação em cada rodada, você pode ignorar seus custos em Pontos de Fadiga. Cada vez que ignorar um custo em Pontos de Fadiga dessa forma, receba 1 Ponto de Esperança.\nEm caso de sucesso com Medo, marque 2 Pontos de Fadiga; a aceleração se desestabiliza e dura apenas 2 ações.",
+      "categoria": "C",
+      "mecanica": "carta:inovacao:libertacao-mental"
+    },
+    {
+      "chave": "carta:inovacao:grande-projeto",
+      "nome": "Grande Projeto",
+      "nivel": 10,
+      "tipo": "spell",
+      "tipoPdf": "Feitiço",
+      "subtipo": "manuscrito",
+      "custoTroca": 4,
+      "texto": "Você executa uma teoria unificada que transforma a preparação em inevitabilidade. Faça um teste de Conjuração (18). Em caso de sucesso, uma vez por descanso longo, escolha duas cartas diferentes da Inovação na sua mão ou reserva e resolva os efeitos de ambas como uma única ação, ignorando seus custos. Marque 3 Pontos de Fadiga para acrescentar os seguintes esquemas:\n• Se qualquer um dos efeitos normalmente exigir uma rolagem, obtenha sucesso em vez de rolá-la.\n• Todos os esquemas e módulos são usados na conjuração sem custo.\n• Receba 1 Ponto de Esperança por carta do domínio da Inovação na sua reserva e na sua mão.",
+      "categoria": "C",
+      "mecanica": "carta:inovacao:grande-projeto"
+    },
+    {
+      "chave": "carta:inovacao:singularidade-magitecnologica",
+      "nome": "Singularidade Magitecnológica",
+      "nivel": 10,
+      "tipo": "spell",
+      "tipoPdf": "Feitiço",
+      "subtipo": "engenhoca",
+      "custoTroca": 4,
+      "texto": "Descreva o dispositivo que você usa, capaz de desafiar os limites da ciência e da magia. Faça um teste de Conjuração (18). Em caso de sucesso, escolha um dos seguintes efeitos:\n• Apagar Causalidade: anule um feitiço, habilidade ou efeito contínuo em distância distante como se nunca tivesse acontecido.\n• Reescrita Localizada: remodele o terreno, estruturas ou zonas mágicas em uma área em distância distante a seu favor.\n• Interdição Absoluta: até a próxima vez que você estiver em foco, adversários em distância distante não podem fazer testes de reação.",
+      "categoria": "B + E",
+      "mecanica": "carta:inovacao:singularidade-magitecnologica"
+    }
+  ]
+}

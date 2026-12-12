@@ -3,6 +3,7 @@
 import { MODULE_ID } from "./ids.js";
 import { CHAVES, armarValsa, chaveDoItem, valsaArmada } from "./pistoleiro.js";
 import { CHAVES as CHAVES_ARQ, alternarRunaDoAtor, contextoArtigos, contextoRunas, editarArtigo } from "./arqueologo.js";
+import { CHAVES as CHAVES_CART, contextoMapas, criarMapas, entregarMapa, tirarMapa } from "./cartografo.js";
 import { gerarOpcoes, impulsoResolvido, regraDeImpulso } from "./impulso.js";
 import { SETTINGS, lerSetting } from "./settings.js";
 
@@ -18,6 +19,7 @@ export function blocosDaAba(chaves) {
     valsa: tem.has(CHAVES.valsa),
     artigos: tem.has(CHAVES_ARQ.artigos),
     runas: tem.has(CHAVES_ARQ.inscricao),
+    mapas: tem.has(CHAVES_CART.mapas),
   };
 }
 
@@ -47,6 +49,9 @@ export function criarFichaAqua() {
         aquaValsa: AquaCharacterSheet.#valsa,
         aquaArtigo: AquaCharacterSheet.#artigo,
         aquaRuna: AquaCharacterSheet.#runa,
+        aquaCriarMapas: AquaCharacterSheet.#criarMapas,
+        aquaEntregarMapa: AquaCharacterSheet.#entregarMapa,
+        aquaTirarMapa: AquaCharacterSheet.#tirarMapa,
       },
     };
 
@@ -76,6 +81,7 @@ export function criarFichaAqua() {
         valsaArmada: valsaArmada(ator),
         artigos: blocos.artigos ? contextoArtigos(ator) : null,
         runas: blocos.runas ? contextoRunas(ator) : null,
+        mapas: blocos.mapas ? contextoMapas(ator) : null,
       };
       return context;
     }
@@ -104,6 +110,18 @@ export function criarFichaAqua() {
       await alternarRunaDoAtor(this.document, alvo.dataset.runa);
       // Redesenha também quando o limite recusa: o checkbox volta ao estado gravado.
       this.render();
+    }
+
+    static async #criarMapas() {
+      if (await criarMapas(this.document)) this.render();
+    }
+
+    static async #entregarMapa() {
+      if (await entregarMapa(this.document)) this.render();
+    }
+
+    static async #tirarMapa(_event, alvo) {
+      if (await tirarMapa(this.document, alvo.dataset.ator)) this.render();
     }
   }
   return AquaCharacterSheet;

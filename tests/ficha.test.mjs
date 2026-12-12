@@ -5,10 +5,11 @@ import { idDaChave } from "../scripts/ids.js";
 import { TEMPLATE_ABA, blocosDaAba, criarFichaAqua } from "../scripts/ficha.js";
 import { CHAVES } from "../scripts/pistoleiro.js";
 import { CHAVES as CHAVES_ARQ } from "../scripts/arqueologo.js";
-import { CHAVE_SENTINELA, dadosSentinela, reacaoAoApagar } from "../scripts/sessao.js";
+import { CHAVES as CHAVES_CART } from "../scripts/cartografo.js";
+import { CHAVE_SENTINELA, dadosSentinela, ehSentinela, reacaoAoApagar } from "../scripts/sessao.js";
 import { instalarFoundryStub } from "./helpers/foundry-stub.mjs";
 
-const NENHUM = { impulso: true, carga: false, mira: false, valsa: false, artigos: false, runas: false };
+const NENHUM = { impulso: true, carga: false, mira: false, valsa: false, artigos: false, runas: false, mapas: false };
 
 test("blocos da aba: Impulso sempre; os das classes só com os itens (pela chave)", () => {
   assert.deepEqual(blocosDaAba([]), NENHUM);
@@ -21,6 +22,8 @@ test("blocos da aba: Impulso sempre; os das classes só com os itens (pela chave
   assert.deepEqual(blocosDaAba([CHAVES_ARQ.artigos, CHAVES_ARQ.inscricao]), { ...NENHUM, artigos: true, runas: true });
   assert.equal(blocosDaAba([CHAVES_ARQ.escritaViva]).runas, false, "sem a Inscrição Rúnica não há bloco de runas");
   assert.equal(blocosDaAba([CHAVES.brio]).carga, false, "Brio e Glória fica no chat, sem bloco");
+  assert.deepEqual(blocosDaAba([CHAVES_CART.mapas]), { ...NENHUM, mapas: true });
+  assert.equal(blocosDaAba([CHAVES_CART.redesenho, CHAVES_CART.redesenhoMaior]).mapas, false, "o bloco é do recurso de classe");
 });
 
 test("a ficha herda a do sistema: mantém PARTS e TABS e acrescenta a aba Aqua por último", () => {
@@ -35,7 +38,7 @@ test("a ficha herda a do sistema: mantém PARTS e TABS e acrescenta a aba Aqua p
     assert.equal(Ficha.TABS.primary.tabs.at(-1).label, "AQUA.Ficha.Aba");
     assert.equal(Ficha.TABS.primary.initial, Base.TABS.primary.initial);
     assert.equal(Base.PARTS.aqua, undefined, "não altera a ficha do sistema");
-    assert.deepEqual(Object.keys(Ficha.DEFAULT_OPTIONS.actions).sort(), ["aquaArtigo", "aquaGerarOpcoes", "aquaImpulsoResolvido", "aquaRegraDeImpulso", "aquaRuna", "aquaValsa"]);
+    assert.deepEqual(Object.keys(Ficha.DEFAULT_OPTIONS.actions).sort(), ["aquaArtigo", "aquaCriarMapas", "aquaEntregarMapa", "aquaGerarOpcoes", "aquaImpulsoResolvido", "aquaRegraDeImpulso", "aquaRuna", "aquaTirarMapa", "aquaValsa"]);
   } finally {
     stub.remover();
   }
@@ -49,6 +52,18 @@ test("sentinela de sessão: efeito base com duração session, sem mudanças, in
   assert.equal(e.system.duration.type, "session");
   assert.deepEqual(e.system.changes, []);
   assert.equal(e.showIcon, 0);
+});
+
+test("sentinela com outra chave e duração (Mapas Arcanos: longRest) não se confunde com a de sessão", () => {
+  const e = dadosSentinela("mapas", idDaChave, { chave: "mapas", duracao: "longRest" });
+  assert.equal(e._id, idDaChave("mapas"));
+  assert.equal(e.system.duration.type, "longRest");
+  assert.equal(e.flags["aqua-rpg"].chave, "mapas");
+  const comFlag = (chave) => ({ getFlag: (m, k) => (m === "aqua-rpg" && k === "chave" ? chave : undefined) });
+  assert.equal(ehSentinela(comFlag("sessao")), true);
+  assert.equal(ehSentinela(comFlag("mapas")), false, "a de sessão só reconhece a própria chave");
+  assert.equal(ehSentinela(comFlag("mapas"), "mapas"), true);
+  assert.equal([comFlag("x"), comFlag("sessao")].some((x) => ehSentinela(x)), true);
 });
 
 test("sentinela apagada: só mestre conta como início de sessão; jogador apagando só faz o mestre ativo recriar", () => {

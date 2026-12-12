@@ -103,13 +103,16 @@ const subclasseDe = (chave) => pacotes[PACKS.subclasses].itens.find((i) => i.typ
 
 test("subclasses: linkedClass = UUID da própria classe, conjuração e fundação/especialização/maestria", () => {
   const subs = pacotes[PACKS.subclasses].itens.filter((i) => i.type === "subclass");
-  assert.deepEqual(subs.map((s) => s.name), ["Duelista", "Atirador de Elite", "Caçador de Relíquias", "Escriba Silvestre"]);
+  assert.deepEqual(subs.map((s) => s.name), ["Duelista", "Atirador de Elite", "Caçador de Relíquias", "Escriba Silvestre", "Corredor de Linhas Ley", "Construtor de Mundos"]);
   const esperado = {
     "subclasse:duelista": ["classe:pistoleiro", null, ["foundation", "specialization", "mastery"]],
     "subclasse:atirador-de-elite": ["classe:pistoleiro", null, ["foundation", "specialization", "mastery"]],
     // 0.4 Arqueólogo: o Caçador conjura com Acuidade (o PDF imprime Instinto).
     "subclasse:cacador-de-reliquias": ["classe:arqueologo", "finesse", ["foundation", "foundation", "specialization", "specialization", "mastery", "mastery"]],
     "subclasse:escriba-silvestre": ["classe:arqueologo", "knowledge", ["foundation", "specialization", "specialization", "specialization", "mastery", "mastery"]],
+    // 0.4 Cartógrafo: as duas conjuram com Instinto (o PDF imprime Acuidade e Conhecimento).
+    "subclasse:corredor-de-linhas-ley": ["classe:cartografo", "instinct", ["foundation", "foundation", "specialization", "specialization", "mastery", "mastery"]],
+    "subclasse:construtor-de-mundos": ["classe:cartografo", "instinct", ["foundation", "foundation", "specialization", "specialization", "mastery", "mastery"]],
   };
   for (const s of subs) {
     const [classe, conjuracao, niveis] = esperado[s.flags["aqua-rpg"].chave];
@@ -220,14 +223,18 @@ test("classe: números, domínios, Esperança, sugestões do módulo e inventár
 
 test("cartas: domínio registrado, nível na pasta certa, mecanica só em C/E", () => {
   const cartas = pacotes[PACKS.dominios].itens;
-  const pastasDom = new Map(pacotes[PACKS.dominios].pastas.map((p) => [p._id, p.name]));
-  assert.equal(cartas.length, 21);
-  assert.ok(!DOMINIOS_DO_SISTEMA.includes(dominios[0].id), "id de domínio não pode ser do sistema");
+  const pastas = new Map(pacotes[PACKS.dominios].pastas.map((p) => [p._id, p]));
+  assert.equal(cartas.length, 42);
+  const porDominio = { flagelo: dominios[0].id, inovacao: dominios[1].id };
+  for (const id of Object.values(porDominio)) assert.ok(!DOMINIOS_DO_SISTEMA.includes(id), "id de domínio não pode ser do sistema");
   for (const c of cartas) {
+    const slugDom = c.flags["aqua-rpg"].chave.split(":")[1];
     assert.equal(c.type, "domainCard");
-    assert.equal(c.system.domain, dominios[0].id);
-    assert.equal(pastasDom.get(c.folder), `Nível ${c.system.level}`);
-    const cat = dados.flagelo.cartas.find((x) => x.chave === c.flags["aqua-rpg"].chave).categoria;
+    assert.equal(c.system.domain, porDominio[slugDom], c.name);
+    const pastaNivel = pastas.get(c.folder);
+    assert.equal(pastaNivel.name, `Nível ${c.system.level}`);
+    assert.equal(pastaNivel.flags["aqua-rpg"].chave, `pasta:aqua-dominios:${slugDom}/nivel-${c.system.level}`);
+    const cat = dados[slugDom].cartas.find((x) => x.chave === c.flags["aqua-rpg"].chave).categoria;
     assert.equal(!!c.flags["aqua-rpg"].mecanica, /[CE]/.test(cat), c.name);
   }
   assert.equal(cartas.find((c) => c.name === "Toque do Flagelo").system.domainTouched, 4);
@@ -286,7 +293,7 @@ test("mecanica só em item com parte C ou E (Farol B2)", () => {
       Object.values(o).forEach(juntar);
     }
   };
-  juntar([dados.pistoleiro, dados.arqueologo, dados.flagelo, dados.ancestralidades, dados.comunidades]);
+  juntar([dados.pistoleiro, dados.arqueologo, dados.cartografo, dados.flagelo, dados.inovacao, dados.ancestralidades, dados.comunidades]);
   for (const item of itens) {
     const { chave, mecanica } = item.flags["aqua-rpg"];
     const cat = porChave.get(chave)?.categoria ?? "";
@@ -310,10 +317,13 @@ test("nenhum nome ou descrição vazia (loot de classe pode ter descrição vazi
   for (const p of pastas) assert.ok(p.name.trim());
 });
 
-test("domínio do Homebrew: formato do sistema", () => {
-  assert.equal(dominios.length, 1);
-  assert.deepEqual(Object.keys(dominios[0]).sort(), ["color", "description", "id", "invertText", "label", "src"]);
-  assert.equal(dominios[0].label, "Flagelo");
+test("domínios do Homebrew: formato do sistema, Flagelo e Inovação", () => {
+  assert.equal(dominios.length, 2);
+  for (const d of dominios) assert.deepEqual(Object.keys(d).sort(), ["color", "description", "id", "invertText", "label", "src"]);
+  assert.deepEqual(dominios.map((d) => [d.id, d.label]), [["aqua-flagelo", "Flagelo"], ["aqua-inovacao", "Inovação"]]);
+  assert.equal(dominios[1].src, "modules/aqua-rpg/assets/dominios/invencaoicon.png");
+  assert.match(dominios[1].description, /<p>Engenhocas: o primeiro uso/);
+  assert.match(dominios[1].description, /<p>Manuscritos: pergaminhos/);
 });
 
 test("automação para chave que não existe é erro (evita erro de digitação silencioso)", () => {
